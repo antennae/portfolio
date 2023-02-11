@@ -1,0 +1,153 @@
+<!DOCTYPE HTML>
+<!--
+	Phantom by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Sizhe Tian | Portfolio</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<div class="inner">
+
+							<!-- Logo -->
+								<a href="../index.html" class="logo">
+									<span class="symbol"><img src="../images/logo.svg" alt="" /></span><span class="title">T.sz</span>
+								</a>
+
+							<!-- Nav -->
+								<nav>
+									<ul>
+										<li><a href="#menu">Menu</a></li>
+									</ul>
+								</nav>
+
+						</div>
+					</header>
+
+				<!-- Menu -->
+				<nav id="menu">
+					<h2>Menu</h2>
+					<ul>
+						<li><a href="../index.html">Home</a></li>
+						<li><a href="../portfolio.html">Portfolio</a></li>
+						<li><a href="../aboutme.html">About Me</a></li>
+						<li><a href="../contact.html">Contact</a></li>
+						<!-- <li><a href="elements.html">Element</a></li> -->
+					</ul>
+				</nav>
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+							<h1>Position Sensing and Control of a Soft Robot Hand</h1>
+							<!-- <span class="image main"><img src="images/pic13.jpg" alt="" /></span> -->
+
+							<p> My master thesis project titled "Position Sensing and Control of Soft Bionic Hand". 
+								In this project, we tested several different approach to measure the deformation of a 3d-printed pneumatically actuated
+								soft robotic finger and implement position controller and force estimator based on a resistive flex sensor.  </p>
+							
+
+
+
+							<h2>Abstract</h2>
+							<p>Soft robots can interact safely with humans thanks to their compliance. This compliance nature makes them ideal for tasks like manipulating some delicate object or collaborating with humans in the future factory. 
+							Precise proprioceptive sensing and controller for the soft robot will be essential to achieve such a future. 
+							<br/>
+							In this thesis, we aim to investigate the position sensing and control of the Festo flex finger. We will look into different sensing methods and implement a controller for the finger. 
+							<br/>
+							We tested IMU, capacitive flex sensor, resistive flex sensor, and motion capture system. From the experiment, we noticed that resistive flex sensors exhibit hysteresis and such hysteresis comes from its path-dependency. 
+							We propose to tap multiple measure points on the resistive flex sensor to use its path-dependency so that we can measure the resistance distribution and estimate the state of the finger. 
+							We have shown that with this enlarged measurement, the sensor can have a good position measurement in the presence of external disturbances.
+							<br/>
+							Furthermore, We manage to implement position control using different sensors based on PID controller and feedforward controller. Moreover, we built a dynamic model based on the Finite Element Method (FEM), empirically identified the parameters, 
+							and successfully estimated the external force applied to the finger. Due to the computation speed of our dynamic model, force estimation is done offline. </p>
+						
+							<h2>System</h2>
+
+
+							<h2>Results</h2>
+
+								
+
+							<h2>On-going Continuation</h2>
+								<p>Voltage Measurement</p>
+									Previously, the resistance of each segments along the sensor is measured using internal ADC from arduino.
+									Here we introduced dedicated ADC into the system and tested some circuit to make measurement. We also made 
+									newer flex pcb to make connection more stable. 
+						
+								<p>Vision Measurement</p>
+									We improved the vision measurement system to
+									to measure the shape of the deformed object.
+								
+								<p>Sensor Model based on Neural Network</p>
+
+								<p>Contact Sensing</p>
+
+
+						
+							</div>
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<!-- <section>
+								<h2>Get in touch</h2>
+								<form method="post" action="#">
+									<div class="fields">
+										<div class="field half">
+											<input type="text" name="name" id="name" placeholder="Name" />
+										</div>
+										<div class="field half">
+											<input type="email" name="email" id="email" placeholder="Email" />
+										</div>
+										<div class="field">
+											<textarea name="message" id="message" placeholder="Message"></textarea>
+										</div>
+									</div>
+									<ul class="actions">
+										<li><input type="submit" value="Send" class="primary" /></li>
+									</ul>
+								</form>
+							</section> -->
+							<section>
+								<h2>Follow</h2>
+								<ul class="icons">
+									<!-- <li><a href="#" class="icon brands style2 fa-twitter"><span class="label">Twitter</span></a></li> -->
+									<!-- <li><a href="#" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li> -->
+									<!-- <li><a href="#" class="icon brands style2 fa-instagram"><span class="label">Instagram</span></a></li> -->
+									<!-- <li><a href="https://www.linkedin.com/in/%E6%80%9D%E5%93%B2-%E7%94%B0-b4443514a/?locale=en_US" class="icon brands style2 fa-linkedin"><span class="label">Linkedin</span></a></li> -->
+									<li><a href="https://github.com/antennae" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
+									<!-- <li><a href="#" class="icon brands style2 fa-500px"><span class="label">500px</span></a></li> -->
+									<!-- <li><a href="call:+41 0763387508" class="icon solid style2 fa-phone"><span class="label">Phone</span></a></li> -->
+									<li><a href="mailto:sitian@ethz.ch" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
+								</ul>
+							</section>
+							<ul class="copyright">
+								<li>&copy; Sizhe Tian. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+
+	</body>
+</html>
