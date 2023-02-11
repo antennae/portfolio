@@ -2362,6 +2362,35 @@ input, select, textarea {
 				width: 100%;
 			}
 
+		.image.quarter {
+			display: block;
+			margin: 0 0 3em 0;
+			width: 75%;
+		}
+
+			.image.quarter img {
+				width: 75%;
+			}
+
+		.image.half {
+			display: block;
+			margin: 0 0 3em 0;
+			width: 50%;
+		}
+
+			.image.half img {
+				width: 50%;
+			}
+
+
+
+		.center {
+			display: block;
+			margin-left: auto;
+			margin-right: auto;
+			width: 50%;
+			}
+
 			@media screen and (max-width: 736px) {
 
 				.image.main {

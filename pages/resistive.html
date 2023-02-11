@@ -51,51 +51,93 @@
 					<div id="main">
 						<div class="inner">
 							<h1>Position Sensing and Control of a Soft Robot Hand</h1>
-							<!-- <span class="image main"><img src="images/pic13.jpg" alt="" /></span> -->
-
-							<p> My master thesis project titled "Position Sensing and Control of Soft Bionic Hand". 
+							<span class="image quarter"><img src="../images/force_est.gif" alt="" class="center"/></span>
+							<p> 
+								My master thesis project titled "Position Sensing and Control of Soft Bionic Hand". 
 								In this project, we tested several different approach to measure the deformation of a 3d-printed pneumatically actuated
-								soft robotic finger and implement position controller and force estimator based on a resistive flex sensor.  </p>
+								soft robotic finger and implement position controller and force estimator based on a resistive flex sensor.  
+								The major challenge of this project is the hysteresis behaviour of the resistive sensor.
+							</p>
 							
-
-
-
-							<h2>Abstract</h2>
-							<p>Soft robots can interact safely with humans thanks to their compliance. This compliance nature makes them ideal for tasks like manipulating some delicate object or collaborating with humans in the future factory. 
-							Precise proprioceptive sensing and controller for the soft robot will be essential to achieve such a future. 
-							<br/>
-							In this thesis, we aim to investigate the position sensing and control of the Festo flex finger. We will look into different sensing methods and implement a controller for the finger. 
-							<br/>
-							We tested IMU, capacitive flex sensor, resistive flex sensor, and motion capture system. From the experiment, we noticed that resistive flex sensors exhibit hysteresis and such hysteresis comes from its path-dependency. 
-							We propose to tap multiple measure points on the resistive flex sensor to use its path-dependency so that we can measure the resistance distribution and estimate the state of the finger. 
-							We have shown that with this enlarged measurement, the sensor can have a good position measurement in the presence of external disturbances.
-							<br/>
-							Furthermore, We manage to implement position control using different sensors based on PID controller and feedforward controller. Moreover, we built a dynamic model based on the Finite Element Method (FEM), empirically identified the parameters, 
-							and successfully estimated the external force applied to the finger. Due to the computation speed of our dynamic model, force estimation is done offline. </p>
-						
 							<h2>System</h2>
+							<span class="image main"><img src="../images/hardwares.png" alt="" class="center"/></span>
+							<p>
+							The experiment setup is shown in Figure above. The setup consists of the flex fingers, flex sensor, Arduino, valves bank, Realsense camera, a power source, and a force gauge.
+    
+							Flex fingers are pneumatically actuated grippers designed by Festo. It bends forward with the pressure.
+							The flex sensors we used are resistive flex sensors that can insert the sensor into the finger without modifying the current design. 
+							The Arduino serves as a bridge between the flex sensor and the controller.
+							It reads out the sensor readings by measuring the voltage on the circuit and sends them to the main controller on the PC through serial communication. 
+							Valves actuate the flex finger to bend to a specific target. 
+							And Realsense camera provides ground truth measurement on the shape of the flex fingers for characterization. 
+							A power source is used in the sensor circuit to improve the measurement and mitigate the noise. 
+							On the one hand, it provides a stable voltage power supply for the sensor circuit since the power supply from USB is not stable. 
+							On the other hand, it offers an external reference for the built-in ADC in Arduino to have a more accurate and reliable measurement. 
+							At last, a force gauge is used to measure the external force that is applied to the pressure.
+							</p>
+							
+							
+							<h2>Sensor</h2>
+							<span class="image half"><img src="../images/flex_sensor_w_multiple_tap.png" alt="" class="center"/></span>
+							<p>
+								We made our customized flex sensor with multiple tap point to make a better measurement of the finger shape.
+								The advantages of this approach is we can gather more information about the measured object and avoid the hysteresis bevaviour we observed 
+								during initial test.
+							</p>
+
+							<p>
+								We also implemented a vision-based measurement system to make ground truth measurements. We chose to use the position displacement between each marker along 
+								the finger as the metric to describe the deformation of the soft finger. Then we can find the mapping between the resistance distribution of the flex sensor 
+								and the shape of the soft finger. The mapping is constructed using regression methods.
+							</p>
+
+							<h2>Control</h2>
+							<span class="image half"><img src="../images/position_control.gif" alt="" class="center"/></span>
+							<p>
+								Using the measurement we get from the flex sensor, we are able to control the fingers based on PID and feedforward control.
+								Note that we didn't using the customized flex sensor since the finger itself has only one control input and cannot deform arbitrarily.
+							</p>
+							
+							<h2>Simulation</h2>
+							<span class="image quarter"><img src="../images/finger_side_by_side.png" alt="" class="center"/></span>
+							<p>
+								In this work, we used Simulation Open Framework Architecture (SOFA) to build a Finite Element Method (FEM) based dynamic model and use this FEM model
+								to estimate the external force applied to the soft finger. 
+							</p>
+
+							<h2>Discussion on Sensors</h2>
+							<p>
+								Before we dedicated to the resistive sensor, we tested some other sensor and also trying to fabricate our own sensor. 
+								The sensor we have tested are IMUs and capacitive flex sensors. <br/>
+								IMUs can measure the pose of a rigid point and shows great potential.
+								But due to the packaging contraints, we are not able to integrate it into the finger. <br/>
+								Capacitive flex sensors measures angle displacement between bose ends and can also give accurate results without hysteresis. However, 
+								capacitive flex sensors are very sensitive to the external pressure applied along the sensor. It is not ideal in our application as we want the finger
+								to interact with objects or humans. <br/>
+								Resistive flex sensors are on the other hand, doesn't influced by external pressure. But the results of resistive sensor is affected by how the sensor 
+								is bent, i.e. resistive flex sensors are path-dependent. We believe this path-dependency are causing the hysteresis behaviour. But with some modification, 
+								we are able to make use of this path-dependency and unlock its ability to measure the deformation in details.
+							</p>
+							<span class="image quarter"><img src="../images/optical_fiber_sensor.png" alt="" class="center"/></span>
+							<p>
+								The sensor we tried to fabricate use damaged optical fiber to measure the bending. When it is straight, the optical fiber will be able to transmit light without
+								trouble. As it bends, more light will escape the fiber through the damaged part of the fiber. We can measure the light intensity coming out of the fiber to 
+								measure the bending of the sensor. We use laser cutter to cut the base of the fiber and etch the pattern to be damaged. Then we can glue the fiber to the base
+								and damage the cladding according to the pattern. The sensor we made yield similar hysteresis behaviour as resistive flex sensor. And the results are very sensitive 
+								to the environment lighting as we are using visible light. And the quatlity of the measurement method is not guaranteed. Thus we chose to use the commercial resistive
+								flex sensors.
+							</p>
 
 
-							<h2>Results</h2>
-
-								
-
-							<h2>On-going Continuation</h2>
-								<p>Voltage Measurement</p>
-									Previously, the resistance of each segments along the sensor is measured using internal ADC from arduino.
-									Here we introduced dedicated ADC into the system and tested some circuit to make measurement. We also made 
-									newer flex pcb to make connection more stable. 
-						
-								<p>Vision Measurement</p>
-									We improved the vision measurement system to
-									to measure the shape of the deformed object.
-								
-								<p>Sensor Model based on Neural Network</p>
-
-								<p>Contact Sensing</p>
-
-
-						
+							<h2>On-going Improvement</h2>
+							<ul>
+								<li>We've made some iterations on the the modification on the flex sensor to improve connection </li> 
+								<li>We've introduced dedicated ADCs into the system and redesign circuit to make measurements. </li>
+								<li>We've implemented a faster and more accurate vision system to measure ground truth</li>
+								<li>We've tested our customized sensor without the soft finger and constructed sensor model using neural network</li>
+								<li>We are planning to add capacitive contact sensing to the system so that we can better estimate external force</li>
+							</ul>
+					
 							</div>
 					</div>
 
