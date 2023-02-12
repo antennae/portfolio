@@ -53,7 +53,7 @@
 							<h1>Position Sensing and Control of a Soft Robot Hand</h1>
 							<span class="image quarter"><img src="../images/force_est.gif" alt="" class="center"/></span>
 							<p> 
-								My master thesis project titled "Position Sensing and Control of Soft Bionic Hand". 
+								My master thesis project titled "Position Sensing and Control of Soft Bionic Hand" at Soft Robotics Lab, ETH. 
 								Soft robots can interact safely with humans thanks to their compliance. 
 								This compliance nature makes them ideal for tasks like manipulating some delicate object or collaborating with humans in the future factory. 
 								Precise proprioceptive sensing and controller for the soft robot will be essential to achieve such a future. 
@@ -83,7 +83,7 @@
 							
 							
 							<h2>Sensor</h2>
-							<span class="image half"><img src="../images/flex_sensor_w_multiple_tap.png" alt="" class="center"/></span>
+							<span class="image quarter"><img src="../images/flex_sensor_w_multiple_tap.png" alt="" class="center"/></span>
 							<p>
 								We made our customized flex sensor with multiple tap point to make a better measurement of the finger shape.
 								The advantages of this approach is we can gather more information about the measured object and avoid the hysteresis bevaviour we observed 
@@ -110,16 +110,17 @@
 								to estimate the external force applied to the soft finger. 
 							</p>
 
-							<h2>Discussion on Sensors</h2>
+							<h2>Further Discussion on Sensors</h2>
+							<span class="image main"><img src="../images/sensors.png" alt="" class="center"/></span>
 							<p>
 								Before we dedicated to the resistive sensor, we tested some other sensor and also trying to fabricate our own sensor. 
-								The sensor we have tested are IMUs and capacitive flex sensors. <br/>
-								IMUs can measure the pose of a rigid point and shows great potential.
+								The sensor we have tested are (a) IMUs and (b) capacitive flex sensors. <br/>
+								IMUs like (a) can measure the pose of a rigid point and shows great potential.
 								But due to the packaging contraints, we are not able to integrate it into the finger. <br/>
-								Capacitive flex sensors measures angle displacement between bose ends and can also give accurate results without hysteresis. However, 
+								Capacitive flex sensors like (b) measures angle displacement between bose ends and can also give accurate results without hysteresis. However, 
 								capacitive flex sensors are very sensitive to the external pressure applied along the sensor. It is not ideal in our application as we want the finger
 								to interact with objects or humans. <br/>
-								Resistive flex sensors are on the other hand, doesn't influced by external pressure. But the results of resistive sensor is affected by how the sensor 
+								Resistive flex sensors like (c) are on the other hand, doesn't influced by external pressure. But the results of resistive sensor is affected by how the sensor 
 								is bent, i.e. resistive flex sensors are path-dependent. We believe this path-dependency are causing the hysteresis behaviour. But with some modification, 
 								we are able to make use of this path-dependency and unlock its ability to measure the deformation in details.
 							</p>
@@ -139,6 +140,7 @@
 								<li>We've made some iterations on the the modification on the flex sensor to improve connection </li> 
 								<li>We've introduced dedicated ADCs into the system and redesign circuit to make measurements. </li>
 								<li>We've implemented a faster and more accurate vision system to measure ground truth</li>
+								<li>We've tested a 6 axis force torque sensor so that we can get better force measurement</li>
 								<li>We've tested our customized sensor without the soft finger and constructed sensor model using neural network</li>
 								<li>We are planning to add capacitive contact sensing to the system so that we can better estimate external force</li>
 							</ul>

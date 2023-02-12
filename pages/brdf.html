@@ -50,21 +50,48 @@
 				<!-- Main -->
 					<div id="main">
 						<div class="inner">
-							<h1>Measurement of BRDF</h1>
-							<!-- <span class="image main"><img src="images/pic13.jpg" alt="" /></span> -->
+							<h1>BRDF Measurement</h1>
 								<p> 
-									A device used to measure Bidirectional R Distribution Function.
-									</p>
-							<h2>Abstract</h2>
-								<p>abstract</p>
+									BRDF, stands for bidirectional reflectance distribution functions,
+									is used to describe the reflection properties of a certain surface. It is used 
+									in different applications like remote sensing, detections and computer graphics
+									We build a device to measure the spectral BRDF of both solid and liquid sample and 
+									measured the spectral BRDF of some material.
+								</p>
 
-							<h2>Methods</h2>
-								<p>Methods</p>
+							<h2>Device</h2>
+							<span class="image quarter"><img src="../images/brdf_device.png" alt="" class="center"/></span>
+							<p>
+								The device we built are shown above. We used a hemisphere shell to mount the laser beam
+								The mount holes are scattered on the hemisphere separately and connected to the laser beam 
+								by a fiber connector. The hemisphere was sprayed with black paint.
+								The light was emitted by a fiber bundle, where six fibers were placed around one fiber.
+								A beam of light was emitted by the inner fiber and reflected on the surface of the sample. 
+								The backward reflected light is collected by the outer fiber considering the fact that the fibers are close enough. 
+								The reflected light in other direction can be collected by an unfixed fiber. 
+								Reflected light was measured by a power meter. Compared the reflected power of the sample 
+								and the photometric standard, the BRDF of the sample can be calculated.
+							</p>
+							
 
 							<h2>Results</h2>
-								<p>Results</p>
-						
-						
+							<span class="image half"><img src="../images/brdf_whiteboard.png" alt="" class="center"/></span>
+							<p>
+								We first verify our measurement model by measuring the reflected power of a 
+								standard whiteboard which is assumed to have a Lambert reflection on the surface. As the figure 
+								above, the reflected power distribution in sphere coordinate of the standard whiteboard is 
+								a relative sphere, which shows a good accordance with the Lambert reflection assumption.
+							</p>
+							
+							<span class="image main"><img src="../images/brdf_nacl.png" alt="" class="center"/></span>
+								<p>
+									The figure above presents the distribution of the BRDF at forward 
+									direction at 637nm of NaCl solution of different concentrations in polar axis. It has
+									some interesting properties. The maximum value that the BRDF reach increases as the NaCl solution thickening. 
+									Additionally, the reflected power was more centralized as the concentration of the NaCl solution increased, 
+									in another word, the surface of the NaCl solution is more mirror-like as the NaCl solution 
+									thickening.
+								</p>
 						
 							</div>
 					</div>

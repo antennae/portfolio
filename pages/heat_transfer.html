@@ -51,18 +51,44 @@
 					<div id="main">
 						<div class="inner">
 							<h1>Heat Transfer of a Space Power Source</h1>
-							<!-- <span class="image main"><img src="images/pic13.jpg" alt="" /></span> -->
-								<p> Project for my bachelor thesis project.  
-									Simulation and experiment validation of heat distribution of a space power source
-									</p>
-							<h2>Abstract</h2>
-								<p>abstract</p>
+								<p> 
+									Project for my bachelor thesis project titiled "Heat Analysis of Radioisotope Battery". 
+									Radioisotope battery is a type of power source designed mainly for space exploration. It consists of a radioisotope heater 
+									generate heat constantly, a radiotor emit themal radiation and a photovoltaic cell which convert radiation into electricity.
+									We simulate the heat transfer of the radiosotope battery in space and discuss the impact of its parameters and build a 
+									model and try to experimentally validate our results.
+								</p>
+							<h2>Simulation</h2>
+							<span class="image quarter"><img src="../images/power_source_diag.png" alt="" class="center"/></span>
+							<p>
+								The figure above is our design of this power source. A heat source is in the middle emit thermal radiation. The filter is there to adjust
+								the radiation so that only the light that photovoltaic cell is responsive to are transmitted.
+								We assume the environment is approximate vacuum, environment temperature is 4K, and the emissivity of the radiator and filter model varied. 
+							</p>
+							<p>
+								The simulation results:
+							</p>
+							<span class="image main"><img src="../images/power_source_sim.png" alt=""  class="center"/></span>
+							<p>
+								We've shown that the temperature of the heat source are effected by the emissivity, and the temperature of the battery is effected more
+								by the filter model.
+							</p>
 
-							<h2>Methods</h2>
-								<p>Methods</p>
-
-							<h2>Results</h2>
-								<p>Results</p>
+							<h2>Experiment validation</h2>
+							<span class="image main"><img src="../images/power_source_setup.png" alt=""  class="center"/></span>
+							<p>
+								Based on the simulation above, we built our own experiment model! We substitute the isotope heat source with a electric heater and the 
+								environment cooling effect with some water cooling tube for obvious reason.
+								All the rest remains the same.
+							</p>
+							<p>
+								The entire setup looks like this:
+							</p>
+							<span class="image quarter"><img src="../images/power_source_experiments.jpg" alt=""  class="center"/></span>
+							<p>
+								The emissivity of the the heat source surface is changed due to the oxidation. The filters and photovoltaic cell are deformed due to the insufficient 
+								cooling. But we get electric output from the photovoltaic cell and temperature distribution within this device.
+							</p>
 						
 						
 						

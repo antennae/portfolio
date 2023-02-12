@@ -51,20 +51,29 @@
 					<div id="main">
 						<div class="inner">
 							<h1>On-board Camera</h1>
-							<!-- <span class="image main"><img src="images/pic13.jpg" alt="" /></span> -->
 								<p> 
-									A design of a on-board camera for a micro satellite.
-									</p>
-							<h2>Abstract</h2>
-								<p>abstract</p>
-
-							<h2>Methods</h2>
-								<p>Methods</p>
-
-							<h2>Results</h2>
-								<p>Results</p>
-						
-						
+									A design of a on-board camera for a micro satellite <a href="https://amsat-uk.org/satellites/comms/lilacsat-1/"/> (LilacSat-1/Zidingxiang 1, QB50 CN02)</a>.
+								</p>
+								<span class="image half"><img src="../images/cam_1.PNG" alt="" class="center"/></span>
+								<p>
+									The first iteration is a proof of concept that we can use commercial cammera module to we are able to 
+									make it work and we are able to write the firmware for it. It went smoothly without much trouble
+								</p>
+								<span class="image quarter"><img src="../images/cam_2.png" alt="" class="center"/></span>
+								<p>
+									The second version is to design our own board with a CMOS image sensor OV5640 using STM32 as controller. 
+									Afterwards, we wrote the driver for the sensor on our own. We manage to write a driver that are able to take image, 
+									compress it and send it to the main board. We did run into many obstacles here from PCB design and 
+									assembly to the clock and protocol. But we made it work in the end.
+								</p>
+								<p>
+									The first image we took is my selfie with my own camera:
+								</p>
+								<span class="image half"><img src="../images/selfie.JPG" alt="" class="center"/></span>
+								<p>
+									The camera module made it to the space in the end as a load of LilacSat-1 and 
+									I'm grateful to be involoved in the project as a member of <a href="https://www.qrz.com/db/by2hit">BY2HIT</a>
+								</p>
 						
 							</div>
 					</div>

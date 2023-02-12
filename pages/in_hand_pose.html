@@ -51,16 +51,89 @@
 					<div id="main">
 						<div class="inner">
 							<h1>In-hand Pose Estimation for Robot Arm</h1>
-							<!-- <span class="image main"><img src="images/pic13.jpg" alt="" /></span> -->
-								<p> Project for my semester project. We implemented a algorithmt to estimate the pose of a grasped object within a robotic gripper</p>
-							<h2>Abstract</h2>
-								<p>abstract</p>
+							<span class="image quarter"><img src="../images/arm_and_box.png" alt="" class="center"/></span>
+								<p> 
+									Project for my semester project titled "In-hand Pose Estimation via Haptic Feedback".
+									The context of the project is to use a robot arm with two fingered gripper to replace mechanical parts.
+									For a robot gripper to perform an object manipulation task, a known in-hand pose would be a key to its success.
+									And Pose change during grasping is 
+									unavoidable due to the noise and uncertainty. Therefore we want to estimate the pose of an object 
+									after graspping with minimum sensor used.
+									We implemented a algorithmt to estimate the pose of a grasped object within a robotic gripper</p>
 
 							<h2>Methods</h2>
-								<p>Methods</p>
+							<p> 
+								The algorithm is based on particle filter. 
+								Particle filer use a set of equally weighted particles to represent the 
+								Probability Distribution Function (PDF) of the state.
+								First all the particles will undergo the same system process to get a estimation of the next state PDF.
+								The model to describe the system process is called process model.
+								Then the measurement is taken and the particles are weighted based on the measurement likelihood.
+								Knowing the measurement, a particle will have a higher weight if it is more likely to be the true state.
+								The model to describe the measurement likelihood is called measurement model.
+								Afterwards, the particles are resampled based on their weights to update the estimation of state PDF. 
+								Iterating over these two steps, the estimator will converge to the true probability density function.
+								<br/>
+								We can obtain the prior estimation based on the object pose before graspping. The process model is simulated using a physical 
+								engine. Then we can perform a series of active touch actions as measurement, and infer contact measurement from the force torque reading during the touch actions.
+							</p>
+							<span class="image quarter"><img src="../images/particle_depletion.png" alt="" class="center"/></span>
+							<p>
+								However, in some cases, particle filter suffers greatly from a problem called particle depletion. This is also known as particle
+								degeneracy or sample impoverishment. the Figure above illustrate
+								the problem in a one dimensional state space.
+								The position of the circle on the line represents the state, the size of the circle
+								represents the weights of the particles. In the bottom row,
+								connected circles share the same state after resampling. Only
+								particles with significant weight are resampled, while others
+								are abandoned, the particles converge to only few particles. 
+								The particles is no longer a good representation of the state PDF.
+								<br/>
+								Especially in this application, 
+								the measurement takes value from a discrete set {0,1} with high certainty.
+								Several particles will be assigned dominant weights and particles will soon converge to 
+								these limited number of particles.
+								On way to deal with this is to use large number of particles to cover all the possible states
+								but it requires a lot of calculation power.
+								Another approach is to use a method called manifold particle filter.
+							</p>
+							
+							<span class="image quarter"><img src="../images/manifold.png" alt="" class="center"/></span>
+								<p>
+									The idea of the manifold particle filter is illustrated in the figure 
+									above. Based on the contact condition, the set of object states 
+									constitutes lower-dimensional manifolds in the state space of the
+									object. 
+									The intersaction of A and B is the contact manifold that contains 
+									the set of all states in non-penetrating contact with the contact 
+									surface. The rest free space are the remaining poses that not in contact.
+									If the particle is sampled from the free space, 
+									we will propogate the particles normally. 
+									While if the particle is sampled from the contact manifold,
+									the conventional particles are ineffective and the 
+									so called dual particles are used instead.
+								</p>
+									Dual particle is a a logical inverse of the conventional
+									particles. 
+									Conventional particles are propagated using the process model and
+									weighted based on the measurement model.
+									Dual particles are sampled from the measurement model and
+									weighted using the process model.
+									In this way, the sample process will make sure that 
+									dual particles satisfy the contact conditions. The weighting process 
+									evaluates how well they agree with the prediction process of the process
+									model. In this way, the estimator can achieves good performance with discriminative observations
+									and avoid the particle depletion issue
+								</p>
+
 
 							<h2>Results</h2>
-								<p>Results</p>
+							<span class="image quarter"><img src="../images/in_hand_pose.gif" alt="" class="center"/></span>
+								<p>
+									The above shows how the process of this estimation algorithm. To save the computation time, the object is simplified and the gripper is represented by the small box
+									above the object.
+									After grasping, the object is made to be in contact with a given surface, Then this contact is used as a measurement to refine the estimation of the object pose.
+								</p>
 						
 						
 						
