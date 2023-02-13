@@ -1,2 +1,2 @@
 # My portfolio
-My portfolio, created based on some great template from html5up.net
+My portfolio, created based on template from html5up.net
