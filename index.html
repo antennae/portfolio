@@ -5,160 +5,718 @@
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
 <html>
-	<head>
-		<title>Sizhe Tian | Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-		<!-- Wrapper -->
-			<div id="wrapper">
 
-				<!-- Header -->
-					<header id="header">
-						<div class="inner">
+<head>
+	<title>Sizhe Tian | Portfolio</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1,
+			user-scalable=no" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<noscript>
+		<link rel="stylesheet" href="assets/css/noscript.css" />
+	</noscript>
+	<script>
+		// show the given page, hide the rest
+		function show(elementID) {
+			// find the requested page and alert if it's not found
+			const ele = document.getElementById(elementID);
+			if (!ele) {
+				alert("no such element");
+				return;
+			}
 
-							<!-- Logo -->
-								<a href="index.html" class="logo">
-									<span class="symbol"><img src="images/logo.svg" alt="" /></span><span class="title">T.sz</span>
-								</a>
+			// get all pages, loop through them and hide them
+			const pages = document.getElementsByClassName('page');
+			for (let i = 0; i < pages.length; i++) {
+				pages[i].style.display = 'none';
+			}
 
-							<!-- Nav -->
-								<nav>
-									<ul>
-										<li><a href="#menu">Menu</a></li>
-									</ul>
-								</nav>
+			// then show the requested page
+			ele.style.display = 'block';
+			window.scrollTo(0,0)
+		}
 
-						</div>
+	</script>
+</head>
+
+<body class="is-preload">
+	<!-- Wrapper -->
+	<div id="wrapper">
+
+		<!-- Header -->
+		<header id="header">
+			<div class="inner">
+
+				<!-- Logo -->
+				<a href="index.html" class="logo">
+					<span class="symbol"><img src="images/logo.svg" alt="" /></span><span class="title">T.sz</span>
+				</a>
+
+				<!-- Nav -->
+				<nav>
+					<ul>
+						<li><a href="#menu">Menu</a></li>
+					</ul>
+				</nav>
+
+			</div>
+		</header>
+
+		<!-- Menu -->
+		<nav id="menu">
+			<h2>Menu</h2>
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<!-- <li><a href="portfolio.html">Portfolio</a></li> -->
+				<li><a href="javascript:show('Page_aboutme');">About Me</a></li>
+				<!-- <li><a href="contact.html">Contact</a></li> -->
+				<!-- <li><a href="elements.html">Element</a></li> -->
+			</ul>
+		</nav>
+
+		<!-- Main -->
+		<div id="main">
+			<!-- index -->
+			<div class="inner">
+				<div id="Page1" class="page" style="">
+					<header>
+						<h1>Hi, my name is Sizhe Tian.</h1>
+						<p><strong>I'm a master student from ETHZ. I study mechanical engineering
+								with focus on
+								robotics.</strong></p>
+						<p>Following are some of my past projects. You can find more about me <a
+								href="javascript:show('Page_aboutme');">here</a>.</p>
 					</header>
+					<section class="tiles">
+						<article class="style1">
+							<span class="image">
+								<img src="images/three_fingers_on_arm.jpg" alt="" />
+							</span>
+							<a href="javascript:show('Page_resistive');">
+								<h2>Position Sensing and Control of a Soft Robot Hand</h2>
+								<div class="content">
+									<p>Proprioceptive Sensing and Control of Soft Bionic Hand</p>
+								</div>
+							</a>
+						</article>
+						<article class="style3">
+							<span class="image">
+								<img src="images/manifold.png" alt="" />
+							</span>
+							<a href="javascript:show('Page_inhand');">
+								<h2>In-hand Pose Estimation for Robot Arm</h2>
+								<div class="content">
+									<p>A pose estimation algorithm for a grasped object based on particle
+										filter</p>
+								</div>
+							</a>
+						</article>
+						<article class="style4">
+							<span class="image">
+								<img src="images/power_source.jpg" alt="" />
+							</span>
+							<a href="javascript:show('Page_heat_transfer');">
+								<h2>Heat Transfer of a Space Power Source</h2>
+								<div class="content">
+									<p>Simulation and experiment validation of heat distribution of a
+										space power source
+									</p>
+								</div>
+							</a>
+						</article>
+						<article class="style5">
+							<span class="image">
+								<img src="images/brdf.jpg" alt="" />
+							</span>
+							<a href="javascript:show('Page_brdf');">
+								<h2>BRDF Measurement</h2>
+								<div class="content">
+									<p>A device used to measure Bidirectional R Distribution Function.</p>
+								</div>
+							</a>
+						</article>
+						<article class="style6">
+							<span class="image">
+								<img src="images/cam.jpg" alt="" />
+							</span>
+							<a href="javascript:show('Page_cam');">
+								<h2>On-board Camera</h2>
+								<div class="content">
+									<p>A design of a on-board camera for a micro satellite.</p>
+								</div>
+							</a>
+						</article>
+						<article class="style2">
+							<span class="image">
+								<img src="images/monitor_board.jpg" alt="" />
+							</span>
+							<a href="javascript:show('Page_iot');">
+								<h2>Safety hazard Monitor</h2>
+								<div class="content">
+									<p>A smart device to monitoring safety hazard.</p>
+								</div>
+							</a>
+						</article>
 
-				<!-- Menu -->
-					<nav id="menu">
-						<h2>Menu</h2>
-						<ul>
-							<li><a href="index.html">Home</a></li>
-							<li><a href="portfolio.html">Portfolio</a></li>
-							<li><a href="aboutme.html">About Me</a></li>
-							<!-- <li><a href="contact.html">Contact</a></li> -->
-							<!-- <li><a href="elements.html">Element</a></li> -->
-						</ul>
-					</nav>
+					</section>
+				</div>
+			</div>
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
-							<header>
-								<h1>Hi, my name is Sizhe Tian.</h1>
-								<p><strong>I'm a master student from ETHZ. I study mechanical engineering with focus on robotics.</strong></p>
-								<p>Following are some of my past projects. You can find more about me <a href="aboutme.html">here</a>.</p>
-							</header>
-							<section class="tiles">
-								<article class="style1">
-									<span class="image">
-										<img src="images/three_fingers_on_arm.jpg" alt="" />
-									</span>
-									<a href="pages/resistive.html">
-										<h2>Position Sensing and Control of a Soft Robot Hand</h2>
-										<div class="content">
-											<p>Proprioceptive Sensing and Control of Soft Bionic Hand</p>
-										</div>
-									</a>
-								</article>
-								<article class="style3">
-									<span class="image">
-										<img src="images/manifold.png" alt="" />
-									</span>
-									<a href="pages/in_hand_pose.html">
-										<h2>In-hand Pose Estimation for Robot Arm</h2>
-										<div class="content">
-											<p>A pose estimation algorithm for a grasped object based on particle filter</p>
-										</div>
-									</a>
-								</article>
-								<article class="style4">
-									<span class="image">
-										<img src="images/power_source.jpg" alt="" />
-									</span>
-									<a href="pages/heat_transfer.html">
-										<h2>Heat Transfer of a Space Power Source</h2>
-										<div class="content">
-											<p>Simulation and experiment validation of heat distribution of a space power source</p>
-										</div>
-									</a>
-								</article>
-								<article class="style5">
-									<span class="image">
-										<img src="images/brdf.jpg" alt="" />
-									</span>
-									<a href="pages/brdf.html">
-										<h2>BRDF Measurement</h2>
-										<div class="content">
-											<p>A device used to measure Bidirectional R Distribution Function.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style6">
-									<span class="image">
-										<img src="images/cam.jpg" alt="" />
-									</span>
-									<a href="pages/camera.html">
-										<h2>On-board Camera</h2>
-										<div class="content">
-											<p>A design of a on-board camera for a micro satellite.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style2">
-									<span class="image">
-										<img src="images/monitor_board.jpg" alt="" />
-									</span>
-									<a href="pages/iot_monitor.html">
-										<h2>Safety hazard Monitor</h2>
-										<div class="content">
-											<p>A smart device to monitoring safety hazard.</p>
-										</div>
-									</a>
-								</article>
+			<!-- about me -->
+			<div class="inner">
+				<div id="Page_aboutme" class="page" style="display:none">
+					<h1>About Me</h1>
+					<div class="row">
+						<div class="col-6 col-12-medium">
+							<span class="image ninety_percent"><img src="./images/me.jpg" alt="" /></span>
+						</div>
+						<div class="col-6 col-12-medium">
+							<p>
+								Hi there, my name is Sizhe Tian. I'm a master student from ETHZ.
+								I study mechanical engineering with focus on robotics. I'm interested
+								in the sensing,
+								modeling and robotics.
+							</p>
+							<h2>What I can do</h2>
+								<p>
+								<strong>Engineering Tools:</strong> <br />
+									SOLIDWORKS <i class="fa fa-circle" style=" vertical-align: middle;
+										font-size:5px""></i>
+									AutoCAD <i class=" fa fa-circle" style=" vertical-align: middle;
+										font-size:5px""></i>
+									Fusion 360 <i class=" fa fa-circle" style=" vertical-align: middle;
+										font-size:5px""></i>
+									Altium Designer <i class=" fa fa-circle" style=" vertical-align:
+										middle; font-size:5px""></i>
 
-							</section>
+									Git <i class=" fa fa-circle" style=" vertical-align: middle;
+										font-size:5px""></i>
+									Robot Operating System (ROS) <i class=" fa fa-circle" style="
+										vertical-align: middle; font-size:5px""></i>
+									Docker <i class=" fa fa-circle" style=" vertical-align: middle;
+										font-size:5px""></i>
+									Keras <i class=" fa fa-circle" style=" vertical-align: middle;
+										font-size:5px""></i>
+									Tensorflow <i class=" fa fa-circle" style=" vertical-align: middle;
+										font-size:5px""></i>
+									ANSYS <i class=" fa fa-circle" style=" vertical-align: middle;
+										font-size:5px""></i>
+									COMSOL <br/>
+								<strong>Programming language:</strong><br/>
+									C/C++ <i class=" fa fa-circle" style=" vertical-align: middle;
+										font-size:5px""></i>
+									Python <i class=" fa fa-circle" style=" vertical-align: middle;
+										font-size:5px""></i>
+									MATLAB <br/>
+								<strong>Skills</strong><br/>
+									Basic machining <i class=" fa fa-circle" style=" vertical-align:
+										middle; font-size:5px""></i>
+									Silicone casting <br/>
+								<strong>Languages:</strong><br/>
+									Chinese(Native)<i class=" fa fa-circle" style=" vertical-align:
+										middle; font-size:5px""></i>
+									English(Fluent)<i class=" fa fa-circle" style=" vertical-align:
+										middle; font-size:5px""></i>
+									German(A2)
+								</p>
+							<h2>What I like to do</h2>
+								<p>
+									In my free time, I like to do parkour and calisthenics, play
+									video games, or cook some good meals for myself.
+								</p>
 						</div>
 					</div>
+					<a href="javascript:show('Page1');" class="button">Home</a>
+				</div>
+			</div>
+					
+			<!-- resistive -->
+			<div class=" inner">
+				<div id="Page_resistive" class="page" style="display:none">
+					<h1>Position Sensing and Control of a Soft Robot Hand</h1>
+					<h2>Dec 2021 - July 2022 - </h2>
+					<span class="image quarter"><img src="images/force_est.gif" alt=""
+							class="center" /></span>
+					<p>
+						My master thesis project titled "Position Sensing and Control of
+						Soft Bionic
+						Hand" at Soft Robotics Lab, ETH. <br />
 
+						Soft robots can interact safely with humans thanks to their
+						compliance.
+						This compliance nature makes them ideal for tasks like manipulating
+						delicate
+						objects or collaborating with humans in the future factory.
+						Precise proprioceptive sensing and controller for the soft robot
+						will be
+						essential to achieve such a future.
+						In this project, we tested several approaches to proprioceptively
+						measure the
+						deformation of a 3d-printed pneumatically actuated soft robotic
+						finger.
+						We used resistive flex sensors to measure how soft robotic finger
+						curved and
+						implemented a position controller and force estimator based on it.
+						This project's major challenge is the resistive sensor's hysteresis
+						behavior.
+					</p>
+
+					<h2>System</h2>
+					<span class="image main"><img src="images/hardwares.png" alt=""
+							class="center" /></span>
+					<p>
+						The experiment setup is shown in the Figure above. The setup
+						consists of the
+						flex fingers, flex sensor,
+						Arduino, valves bank, Realsense camera, a power source, and a force
+						gauge.
+						<br />
+						Flex fingers are pneumatically actuated grippers designed by Festo.
+						It bends
+						forward with the pressure.
+						The flex sensors we used are resistive flex sensors that can insert
+						the sensor
+						into the finger without modifying the current design.
+						The Arduino serves as a bridge between the flex sensor and the
+						controller.
+						It reads out the sensor readings by measuring the voltage on the
+						circuit and
+						sends them to the main controller on the PC through serial
+						communication.
+						Valves actuate the flex finger to bend to a specific target.
+						And Realsense camera provides ground truth measurement on the shape
+						of the flex
+						fingers for characterization.
+						A power source is used in the sensor circuit to improve the
+						measurement and
+						mitigate the noise.
+						On the one hand, it provides a stable voltage power supply for the
+						sensor
+						circuit since the power supply from USB is not stable.
+						On the other hand, it offers an external reference for the built-in
+						ADC in
+						Arduino to have a more accurate and reliable measurement.
+						At last, a force gauge is used to measure the external force that is
+						applied to
+						the pressure.
+					</p>
+
+
+					<h2>Sensor</h2>
+					<span class="image quarter"><img src="images/flex_sensor_w_multiple_tap.png" alt=""
+							class="center" /></span>
+					<p>
+						We made our customized flex sensor with multiple tap points to
+						better measure
+						the finger shape.
+						The advantages of this approach are we can gather more information
+						about the
+						measured object and
+						avoid the hysteresis behavior we observed during the initial test.
+					</p>
+
+					<p>
+						We also implemented a vision-based measurement system to make ground
+						truth
+						measurements.
+						We used the position displacement between each marker along the
+						finger as the
+						metric to describe how robotics fingers curved.
+						Then we can find the mapping between the flex sensor's resistance
+						distribution
+						and the soft finger's shape.
+						The mapping is constructed using regression methods.
+					</p>
+
+					<h2>Control</h2>
+					<span class="image half"><img src="images/position_control.gif" alt=""
+							class="center" /></span>
+					<p>
+						Using the measurement from the flex sensor, we can control the
+						fingers based on
+						PID and feedforward control.
+						We didn't use the customized flex sensor here since the finger has
+						only one
+						control input and cannot deform arbitrarily.
+					</p>
+
+					<h2>Simulation</h2>
+					<span class="image quarter"><img src="images/finger_side_by_side.png" alt=""
+							class="center" /></span>
+					<p>
+						In this work, we used Simulation Open Framework Architecture (SOFA)
+						to build a
+						Finite Element Method (FEM) based dynamic model and use this FEM
+						model
+						to estimate the external force applied to the soft finger.
+					</p>
+
+					<h2>Further Discussion on Sensors</h2>
+					<span class="image main"><img src="images/sensors.png" alt=""
+							class="center" /></span>
+					<p>
+						Before we dedicated to the resistive sensor, we tested some other
+						sensors and
+						tried fabricating our own sensor.
+						The sensor we have tested are (a) IMUs and (b) capacitive flex
+						sensors. <br />
+						IMUs, like (a), can measure a rigid point's pose and show great
+						potential.
+						But due to the packaging constraints, we cannot integrate it into
+						the finger.
+						<br />
+						Capacitive flex sensors, like (b), measure angle displacement
+						between both ends
+						and can also give accurate results without hysteresis. However,
+						capacitive flex sensors are very sensitive to the external pressure
+						applied
+						along the sensor. Which is undesirable in our application. <br />
+						Resistive flex sensors, like (c), on the other hand, are not
+						influenced by
+						external pressure. But the results of the resistive sensor are
+						affected by how
+						the sensor
+						is bent, i.e., resistive flex sensors are path-dependent. We believe
+						this path
+						dependency is causing the hysteresis behavior. But with some
+						modification,
+						we can utilize this path dependency and unlock its ability to
+						measure the
+						deformation in detail.
+					</p>
+					<span class="image main"><img src="images/optical_fiber_sensor.png" alt=""
+							class="center" /></span>
+					<p>
+						The sensor we tried to fabricate used damaged optical fiber to
+						measure the
+						bending. When it is straight, the optical fiber can transmit light
+						without
+						trouble. However, as it bends, more light will escape the optical
+						fiber through
+						the damaged part of the fiber. So we can measure the light intensity
+						coming out
+						of the optical fiber to
+						measure the bending of the sensor. We use a laser cutter to cut the
+						base of the
+						optical fiber and etch the pattern to be damaged. Then we can glue
+						the optical
+						fiber to the base
+						and damage the cladding according to the pattern. The sensor we made
+						yielded
+						similar hysteresis behavior as the resistive flex sensor. And the
+						results are
+						very sensitive
+						to environmental lighting as we use visible light. And the quality
+						of the
+						measurement method is not guaranteed. Thus we chose to use
+						commercial resistive
+						flex sensors.
+					</p>
+
+
+					<h2>On-going Improvement</h2>
+					<ul>
+						<li>We've made some iterations on the modification on the flex
+							sensor to improve
+							connection </li>
+						<li>We've introduced dedicated ADCs into the system and redesigned
+							the circuit
+							to make measurements. </li>
+						<li>We've implemented a faster and more accurate vision system to
+							measure ground
+							truth</li>
+						<li>We've tested a six axis force torque sensor so that we can get
+							better force
+							measurement</li>
+						<li>We've tested our customized sensor without the soft finger and
+							constructed a
+							sensor model using neural network</li>
+						<li>We are planning to add capacitive contact sensing to the system
+							so that we
+							can better estimate external force</li>
+					</ul>
+
+					<h2>Other experiments We did</h2>
+					<span class="image half"><img src="images/path_dependency.jpg" alt=""
+							class="center" /></span>
+					<p>
+						The figure above shows the experiment to demonstrate the difference
+						between the
+						capacitive and resistive sensors in path dependency. The board is
+						laser cut with
+						a grid of holes,
+						A short pillar is inserted into the holes, and we can define the
+						different paths
+						for the sensor to go through and compare the results.
+					</p>
+					<span class="image quarter"><img src="images/first_iter_exp.png" alt=""
+							class="center" /></span>
+					<p>
+						The first iteration of our customized sensor and its validation
+						experiment on a
+						tube and soft robotic finger. Ground truth is defined as angular
+						displacement
+						between
+						base and tip and is measured using a motion capture system.
+						Later, we realized that the sensor was more capable and implemented
+						a vision
+						measurement system on ourselves.
+					</p>
+					<span class="image quarter"><img src="images/pcb_upgrade.png" alt=""
+							class="center" /></span>
+					<p>
+						Some upgrades in experiments.
+						On the left is a milled pcb to mount some ADC modules.
+						On the right is a ZIF connector for the sensor.
+					</p>
+					<span class="image quarter"><img src="images/arm.jpg" alt=""
+							class="center" /></span>
+					<p>
+						We are using a robot arm to apply forces.
+					</p>
+					<a href="javascript:show('Page1');" class="button">Home</a>
+				</div>
+			</div>
+
+			<div class="inner">
+				<div id="Page_inhand" class="page" style="display:none">
+					<h1>In-hand Pose Estimation for Robot Arm</h1>
+					<h2>Sept 2020 - Jan 2021</h2>
+					<span class="image quarter"><img src="images/arm_and_box.png" alt="" class="center"/></span>
+						<p> 
+							Project for my semester project titled "In-hand Pose Estimation via Haptic Feedback."
+							The context of the project is to use a robot arm with a two-fingered gripper to replace mechanical parts.
+							For a robot gripper to perform an object manipulation task, a known in-hand pose would be a key to its success.
+							And Pose change during grasping is 
+							unavoidable due to the noise and uncertainty. Therefore we want to estimate the pose of an object 
+							after grasping with minimum sensor used.
+							We implemented an algorithm to estimate the pose of a grasped object within a robotic gripper.
+						</p>
+
+					<h2>Methods</h2>
+					<p> 
+						The algorithm is based on the particle filter. 
+						Particle filer uses a set of equally weighted particles to represent the 
+						Probability Distribution Function (PDF) of the state.
+						First, all the particles will undergo the same system process to estimate the next state PDF.
+						The model to describe the system process is called the process model.
+						Then the measurement is taken, and the particles are weighted based on the measurement likelihood.
+						Given the measurement, a particle will be weighted based on how likely it is the true state.
+						The model to describe the measurement likelihood is called the measurement model.
+						Afterward, the particles are resampled based on their weights to update the estimation of the state PDF. 
+						Iterating these two steps, the estimator will converge to the true probability density function.
+						<br/>
+						We can obtain the prior estimation based on the object pose before graspping. The process model is simulated using a physical 
+						engine. Then we can perform a series of active touch actions as measurement and infer contact measurement from the force torque reading during the touch actions.
+					</p>
+					<span class="image quarter"><img src="images/particle_depletion.png" alt="" class="center"/></span>
+					<p>
+						However, in some cases, particle filter suffers greatly from a problem called particle depletion. 
+						This phenomenon is also known as particle degeneracy or sample impoverishment. 
+						The Figure above illustrates the issue in one-dimensional state space. 
+						The circle's position on the line represents the state; the circle's size represents the particles' weights. 
+						In the bottom row,  connected circles share the same state after resampling. 
+						Only particles with significant weight are resampled, while others are abandoned, and the particles converge to only few particles. 
+						As a result, the particles are no longer a good representation of the state PDF.
+						<br/>
+						Especially in this application, the measurement takes value from a discrete set {0,1} with high certainty. 
+						Several particles will be assigned dominant weights, and particles will soon converge to these limited number of particles. 
+						On way to deal with this is to use a large number of particles to cover all the possible states, 
+						but it requires a lot of calculation power. Another approach is to use a method called manifold particle filter.
+					</p>
+					
+					<span class="image quarter"><img src="images/manifold.png" alt="" class="center"/></span>
+						<p>
+							The idea of the manifold particle filter is illustrated in the figure above. 
+							Based on the contact condition, the set of object states constitutes lower-dimensional manifolds in the state space of the object. 
+							The intersection of A and B is the contact manifold that contains the set of all states in non-penetrating contact with the contact surface. 
+							The rest free space represents the remaining poses that are not in contact. 
+							If the particle is sampled from the free space,  we will propagate the particles normally.  
+							 While if the particle is sampled from the contact manifold, the conventional particles are ineffective, and so-called dual particles are used instead.
+						</p>
+						A dual particle is a logical inverse of the conventional particles. 
+						Conventional particles are propagated using the process model and weighted based on the measurement model. 
+						Dual particles are sampled from the measurement model and weighted using the process model. 
+						This way, the sampling process will ensure that dual particles satisfy the contact conditions. 
+						The weighting process evaluates how well they agree with the prediction process of the process model. 
+						In this way, the estimator can achieve good performance with discriminative observations and avoid the particle depletion issue
+						</p>
+
+
+					<h2>Results</h2>
+					<span class="image quarter"><img src="images/in_hand_pose.gif" alt="" class="center"/></span>
+						<p>
+							The above shows how the process of this estimation algorithm. 
+							To save the computation time, the object is simplified, 
+							and the small box above represents the gripper. 
+							After grasping, the object is made to be in contact with a given surface. 
+							Then this contact is used as a measurement to refine the estimation of the object pose.
+						</p>
+					<a href="javascript:show('Page1');" class="button">Home</a>
+				</div>
+			</div>
+
+			<div class="inner">
+				<div id="Page_heat_transfer" calss="page"  style="display:none">
+					<h1>Heat Transfer of a Space Power Source</h1>
+					<h2>Oct 2018 - June 2019</h2>
+						<p> 
+							Project for my bachelor thesis project titiled "Heat Analysis of Radioisotope Battery." 
+							Radioisotope battery is a type of power source designed mainly for space exploration. 
+							It consists of a radioisotope heater that generates heat constantly, 
+							a radiator emitting thermal radiation, 
+							and a photovoltaic cell that converts radiation into electricity. 
+							We simulate the radioisotope battery's heat transfer in space, 
+							discuss the impact of its parameters, build a model, and experimentally validate our results.
+						</p>
+					<h2>Simulation</h2>
+					<span class="image quarter"><img src="images/power_source_diag.png" alt="" class="center"/></span>
+					<p>
+						The figure above is our design for this power source. 
+						A heat source in the middle emits thermal radiation. 
+						The filter adjusts the radiation so that only the light the photovoltaic cell responds to is transmitted. 
+						We assume the environment is an approximate vacuum, the environment temperature is 4K, and the emissivity of the radiator and filter model varied.
+					</p>
+					<p>
+						The simulation results:
+					</p>
+					<span class="image main"><img src="images/power_source_sim.png" alt=""  class="center"/></span>
+					<p>
+						We've shown that emissivity affects the temperature of the heat source, and the temperature of the battery is affected more by the filter model.
+					</p>
+
+					<h2>Experiment validation</h2>
+					<span class="image main"><img src="images/power_source_setup.png" alt=""  class="center"/></span>
+					<p>
+						Based on the simulation above, we built an experiment model! 
+						We substitute the isotope heat source with an electric heater and the environment cooling effect with some water cooling tubes for apparent reasons. 
+						All the rest remains the same.
+					</p>
+					<p>
+						The entire setup looks like this:
+					</p>
+					<span class="image quarter"><img src="images/power_source_experiments.jpg" alt=""  class="center"/></span>
+					<p>
+						The emissivity of the heat source surface is changed due to oxidation. 
+						The filters and photovoltaic cells are deformed due to insufficient cooling. 
+						But we get electric output from the photovoltaic cell and temperature distribution within this device.
+					</p>
+					<a href="javascript:show('Page1');" class="button">Home</a>
+				</div>
+			</div>
+
+			<div class="inner">
+				<div id="Page_brdf" class="page" style="display:none">
+					<h1>BRDF Measurement</h1>
+					<h2>May 2018 - Nov 2018</h2>
+						<p> 
+							BRDF stands for bidirectional reflectance distribution functions and describes the reflection properties of a certain surface. 
+							It is used in applications like remote sensing, detection, and computer graphics. 
+							We built a device to measure the spectral BRDF of both solid and liquid samples and measured the spectral BRDF of some materials.
+						</p>
+
+					<h2>Device</h2>
+					<span class="image quarter"><img src="images/brdf_device.png" alt="" class="center"/></span>
+					<p>
+						The device we built is shown above. 
+						We used a hemisphere shell to mount the laser beam. 
+						The mount holes are scattered on the hemisphere separately and connected to the laser beam by a fiber connector. 
+						The hemisphere was sprayed with black paint. 
+						The light was emitted by a fiber bundle, where six optical fibers were placed around one optical fiber.
+						A beam of light was emitted by the inner fiber and reflected on the surface of the sample. 
+						The backward reflected light is collected by the outer fiber considering the fact that the fibers are close enough. 
+						An unfixed fiber can collect the reflected light in other directions. The reflected light was measured by a power meter. 
+						Compared to the reflected power of the sample and the photometric standard, the BRDF of the sample can be calculated.
+					</p>
+					
+
+					<h2>Results</h2>
+					<span class="image half"><img src="images/brdf_whiteboard.png" alt="" class="center"/></span>
+					<p>
+						We first verify our measurement model by measuring the reflected power of a standard whiteboard 
+						which is assumed to have a Lambert reflection on the surface. 
+						As the figure above, the reflected power distribution in the sphere coordinate of the standard whiteboard is a relative sphere, 
+						which shows good accordance with the Lambert reflection assumption.
+					</p>
+					
+					<span class="image main"><img src="images/brdf_nacl.png" alt="" class="center"/></span>
+						<p>
+							The figure above presents the distribution of the BRDF at a forward direction at 637nm of NaCl solution of different concentrations in the polar axis. 
+							It has some interesting properties.
+							The maximum value that the BRDF reaches increases as the NaCl solution thickens. 
+							Additionally, the reflected power was more centralized as the concentration of the NaCl solution increased. 
+							In other words, the surface of the NaCl solution became more mirror-like as the NaCl solution thickened.
+						</p>
+					<a href="javascript:show('Page1');" class="button">Home</a>
+				</div>
+			</div>
+
+			<div class="inner">
+				<div id="Page_cam"  class="page" style="display:none">
+					<h1>On-board Camera</h1>
+							<h2>Sept 2016 - Mar 2017</h2>
+								<p> 
+									A design of a on-board camera for a micro satellite <a href="https://amsat-uk.org/satellites/comms/lilacsat-1/"/> (LilacSat-1/Zidingxiang 1, QB50 CN02)</a>.
+								</p>
+								<span class="image half"><img src="images/cam_1.PNG" alt="" class="center"/></span>
+								<p>
+									The first iteration is a proof of concept that we can use a commercial camera module to make it work and write the firmware for it. 
+									It went smoothly without much trouble
+								</p>
+								<span class="image quarter"><img src="images/cam_2.png" alt="" class="center"/></span>
+								<p>
+									The second version is to design a PCB board on our own with a CMOS image sensor OV5640 using STM32 as the controller. 
+									Afterward, we wrote the driver for the sensors. 
+									We implemented a driver that can take an image, compress it and send it to the main board. 
+									We encountered many obstacles, from PCB design and assembly to the clock and protocol. But we made it work in the end.
+								</p>
+								<p>
+									The first image we took is my selfie with my own camera:
+								</p>
+								<span class="image half"><img src="images/selfie.JPG" alt="" class="center"/></span>
+								<p>
+									The camera module made it to the space in the end as a load of LilacSat-1 and 
+									I'm grateful to be involved in the project as a member of <a href="https://www.qrz.com/db/by2hit">BY2HIT</a>
+								</p>
+								<a href="javascript:show('Page1');" class="button">Home</a>
+				</div>
+			</div>
+
+			<div class="inner">
+				<div id="Page_iot"  class="page" style="display:none">
+					<h1>IOT Monitor</h1>
+					<h2>July 2016</h2>
+						<p> 
+							A project for an IOT competition. We designed this device to monitor the potential
+							safety hazards such as shaking billboards or unusual behavior of an elevator.
+						</p>
+					<span class="image quarter"><img src="images/iot_structure.png" alt="" class="center"/></span>
+
+						<p>
+							The device consists of three modules: sensing, processing, and communication. 
+							We used solar power as a power supply so the device could work longer without recharging.
+							Sensing modules includes an IMU and a vibration sensor. And communication is done by a wireless RF module.
+							We also include a wireless switch to detect whether the device is firmly attached to a surface.
+						</p>
+						<p>
+							We used the mostly commercial module to build the device, but we designed a power management module. 
+							The PCB board and our device are shown here:
+						</p>
+						<span class="image quarter"><img src="images/iot_monitor.png" alt="" class="center"/></span>
+						<a href="javascript:show('Page1');" class="button">Home</a>
+				</div>
+			</div>
+
+		
+
+		</div>
 				<!-- Footer -->
 					<footer id="footer">
 						<div class="inner">
-							<!-- <section>
-								<h2>Get in touch</h2>
-								<form method="post" action="#">
-									<div class="fields">
-										<div class="field half">
-											<input type="text" name="name" id="name" placeholder="Name" />
-										</div>
-										<div class="field half">
-											<input type="email" name="email" id="email" placeholder="Email" />
-										</div>
-										<div class="field">
-											<textarea name="message" id="message" placeholder="Message"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send" class="primary" /></li>
-									</ul>
-								</form>
-							</section> -->
 							<section>
 								<h2>Follow</h2>
 								<ul class="icons">
-									<!-- <li><a href="#" class="icon brands style2 fa-twitter"><span class="label">Twitter</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-instagram"><span class="label">Instagram</span></a></li> -->
-									<!-- <li><a href="https://www.linkedin.com/in/%E6%80%9D%E5%93%B2-%E7%94%B0-b4443514a/?locale=en_US" class="icon brands style2 fa-linkedin"><span class="label">Linkedin</span></a></li> -->
 									<li><a href="https://github.com/antennae" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
-									<!-- <li><a href="#" class="icon brands style2 fa-500px"><span class="label">500px</span></a></li> -->
-									<!-- <li><a href="call:+41 0763387508" class="icon solid style2 fa-phone"><span class="label">Phone</span></a></li> -->
 									<li><a href="mailto:sitian@ethz.ch" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
 								</ul>
 							</section>
@@ -168,14 +726,15 @@
 						</div>
 					</footer>
 
-			</div>
+	</div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+				<!-- Scripts -->
+				<script src="assets/js/jquery.min.js"></script>
+				<script src="assets/js/browser.min.js"></script>
+				<script src="assets/js/breakpoints.min.js"></script>
+				<script src="assets/js/util.js"></script>
+				<script src="assets/js/main.js"></script>
 
-	</body>
+</body>
+
 </html>
