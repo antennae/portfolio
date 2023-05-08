@@ -9,6 +9,8 @@
 		<title>Sizhe Tian | Portfolio</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+		<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 		<link rel="stylesheet" href="../assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
 	</head>
@@ -52,13 +54,12 @@
 						<div class="inner">
 							<h1>Impedence Control for Robot Arm</h1>
 							<h2>Jan 2023 - Mar 2023</h2>
-							<span class="image quarter"><img src="../images/force_est.gif" alt="" class="center"/></span>
+							<span class="image quarter"><img src="../images/arm_controller.png" alt="" class="center"/></span>
 							<p>
-								A small project for the experiment involved in a paper. 
-							</p>
-							<p>
-								We are implementing a force estimation module for robot.
-								To evaulate the performance of this module, we need to regulate the
+								A small project for the experiment involved in the <a href="./multi-tap.html">project</a>. 
+
+								We aim to implementing a force estimation module for a soft robotic finger.
+								To evaulate the performance of this module, we need to control the
 								force applied and record the force magnitude while applying the force.
 								Here, we use a robot arm to achieve this so that the can apply certain 
 								amount of force at certain direction. 
@@ -66,14 +67,138 @@
 
 							<h2>Controller</h2>
 							<p>
-								The controller is implemented based on operational space controller.
-								The control law can be defined as 
-							</p>
-							<p>
 								The control diagram:
 							</p>
-								
-	
+								<span class="image quarter"><img src="../images/control_diagram.png" alt="" class="center"/></span>
+							
+							<h3>Theory</h3>
+							<h4>Manipulator Equation</h4>
+							<p>
+								From Newton's Law
+								\[
+								M(q) \ddot{q} + b(q, \dot{q}) + g(q) = \tau + J_{ext}^T F_{ext}
+								\]
+								Where \(M(q)\) is mass matrix, \(q\) is generalized coordinates, \(\dot{q}\) is generalized velocity, 
+								\(\ddot{q}\) is generalized acceleration, \(b(q, \dot{q})\) is Coriolis and centrifugal terms, 
+								\(g(q)\) is gravity term, \(\tau\) is generalized torques acting in direction of generalized coordinates, 
+								\(F_{ext}\) is external force and \(J_{ext}\) is its Jacobian.
+
+								By definition:
+								\[
+								w_e =  J_e\dot{q}
+								\]
+								where \($w_e=(v, \omega)^T\) is end-effector speed, \(v\) is linear velocity of end-effecor, 
+								\(\omega\)$ is angular velocity of end-effector \(J_e\) is end-effecor Jacobian.
+								Taking derivate of \(w_e\) we have:
+								\[
+								\dot{w_e} = \dot{J_e}\dot{q} + J_e\ddot{q}
+								\]
+								Additionally, we have:
+								\[
+								\tau =  J_e^T F_e
+								\]
+								Combining above expression, we have manipulator equation:
+								\[
+								\Lambda_e \dot{w_e} + \mu + p = F_e
+								\]
+								Where
+								\[
+								\Lambda_e = (J_e M^{-1} J_e^T)^{-1}
+								\]
+								\[
+								\mu = \Lambda_e J_e M^{-1} b - \Lambda_e \dot{J_e} \dot{q}
+								\]
+								\[
+								p = \Lambda_e J_e M^{-1} g
+								\]
+							</p>
+							<h4>Position control</h4>
+							<p>
+								Position control is running in joint position mode, and based on the following relationship:
+								\[
+								w_e =  J_e\dot{q}
+								\]
+								\(w_e\) is the end-effector speed, which can be defined through feedback:
+								\[
+									e = (p_{target} - p, \Phi(r_{target}, r))^T
+								\]
+								\[
+									w_e^* = K_p e
+								\]
+								\(p\) is position vector, and \(r\) is orientation, \Phi is a mapping to calculate the error between two orientation, \(K_p\) are the parameters.
+								then
+								\[
+								\dot{q} = q^* - q = (J_e^T J_e)^{-1} J_e^T w_e
+								\]
+								\[
+								q^* = q + (J_e^T J_e)^{-1} J_e^T w_e
+								\]
+								We get the command for joint position: \(q^*\)
+							</p>
+							<h4>Hybrid Motion Force Control</h4>
+							<p>
+								Position control is running in joint torque mode, and based on the manipulator equation:
+								\[
+								\Lambda_e \dot{w_e} + \mu + p = F_e
+								\]
+								Which can be rewritten as
+								\[
+								\tau = J^T (\Lambda_e \dot{w_e} + \mu + p)
+								\]
+								desired acceleration can be defined through feedback:
+								\[
+									e = (p_{target} - p, \Phi(r_{target}, r))^T
+								\]
+								\[
+								\dot{w_e}^* = K_p e + K_d (w_e^* - w_e)
+								\]
+								\(p\) is position vector, and \(r\) is orientation, \(\Phi\) is a mapping to calculate the error between two orientation, \(K_p\) are the parameters.
+
+								Additionally, in order to achieve hybrid motion force control, we need to introduce a selection matrix which defines the direction to be constrained, 
+								as well as the external force target.
+								\[
+								\tau = J^T (\Lambda_e S_M \dot{w_e} + S_F F_{c} + \mu + p)
+								\]
+								We can define \(\Sigma_p = Diag(\sigma_x, \sigma_y, \sigma_z)\) and \(\Sigma_r = Diag(\sigma_{rx}, \sigma_{ry}, \sigma_{rz})\), 
+								where \(\sigma\) takes value between 0 and 1 denotes whether the motion on this direction is selected to be controlled 
+								(1 if motion is controlled, 0 if force is controlled)
+
+								Then selection matrix can be defined as
+								\[
+									S_M = \left[
+									\begin{aligned}
+										& C^T \Sigma_p C &\boldsymbol{0} \\
+										& \boldsymbol{0} & C^T \Sigma_r C
+									\end{aligned}
+									\right]
+								\]
+
+								\[
+									S_F = \left[
+									\begin{aligned}
+										& C^T (\boldsymbol{I} - \Sigma_p) C &\boldsymbol{0} \\
+										& \boldsymbol{0} & C^T (\boldsymbol{I} -\Sigma_r) C
+									\end{aligned}
+									\right]
+								\]
+								Then we get calculate toque command \(\tau\).
+							</p>	
+							<h4>Null Space</h4>
+							<p>
+								Null space is the linear subspace of the domain of the map which is mapped to the zero vector. In robotics, 
+								it is used to identify an extra torque that can be applied to the joint without impacting the motion and force at the end-effector.
+								In this case, this extra torque is used to hold the robot in place.
+								Null space mapping is defined as 
+								\[
+									\boldsymbol{N} = \boldsymbol{I} - M^{-1}J^{T}\Lambda J
+								\]
+								The additional torque can be obtained by:
+								\[
+								\tau_{\text{null}} = \boldsymbol{N} (-K\dot{q})
+								\]
+								where \(K\) is control parameter.
+							</p>
+
 							</div>
 					</div>
 
