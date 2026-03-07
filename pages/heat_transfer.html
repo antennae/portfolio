@@ -1,153 +1,81 @@
-<!DOCTYPE HTML>
-<!--
-	Phantom by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Sizhe Tian | Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="../assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-		<!-- Wrapper -->
-			<div id="wrapper">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizhe Tian | Heat Transfer Analysis</title>
+    <link rel="stylesheet" href="../assets/css/v17.css">
+    <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
 
-				<!-- Header -->
-					<header id="header">
-						<div class="inner">
+    <header class="main-nav">
+        <div class="container">
+            <nav>
+                <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">Sizhe Tian</a></div>
+                <div class="nav-links">
+                    <a href="../index.html#work">Work</a>
+                    <a href="../index.html#skills">Capabilities</a>
+                    <a href="../index.html#about">Profile</a>
+                </div>
+            </nav>
+        </div>
+    </header>
 
-							<!-- Logo -->
-								<a href="../index.html" class="logo">
-									<span class="symbol"><img src="../images/logo.svg" alt="" /></span><span class="title">T.sz</span>
-								</a>
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="mono">// CASE_05: Simulation & Thermal</span>
+                <h1>Heat Transfer of a Space Power Source</h1>
+                <p class="mono" style="color: var(--text-muted);">Oct 2018 - June 2019</p>
+            </div>
+        </section>
 
-							<!-- Nav -->
-								<nav>
-									<ul>
-										<li><a href="#menu">Menu</a></li>
-									</ul>
-								</nav>
+        <section class="content-body">
+            <div class="container">
+                <p>
+                    Bachelor thesis project titled "Heat Analysis of Radioisotope Battery." This research explores the thermal management of radioisotope-based power sources designed for deep-space exploration, utilizing photovoltaic conversion of thermal radiation.
+                </p>
 
-						</div>
-					</header>
+                <h2>Thermal Simulation</h2>
+                <div class="content-img">
+                    <img src="../images/power_source_diag.png" alt="Power Source Diagram">
+                    <span>// Design Architecture of the Thermal Battery</span>
+                </div>
+                <p>
+                    We modeled the system in an approximate vacuum at 4K. The simulation discussed the impact of radiator emissivity and filter wavelength-selectivity on the core temperature of the heat source and overall conversion efficiency.
+                </p>
+                <div class="content-img">
+                    <img src="../images/power_source_sim.png" alt="Simulation Results">
+                    <span>// FEM Heat Distribution Map</span>
+                </div>
 
-				<!-- Menu -->
-				<nav id="menu">
-					<h2>Menu</h2>
-					<ul>
-						<li><a href="../index.html">Home</a></li>
-						<li><a href="../portfolio.html">Portfolio</a></li>
-						<li><a href="../aboutme.html">About Me</a></li>
-						<!-- <li><a href="../contact.html">Contact</a></li> -->
-						<!-- <li><a href="elements.html">Element</a></li> -->
-					</ul>
-				</nav>
+                <h2>Experimental Validation</h2>
+                <div class="content-img">
+                    <img src="../images/power_source_setup.png" alt="Experiment Setup Diagram">
+                    <span>// Schematic of the Test Rig</span>
+                </div>
+                <p>
+                    To validate the numerical model, we built a physical test rig substituting the radioisotope source with a high-precision electric heater and simulating the space vacuum's cooling effect with water-cooled heat sinks.
+                </p>
+                <div class="content-img">
+                    <img src="../images/power_source_experiments.jpg" alt="Physical Setup">
+                    <span>// Final Laboratory Experimental Assembly</span>
+                </div>
+            </div>
+        </section>
+    </main>
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
-							<h1>Heat Transfer of a Space Power Source</h1>
-							<h2>Oct 2018 - June 2019</h2>
-								<p> 
-									Project for my bachelor thesis project titiled "Heat Analysis of Radioisotope Battery." 
-									Radioisotope battery is a type of power source designed mainly for space exploration. 
-									It consists of a radioisotope heater that generates heat constantly, 
-									a radiator emitting thermal radiation, 
-									and a photovoltaic cell that converts radiation into electricity. 
-									We simulate the radioisotope battery's heat transfer in space, 
-									discuss the impact of its parameters, build a model, and experimentally validate our results.
-								</p>
-							<h2>Simulation</h2>
-							<span class="image quarter"><img src="../images/power_source_diag.png" alt="" class="center"/></span>
-							<p>
-								The figure above is our design for this power source. 
-								A heat source in the middle emits thermal radiation. 
-								The filter adjusts the radiation so that only the light the photovoltaic cell responds to is transmitted. 
-								We assume the environment is an approximate vacuum, the environment temperature is 4K, and the emissivity of the radiator and filter model varied.
-							</p>
-							<p>
-								The simulation results:
-							</p>
-							<span class="image main"><img src="../images/power_source_sim.png" alt=""  class="center"/></span>
-							<p>
-								We've shown that emissivity affects the temperature of the heat source, and the temperature of the battery is affected more by the filter model.
-							</p>
-
-							<h2>Experiment validation</h2>
-							<span class="image main"><img src="../images/power_source_setup.png" alt=""  class="center"/></span>
-							<p>
-								Based on the simulation above, we built an experiment model! 
-								We substitute the isotope heat source with an electric heater and the environment cooling effect with some water cooling tubes for apparent reasons. 
-								All the rest remains the same.
-							</p>
-							<p>
-								The entire setup looks like this:
-							</p>
-							<span class="image quarter"><img src="../images/power_source_experiments.jpg" alt=""  class="center"/></span>
-							<p>
-								The emissivity of the heat source surface is changed due to oxidation. 
-								The filters and photovoltaic cells are deformed due to insufficient cooling. 
-								But we get electric output from the photovoltaic cell and temperature distribution within this device.
-							</p>
-						
-						
-						
-							</div>
-					</div>
-
-				<!-- Footer -->
-					<footer id="footer">
-						<div class="inner">
-							<!-- <section>
-								<h2>Get in touch</h2>
-								<form method="post" action="#">
-									<div class="fields">
-										<div class="field half">
-											<input type="text" name="name" id="name" placeholder="Name" />
-										</div>
-										<div class="field half">
-											<input type="email" name="email" id="email" placeholder="Email" />
-										</div>
-										<div class="field">
-											<textarea name="message" id="message" placeholder="Message"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send" class="primary" /></li>
-									</ul>
-								</form>
-							</section> -->
-							<section>
-								<h2>Follow</h2>
-								<ul class="icons">
-									<!-- <li><a href="#" class="icon brands style2 fa-twitter"><span class="label">Twitter</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-instagram"><span class="label">Instagram</span></a></li> -->
-									<!-- <li><a href="https://www.linkedin.com/in/%E6%80%9D%E5%93%B2-%E7%94%B0-b4443514a/?locale=en_US" class="icon brands style2 fa-linkedin"><span class="label">Linkedin</span></a></li> -->
-									<li><a href="https://github.com/antennae" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
-									<!-- <li><a href="#" class="icon brands style2 fa-500px"><span class="label">500px</span></a></li> -->
-									<!-- <li><a href="call:+41 0763387508" class="icon solid style2 fa-phone"><span class="label">Phone</span></a></li> -->
-									<li><a href="mailto:sitian@ethz.ch" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
-								</ul>
-							</section>
-							<ul class="copyright">
-								<li>&copy; Sizhe Tian. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</footer>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="../assets/js/jquery.min.js"></script>
-			<script src="../assets/js/browser.min.js"></script>
-			<script src="../assets/js/breakpoints.min.js"></script>
-			<script src="../assets/js/util.js"></script>
-			<script src="../assets/js/main.js"></script>
-
-	</body>
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="mono" style="color: var(--text-muted);">&copy; 2026 SIZHE TIAN // PhD CANDIDATE</span>
+                <span class="mono" style="color: var(--text-muted);">LILLE // ZURICH // SHANGHAI</span>
+            </div>
+        </div>
+    </footer>
+</body>
 </html>

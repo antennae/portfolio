@@ -1,128 +1,70 @@
-<!DOCTYPE HTML>
-<!--
-	Phantom by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Sizhe Tian | Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="../assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-		<!-- Wrapper -->
-			<div id="wrapper">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizhe Tian | IoT Monitor</title>
+    <link rel="stylesheet" href="../assets/css/v17.css">
+    <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
 
-				<!-- Header -->
-					<header id="header">
-						<div class="inner">
+    <header class="main-nav">
+        <div class="container">
+            <nav>
+                <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">Sizhe Tian</a></div>
+                <div class="nav-links">
+                    <a href="../index.html#work">Work</a>
+                    <a href="../index.html#skills">Capabilities</a>
+                    <a href="../index.html#about">Profile</a>
+                </div>
+            </nav>
+        </div>
+    </header>
 
-							<!-- Logo -->
-								<a href="../index.html" class="logo">
-									<span class="symbol"><img src="../images/logo.svg" alt="" /></span><span class="title">T.sz</span>
-								</a>
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="mono">// CASE_08: IoT & Sensing</span>
+                <h1>Safety Hazard Monitor</h1>
+                <p class="mono" style="color: var(--text-muted);">July 2016</p>
+            </div>
+        </section>
 
-							<!-- Nav -->
-								<nav>
-									<ul>
-										<li><a href="#menu">Menu</a></li>
-									</ul>
-								</nav>
+        <section class="content-body">
+            <div class="container">
+                <p>
+                    A low-power IoT device designed for monitoring structural safety hazards, such as vibrating billboards or elevator anomalies. Developed for an IoT hardware competition.
+                </p>
 
-						</div>
-					</header>
+                <h2>Architecture</h2>
+                <div class="content-img">
+                    <img src="../images/iot_structure.png" alt="IoT Structure">
+                    <span>// Modular Design: Sensing, Processing, and RF Communication</span>
+                </div>
+                <p>
+                    The device integrates an <b>IMU</b> and vibration sensor for anomaly detection. It utilizes solar power harvesting for long-term autonomous deployment and an RF module for wireless data logging.
+                </p>
 
-				<!-- Menu -->
-				<nav id="menu">
-					<h2>Menu</h2>
-					<ul>
-						<li><a href="../index.html">Home</a></li>
-						<li><a href="../portfolio.html">Portfolio</a></li>
-						<li><a href="../aboutme.html">About Me</a></li>
-						<!-- <li><a href="../contact.html">Contact</a></li> -->
-						<!-- <li><a href="elements.html">Element</a></li> -->
-					</ul>
-				</nav>
+                <h2>Hardware Implementation</h2>
+                <div class="content-img" style="max-width: 600px;">
+                    <img src="../images/iot_monitor.png" alt="Monitor Hardware">
+                    <span>// Final PCB and Enclosure Prototype</span>
+                </div>
+            </div>
+        </section>
+    </main>
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
-							<h1>IOT Monitor</h1>
-							<h2>July 2016</h2>
-							<!-- <span class="image quarter"><img src="../images/dev_board_long.JPG" alt="" /></span> -->
-								<p> 
-									A project for an IOT competition. We designed this device to monitor the potential
-                                    safety hazards such as shaking billboards or unusual behavior of an elevator.
-								</p>
-							<span class="image quarter"><img src="../images/iot_structure.png" alt="" class="center"/></span>
-
-								<p>
-									The device consists of three modules: sensing, processing, and communication. 
-									We used solar power as a power supply so the device could work longer without recharging.
-                                    Sensing modules includes an IMU and a vibration sensor. And communication is done by a wireless RF module.
-                                    We also include a wireless switch to detect whether the device is firmly attached to a surface.
-								</p>
-								<p>
-									We used the mostly commercial module to build the device, but we designed a power management module. 
-									The PCB board and our device are shown here:
-								</p>
-								<span class="image quarter"><img src="../images/iot_monitor.png" alt="" class="center"/></span>
-									
-							</div>
-					</div>
-
-				<!-- Footer -->
-					<footer id="footer">
-						<div class="inner">
-							<!-- <section>
-								<h2>Get in touch</h2>
-								<form method="post" action="#">
-									<div class="fields">
-										<div class="field half">
-											<input type="text" name="name" id="name" placeholder="Name" />
-										</div>
-										<div class="field half">
-											<input type="email" name="email" id="email" placeholder="Email" />
-										</div>
-										<div class="field">
-											<textarea name="message" id="message" placeholder="Message"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send" class="primary" /></li>
-									</ul>
-								</form>
-							</section> -->
-							<section>
-								<h2>Follow</h2>
-								<ul class="icons">
-									<!-- <li><a href="#" class="icon brands style2 fa-twitter"><span class="label">Twitter</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-instagram"><span class="label">Instagram</span></a></li> -->
-									<!-- <li><a href="https://www.linkedin.com/in/%E6%80%9D%E5%93%B2-%E7%94%B0-b4443514a/?locale=en_US" class="icon brands style2 fa-linkedin"><span class="label">Linkedin</span></a></li> -->
-									<li><a href="https://github.com/antennae" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
-									<!-- <li><a href="#" class="icon brands style2 fa-500px"><span class="label">500px</span></a></li> -->
-									<!-- <li><a href="call:+41 0763387508" class="icon solid style2 fa-phone"><span class="label">Phone</span></a></li> -->
-									<li><a href="mailto:sitian@ethz.ch" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
-								</ul>
-							</section>
-							<ul class="copyright">
-								<li>&copy; Sizhe Tian. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</footer>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="../assets/js/jquery.min.js"></script>
-			<script src="../assets/js/browser.min.js"></script>
-			<script src="../assets/js/breakpoints.min.js"></script>
-			<script src="../assets/js/util.js"></script>
-			<script src="../assets/js/main.js"></script>
-
-	</body>
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="mono" style="color: var(--text-muted);">&copy; 2026 SIZHE TIAN // PhD CANDIDATE</span>
+                <span class="mono" style="color: var(--text-muted);">LILLE // ZURICH // SHANGHAI</span>
+            </div>
+        </div>
+    </footer>
+</body>
 </html>

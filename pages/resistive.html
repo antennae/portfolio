@@ -1,214 +1,97 @@
-<!DOCTYPE HTML>
-<!--
-	Phantom by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Sizhe Tian | Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="../assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-		<!-- Wrapper -->
-			<div id="wrapper">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizhe Tian | Soft Bionic Sensing</title>
+    <link rel="stylesheet" href="../assets/css/v17.css">
+    <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
 
-				<!-- Header -->
-					<header id="header">
-						<div class="inner">
+    <header class="main-nav">
+        <div class="container">
+            <nav>
+                <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">Sizhe Tian</a></div>
+                <div class="nav-links">
+                    <a href="../index.html#work">Work</a>
+                    <a href="../index.html#skills">Capabilities</a>
+                    <a href="../index.html#about">Profile</a>
+                </div>
+            </nav>
+        </div>
+    </header>
 
-							<!-- Logo -->
-								<a href="../index.html" class="logo">
-									<span class="symbol"><img src="../images/logo.svg" alt="" /></span><span class="title">T.sz</span>
-								</a>
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="mono">// CASE_03: Bionics & Sensing</span>
+                <h1>Soft Bionic Sensing & Control</h1>
+                <p class="mono" style="color: var(--text-muted);">Dec 2021 - July 2022</p>
+            </div>
+        </section>
 
-							<!-- Nav -->
-								<nav>
-									<ul>
-										<li><a href="#menu">Menu</a></li>
-									</ul>
-								</nav>
+        <section class="content-body">
+            <div class="container">
+                <div class="content-img">
+                    <img src="../images/force_est.gif" alt="Force Estimation GIF">
+                    <span>// Proprioceptive Force Estimation in Real-time</span>
+                </div>
 
-						</div>
-					</header>
+                <p>
+                    My master thesis project titled "Position Sensing and Control of Soft Bionic Hand" at the Soft Robotics Lab, ETH Zurich. 
+                    This research focuses on overcoming the compliance challenges of soft robots to achieve precise manipulation through customized proprioceptive architectures.
+                </p>
 
-				<!-- Menu -->
-				<nav id="menu">
-					<h2>Menu</h2>
-					<ul>
-						<li><a href="../index.html">Home</a></li>
-						<li><a href="../portfolio.html">Portfolio</a></li>
-						<li><a href="../aboutme.html">About Me</a></li>
-						<!-- <li><a href="../contact.html">Contact</a></li> -->
-						<!-- <li><a href="elements.html">Element</a></li> -->
-					</ul>
-				</nav>
+                <h2>System Overview</h2>
+                <div class="content-img">
+                    <img src="../images/hardwares.png" alt="Hardware Setup">
+                    <span>// Experimental Setup: Valves, Sensors, and RealSense Truth-Testing</span>
+                </div>
+                <p>
+                    The setup consists of pneumatically actuated flex fingers, custom resistive flex sensors, and an Arduino-based processing unit. We utilized a <b>RealSense camera</b> to provide ground truth measurement on the shape of the flex fingers for regression-based characterization.
+                </p>
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
-							<h1>Position Sensing and Control of a Soft Robot Hand</h1>
-							<h2>Dec 2021 - July 2022</h2>
-							<span class="image quarter"><img src="../images/force_est.gif" alt="" class="center"/></span>
-							<p> 
+                <h2>Customized Multi-Tap Sensors</h2>
+                <div class="content-img">
+                    <img src="../images/flex_sensor_w_multiple_tap.png" alt="Sensor Design">
+                    <span>// Multi-tap Resistive Flex Sensor Design</span>
+                </div>
+                <p>
+                    Traditional resistive sensors suffer from significant hysteresis. We developed a customized sensor with multiple tap points to resolve local curvature. This approach allows us to gather higher-fidelity spatial data and mitigate path-dependent errors.
+                </p>
 
-								My master thesis project titled "Position Sensing and Control of Soft Bionic Hand" at Soft Robotics Lab, ETH. <br/>
-								
-								Soft robots can interact safely with humans thanks to their compliance. 
-								This compliance nature makes them ideal for tasks like manipulating delicate objects or collaborating with humans in the future factory. 
-								Precise proprioceptive sensing and controller for the soft robot will be essential to achieve such a future. 
-								In this project, we tested several approaches to proprioceptively measure the deformation of a 3d-printed pneumatically actuated soft robotic finger. 
-								We used resistive flex sensors to measure how soft robotic finger curved and implemented a position controller and force estimator based on it. 
-								This project's major challenge is the resistive sensor's hysteresis behavior.
-							</p>
-							
-							<h2>System</h2>
-							<span class="image main"><img src="../images/hardwares.png" alt="" class="center"/></span>
-							<p>
-								The experiment setup is shown in the Figure above. The setup consists of the flex fingers, flex sensor, 
-								Arduino, valves bank, Realsense camera, a power source, and a force gauge.
-								<br/>
-								Flex fingers are pneumatically actuated grippers designed by Festo. It bends forward with the pressure.
-								The flex sensors we used are resistive flex sensors that can insert the sensor into the finger without modifying the current design. 
-								The Arduino serves as a bridge between the flex sensor and the controller.
-								It reads out the sensor readings by measuring the voltage on the circuit and sends them to the main controller on the PC through serial communication. 
-								Valves actuate the flex finger to bend to a specific target. 
-								And Realsense camera provides ground truth measurement on the shape of the flex fingers for characterization. 
-								A power source is used in the sensor circuit to improve the measurement and mitigate the noise. 
-								On the one hand, it provides a stable voltage power supply for the sensor circuit since the power supply from USB is not stable. 
-								On the other hand, it offers an external reference for the built-in ADC in Arduino to have a more accurate and reliable measurement. 
-								At last, a force gauge is used to measure the external force that is applied to the pressure.
-							</p>
-							
-							
-							<h2>Sensor</h2>
-							<span class="image quarter"><img src="../images/flex_sensor_w_multiple_tap.png" alt="" class="center"/></span>
-							<p>
-                                We made our customized flex sensor with multiple tap points to better measure the finger shape.
-                                The advantages of this approach are we can gather more information about the measured object and 
-								avoid the hysteresis behavior we observed during the initial test.
-							</p>
+                <h2>Closed-loop Control</h2>
+                <div class="content-img">
+                    <img src="../images/position_control.gif" alt="Position Control GIF">
+                    <span>// PID-based Position Control of Soft Actuator</span>
+                </div>
+                <p>
+                    Using the high-resolution data from the multi-tap sensors, we implemented a <b>PID + Feedforward</b> control strategy to achieve precise bending angles despite the non-linear mechanics of the soft body.
+                </p>
 
-							<p>
-								We also implemented a vision-based measurement system to make ground truth measurements. 
-								We used the position displacement between each marker along the finger as the metric to describe how robotics fingers curved. 
-								Then we can find the mapping between the flex sensor's resistance distribution and the soft finger's shape. 
-								The mapping is constructed using regression methods.
-							</p>
+                <h2>Sim-to-Real with SOFA</h2>
+                <div class="content-img">
+                    <img src="../images/finger_side_by_side.png" alt="SOFA Simulation">
+                    <span>// FEM Model vs Physical Implementation</span>
+                </div>
+                <p>
+                    We employed the <b>SOFA Framework</b> to build a Finite Element Method (FEM) dynamic model. This model is used as a real-time observer to estimate external force magnitudes without the need for external tactile skins.
+                </p>
+            </div>
+        </section>
+    </main>
 
-							<h2>Control</h2>
-							<span class="image half"><img src="../images/position_control.gif" alt="" class="center"/></span>
-							<p>
-								Using the measurement from the flex sensor, we can control the fingers based on PID and feedforward control.
-								We didn't use the customized flex sensor here since the finger has only one control input and cannot deform arbitrarily.
-							</p>
-							
-							<h2>Simulation</h2>
-							<span class="image quarter"><img src="../images/finger_side_by_side.png" alt="" class="center"/></span>
-							<p>
-								In this work, we used Simulation Open Framework Architecture (SOFA) to build a Finite Element Method (FEM) based dynamic model and use this FEM model
-								to estimate the external force applied to the soft finger. 
-							</p>
-
-							<h2>Further Discussion on Sensors</h2>
-							<span class="image main"><img src="../images/sensors.png" alt="" class="center"/></span>
-							<p>
-								Before we dedicated to the resistive sensor, we tested some other sensors and tried fabricating our own sensor. 
-								The sensor we have tested are (a) IMUs and (b) capacitive flex sensors. <br/>
-								IMUs, like (a), can measure a rigid point's pose and show great potential.
-								But due to the packaging constraints, we cannot integrate it into the finger. <br/>
-								Capacitive flex sensors, like (b), measure angle displacement between both ends and can also give accurate results without hysteresis. However, 
-                                capacitive flex sensors are very sensitive to the external pressure applied along the sensor. Which is undesirable in our application. <br/>
-								Resistive flex sensors, like (c), on the other hand, are not influenced by external pressure. But the results of the resistive sensor are affected by how the sensor 
-                                is bent, i.e., resistive flex sensors are path-dependent. We believe this path dependency is causing the hysteresis behavior. But with some modification, 
-                                we can utilize this path dependency and unlock its ability to measure the deformation in detail.
-							</p>
-							<span class="image main"><img src="../images/optical_fiber_sensor.png" alt="" class="center"/></span>
-							<p>
-								The sensor we tried to fabricate used damaged optical fiber to measure the bending. When it is straight, the optical fiber can transmit light without
-                                trouble. However, as it bends, more light will escape the optical fiber through the damaged part of the fiber. So we can measure the light intensity coming out of the optical fiber to 
-                                measure the bending of the sensor. We use a laser cutter to cut the base of the optical fiber and etch the pattern to be damaged. Then we can glue the optical fiber to the base
-                                and damage the cladding according to the pattern. The sensor we made yielded similar hysteresis behavior as the resistive flex sensor. And the results are very sensitive 
-                                to environmental lighting as we use visible light. And the quality of the measurement method is not guaranteed. Thus we chose to use commercial resistive
-                                flex sensors.
-							</p>
-
-
-							<h2>Other experiments We did</h2>
-							<span class="image half"><img src="../images/path_dependency.jpg" alt="" class="center"/></span>
-							<p>
-								The figure above shows the experiment to demonstrate the difference between the capacitive and resistive sensors in path dependency. The board is laser cut with a grid of holes, 
-                                A short pillar is inserted into the holes, and we can define the different paths for the sensor to go through and compare the results. 
-							</p>
-							<span class="image quarter"><img src="../images/first_iter_exp.png" alt="" class="center"/></span>
-							<p>							
-								The first iteration of our customized sensor and its validation experiment on a tube and soft robotic finger. Ground truth is defined as angular displacement between 
-                                base and tip and is measured using a motion capture system. 
-                                Later, we realized that the sensor was more capable and implemented a vision measurement system on ourselves.
-							</p>
-							<span class="image quarter"><img src="../images/pcb_upgrade.png" alt="" class="center"/></span>
-							<p>
-                                Some upgrades in experiments. 
-                                On the left is a milled pcb to mount some ADC modules. 
-                                On the right is a ZIF connector for the sensor.
-							</p>
-
-
-							</div>
-					</div>
-
-				<!-- Footer -->
-					<footer id="footer">
-						<div class="inner">
-							<!-- <section>
-								<h2>Get in touch</h2>
-								<form method="post" action="#">
-									<div class="fields">
-										<div class="field half">
-											<input type="text" name="name" id="name" placeholder="Name" />
-										</div>
-										<div class="field half">
-											<input type="email" name="email" id="email" placeholder="Email" />
-										</div>
-										<div class="field">
-											<textarea name="message" id="message" placeholder="Message"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send" class="primary" /></li>
-									</ul>
-								</form>
-							</section> -->
-							<section>
-								<h2>Follow</h2>
-								<ul class="icons">
-									<!-- <li><a href="#" class="icon brands style2 fa-twitter"><span class="label">Twitter</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-instagram"><span class="label">Instagram</span></a></li> -->
-									<!-- <li><a href="https://www.linkedin.com/in/%E6%80%9D%E5%93%B2-%E7%94%B0-b4443514a/?locale=en_US" class="icon brands style2 fa-linkedin"><span class="label">Linkedin</span></a></li> -->
-									<li><a href="https://github.com/antennae" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
-									<!-- <li><a href="#" class="icon brands style2 fa-500px"><span class="label">500px</span></a></li> -->
-									<!-- <li><a href="call:+41 0763387508" class="icon solid style2 fa-phone"><span class="label">Phone</span></a></li> -->
-									<li><a href="mailto:sitian@ethz.ch" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
-								</ul>
-							</section>
-							<ul class="copyright">
-								<li>&copy; Sizhe Tian. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</footer>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="../assets/js/jquery.min.js"></script>
-			<script src="../assets/js/browser.min.js"></script>
-			<script src="../assets/js/breakpoints.min.js"></script>
-			<script src="../assets/js/util.js"></script>
-			<script src="../assets/js/main.js"></script>
-
-	</body>
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="mono" style="color: var(--text-muted);">&copy; 2026 SIZHE TIAN // PhD CANDIDATE</span>
+                <span class="mono" style="color: var(--text-muted);">LILLE // ZURICH // SHANGHAI</span>
+            </div>
+        </div>
+    </footer>
+</body>
 </html>

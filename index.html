@@ -1,203 +1,275 @@
-<!DOCTYPE HTML>
-<!--
-	Phantom by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Sizhe Tian | Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-		<!-- Wrapper -->
-			<div id="wrapper">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizhe Tian | PhD & Robotics Engineer</title>
+    <link rel="stylesheet" href="assets/css/v17.css">
+    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
 
-				<!-- Header -->
-					<header id="header">
-						<div class="inner">
+    <!-- Header -->
+    <header class="main-nav">
+        <div class="container">
+            <nav>
+                <div class="logo">Sizhe Tian</div>
+                <div class="nav-links">
+                    <a href="#work">Research</a>
+                    <a href="#skills">Capabilities</a>
+                    <a href="#about">Profile</a>
+                </div>
+            </nav>
+        </div>
+    </header>
 
-							<!-- Logo -->
-								<a href="index.html" class="logo">
-									<span class="symbol"><img src="images/logo.svg" alt="" /></span><span class="title">T.sz</span>
-								</a>
+    <main>
+        <!-- 100vh Hero -->
+        <section class="hero">
+            <div class="container">
+                <span class="mono" style="margin-bottom: 2rem; display: block;">// PhD Portfolio 2026</span>
+                <h1>Sensing, Control <span>& Robotics.</span></h1>
+                <p>Developing high-precision sensing architectures and robust control systems for autonomous platforms and complex mechatronic systems.</p>
+                <a href="#work" class="btn-cta">Explore Case Studies <i class="fas fa-arrow-right" style="margin-left: 10px;"></i></a>
+            </div>
+        </section>
 
-							<!-- Nav -->
-								<nav>
-									<ul>
-										<li><a href="#menu">Menu</a></li>
-									</ul>
-								</nav>
+        <!-- Unified Research Section -->
+        <section id="work">
+            <div class="container">
+                <div class="section-head">
+                    <span class="mono">01. Selected Research</span>
+                    <h2>Technical Case Studies</h2>
+                </div>
 
-						</div>
-					</header>
+                <div class="work-grid">
+                    <!-- PhD 1 -->
+                    <a href="#" class="work-card">
+                        <div class="work-img"><img src="images/real_and_sim.png" alt="Anatomical Design"></div>
+                        <div class="work-body">
+                            <span class="mono">Current // PhD // Design</span>
+                            <h3>Bio-faithful Anatomical Design</h3>
+                            <p>Design and fabrication of high-fidelity prostatic phantoms using multi-material 3D printing and synthetic tissue modeling.</p>
+                            <div class="work-tags">
+                                <span>CAD</span><span>3D Printing</span><span>Materials</span>
+                            </div>
+                        </div>
+                    </a>
 
-				<!-- Menu -->
-					<nav id="menu">
-						<h2>Menu</h2>
-						<ul>
-							<li><a href="index.html">Home</a></li>
-							<li><a href="portfolio.html">Portfolio</a></li>
-							<li><a href="aboutme.html">About Me</a></li>
-							<!-- <li><a href="contact.html">Contact</a></li> -->
-							<!-- <li><a href="elements.html">Element</a></li> -->
-						</ul>
-					</nav>
+                    <!-- PhD 2 -->
+                    <a href="#" class="work-card">
+                        <div class="work-img"><img src="images/real_and_sim.png" alt="Simulation"></div>
+                        <div class="work-body">
+                            <span class="mono">Current // PhD // Simulation</span>
+                            <h3>Real-time Soft Body Simulation</h3>
+                            <p>Implementation of FEM-based prostatic models within the SOFA Framework for interactive surgical training scenarios.</p>
+                            <div class="work-tags">
+                                <span>SOFA</span><span>FEM</span><span>C++</span>
+                            </div>
+                        </div>
+                    </a>
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
-							<header>
-								<h1>Hi, my name is Sizhe Tian.</h1>
-								<p><strong>I'm a master student from ETHZ. I study mechanical engineering with focus on robotics.</strong></p>
-								<p>Following are some of my past projects. You can find more about me <a href="aboutme.html">here</a>.</p>
-							</header>
-							<section class="tiles">
-								<article class="style1">
-									<span class="image">
-										<img src="images/real_and_sim.png" alt="" />
-									</span>
-									<a href="pages/multi-tap.html">
-										<h2>Model-based Force Estimation</h2>
-										<div class="content">
-											<p>Model-based Force Estimation in a Soft Actuator using Multi-Tap Resistive Curvature Measurements</p>
-										</div>
-									</a>
-								</article>
-								<article class="style1">
-									<span class="image">
-										<img src="images/robot_arm.png" alt="" />
-									</span>
-									<a href="pages/robot_arm.html">
-										<h2>Impedance Controller for Robotic Arm</h2>
-										<div class="content">
-											<p>Hybrid Motion Force Control</p>
-										</div>
-									</a>
-								</article>
-								<article class="style1">
-									<span class="image">
-										<img src="images/three_fingers_on_arm.jpg" alt="" />
-									</span>
-									<a href="pages/resistive.html">
-										<h2>Position Sensing and Control of a Soft Robot Hand</h2>
-										<div class="content">
-											<p>Proprioceptive Sensing and Control of Soft Bionic Hand</p>
-										</div>
-									</a>
-								</article>
-								<article class="style3">
-									<span class="image">
-										<img src="images/manifold.png" alt="" />
-									</span>
-									<a href="pages/in_hand_pose.html">
-										<h2>In-hand Pose Estimation for Robot Arm</h2>
-										<div class="content">
-											<p>A pose estimation algorithm for a grasped object based on particle filter</p>
-										</div>
-									</a>
-								</article>
-								<article class="style4">
-									<span class="image">
-										<img src="images/power_source.jpg" alt="" />
-									</span>
-									<a href="pages/heat_transfer.html">
-										<h2>Heat Transfer of a Space Power Source</h2>
-										<div class="content">
-											<p>Simulation and experiment validation of heat distribution of a space power source</p>
-										</div>
-									</a>
-								</article>
-								<article class="style5">
-									<span class="image">
-										<img src="images/brdf.jpg" alt="" />
-									</span>
-									<a href="pages/brdf.html">
-										<h2>BRDF Measurement</h2>
-										<div class="content">
-											<p>A device used to measure Bidirectional R Distribution Function.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style6">
-									<span class="image">
-										<img src="images/cam.jpg" alt="" />
-									</span>
-									<a href="pages/camera.html">
-										<h2>On-board Camera</h2>
-										<div class="content">
-											<p>A design of a on-board camera for a micro satellite.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style2">
-									<span class="image">
-										<img src="images/monitor_board.jpg" alt="" />
-									</span>
-									<a href="pages/iot_monitor.html">
-										<h2>Safety hazard Monitor</h2>
-										<div class="content">
-											<p>A smart device to monitoring safety hazard.</p>
-										</div>
-									</a>
-								</article>
+                    <!-- PhD 3 -->
+                    <a href="#" class="work-card">
+                        <div class="work-img"><img src="images/real_and_sim.png" alt="Control"></div>
+                        <div class="work-body">
+                            <span class="mono">Current // PhD // Control</span>
+                            <h3>Inverse Model-based Control</h3>
+                            <p>Utilizing SoftRobots.Inverse for high-precision actuation of soft robotic phantoms in constrained environments.</p>
+                            <div class="work-tags">
+                                <span>SoftRobots</span><span>Inverse Kinematics</span><span>Python</span>
+                            </div>
+                        </div>
+                    </a>
 
-							</section>
-						</div>
-					</div>
+                    <!-- PhD 4 -->
+                    <a href="#" class="work-card">
+                        <div class="work-img"><img src="images/real_and_sim.png" alt="Validation"></div>
+                        <div class="work-body">
+                            <span class="mono">Current // PhD // Integration</span>
+                            <h3>Hardware-in-the-Loop Validation</h3>
+                            <p>Real-time integration of sensor feedback and actuator control via Serial/ROS for bio-faithful interaction testing.</p>
+                            <div class="work-tags">
+                                <span>ROS</span><span>Serial</span><span>Sensors</span>
+                            </div>
+                        </div>
+                    </a>
 
-				<!-- Footer -->
-					<footer id="footer">
-						<div class="inner">
-							<!-- <section>
-								<h2>Get in touch</h2>
-								<form method="post" action="#">
-									<div class="fields">
-										<div class="field half">
-											<input type="text" name="name" id="name" placeholder="Name" />
-										</div>
-										<div class="field half">
-											<input type="email" name="email" id="email" placeholder="Email" />
-										</div>
-										<div class="field">
-											<textarea name="message" id="message" placeholder="Message"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send" class="primary" /></li>
-									</ul>
-								</form>
-							</section> -->
-							<section>
-								<h2>Follow</h2>
-								<ul class="icons">
-									<!-- <li><a href="#" class="icon brands style2 fa-twitter"><span class="label">Twitter</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-instagram"><span class="label">Instagram</span></a></li> -->
-									<!-- <li><a href="https://www.linkedin.com/in/%E6%80%9D%E5%93%B2-%E7%94%B0-b4443514a/?locale=en_US" class="icon brands style2 fa-linkedin"><span class="label">Linkedin</span></a></li> -->
-									<li><a href="https://github.com/antennae" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
-									<!-- <li><a href="#" class="icon brands style2 fa-500px"><span class="label">500px</span></a></li> -->
-									<!-- <li><a href="call:+41 0763387508" class="icon solid style2 fa-phone"><span class="label">Phone</span></a></li> -->
-									<li><a href="mailto:sitian@ethz.ch" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
-								</ul>
-							</section>
-							<ul class="copyright">
-								<li>&copy; Sizhe Tian. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</footer>
+                    <!-- MSc 1 -->
+                    <a href="pages/multi-tap.html" class="work-card">
+                        <div class="work-img"><img src="images/real_and_sim.png" alt="Force Estimation"></div>
+                        <div class="work-body">
+                            <span class="mono">MSc // Modeling // Sensing</span>
+                            <h3>Model-based Force Estimation</h3>
+                            <p>Curvature-based force estimation for soft actuators using multi-tap resistive sensors. Validated through FEM and experiment.</p>
+                            <div class="work-tags">
+                                <span>FEM</span><span>C++</span><span>ROS</span>
+                            </div>
+                        </div>
+                    </a>
 
-			</div>
+                    <!-- MSc 2 -->
+                    <a href="pages/robot_arm.html" class="work-card">
+                        <div class="work-img"><img src="images/robot_arm.png" alt="Impedance Control"></div>
+                        <div class="work-body">
+                            <span class="mono">MSc // Control // Manipulation</span>
+                            <h3>Impedance Control Strategy</h3>
+                            <p>Hybrid motion-force control for robotic arms, enabling high-precision interaction in unstructured environments.</p>
+                            <div class="work-tags">
+                                <span>Control</span><span>C++</span><span>Real-time</span>
+                            </div>
+                        </div>
+                    </a>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+                    <!-- MSc 3 -->
+                    <a href="pages/resistive.html" class="work-card">
+                        <div class="work-img"><img src="images/three_fingers_on_arm.jpg" alt="Soft Bionics"></div>
+                        <div class="work-body">
+                            <span class="mono">MSc // Bionics // Sensing</span>
+                            <h3>Soft Bionic Sensing</h3>
+                            <p>Proprioceptive sensing architectures for multi-fingered soft bionic systems, bridging the gap between design and control.</p>
+                            <div class="work-tags">
+                                <span>Soft Robotics</span><span>Sensing</span><span>Python</span>
+                            </div>
+                        </div>
+                    </a>
 
-	</body>
+                    <!-- MSc 4 -->
+                    <a href="pages/in_hand_pose.html" class="work-card">
+                        <div class="work-img"><img src="images/manifold.png" alt="Pose Estimation"></div>
+                        <div class="work-body">
+                            <span class="mono">MSc // Algorithms // Tracking</span>
+                            <h3>In-hand Pose Estimation</h3>
+                            <p>Particle filter based algorithm for real-time tracking of grasped objects using manifold analysis.</p>
+                            <div class="work-tags">
+                                <span>Algorithms</span><span>CV</span><span>Python</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div style="margin-top: 5rem; text-align: center;">
+                    <a href="archive.html" class="btn-cta" style="background: transparent; color: var(--text); border: 1px solid var(--border);">
+                        View Project Archive (Inc. Bachelor's) <i class="fas fa-archive" style="margin-left: 10px;"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strictly Aligned Capabilities -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-head">
+                    <span class="mono">02. Engineering Stack</span>
+                    <h2>Technical Capabilities</h2>
+                </div>
+                
+                <div class="skills-container">
+                    <div class="skill-row">
+                        <div class="skill-label">
+                            <i class="fas fa-terminal"></i>
+                            <h4>Software</h4>
+                        </div>
+                        <div class="skill-content">
+                            <div class="skill-item-group">
+                                <b>Core Languages</b>
+                                <p>C++ (High Precision), Python, MATLAB</p>
+                            </div>
+                            <div class="skill-item-group">
+                                <b>Ecosystem</b>
+                                <p>ROS / ROS2, SOFA Framework, Git, Docker</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-row">
+                        <div class="skill-label">
+                            <i class="fas fa-microchip"></i>
+                            <h4>Hardware</h4>
+                        </div>
+                        <div class="skill-content">
+                            <div class="skill-item-group">
+                                <b>Design & Sim</b>
+                                <p>SOLIDWORKS, Fusion 360, ANSYS, COMSOL</p>
+                            </div>
+                            <div class="skill-item-group">
+                                <b>Prototyping</b>
+                                <p>PCB Prototyping (Altium), CNC, 3D Printing</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-row">
+                        <div class="skill-label">
+                            <i class="fas fa-brain"></i>
+                            <h4>Specialty</h4>
+                        </div>
+                        <div class="skill-content">
+                            <div class="skill-item-group">
+                                <b>Control Systems</b>
+                                <p>Impedance, Hybrid, Model-Predictive Control</p>
+                            </div>
+                            <div class="skill-item-group">
+                                <b>Research</b>
+                                <p>Soft Robotics, Sim-to-Real, Haptics</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile & Availability -->
+        <section id="about">
+            <div class="container">
+                <div class="profile-flex">
+                    <div class="profile-info">
+                        <div class="section-head">
+                            <span class="mono">03. Credentials</span>
+                            <h2>Researcher Profile</h2>
+                        </div>
+                        <p>
+                            Mechanical and robotics engineer bridging theoretical modeling with physical implementation. Currently a PhD Candidate at <strong>Inria</strong> and the <strong>University of Lille</strong>.
+                        </p>
+                        <p>
+                            MSc from <strong>ETH Zurich</strong>. Focused on delivering high-precision architectures for the next generation of intelligent robotic systems.
+                        </p>
+                        <div class="profile-links">
+                            <a href="https://www.linkedin.com/in/sizhe-tian-b4443514a/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                            <a href="https://github.com/antennae" target="_blank"><i class="fab fa-github"></i></a>
+                            <a href="mailto:sitian@ethz.ch"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="availability-card">
+                        <span class="mono" style="margin-bottom: 2rem;">// Opportunity</span>
+                        <h3 style="font-size: 2.5rem; font-weight: 900; line-height: 1.1; letter-spacing: -1.2px; margin-bottom: 2rem;">Open for R&D <br/>Roles in 2026.</h3>
+                        <p style="font-size: 0.95rem; color: var(--text-muted);">Seeking positions in robotic control, sensing architectures, or surgical simulation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="mono" style="color: var(--text-muted);">&copy; 2026 SIZHE TIAN // PhD CANDIDATE</span>
+                <span class="mono" style="color: var(--text-muted);">LILLE // ZURICH // SHANGHAI</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
 </html>

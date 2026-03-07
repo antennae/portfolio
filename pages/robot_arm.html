@@ -1,256 +1,96 @@
-<!DOCTYPE HTML>
-<!--
-	Phantom by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Sizhe Tian | Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-		<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-		<link rel="stylesheet" href="../assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-		<!-- Wrapper -->
-			<div id="wrapper">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizhe Tian | Impedance Control</title>
+    <link rel="stylesheet" href="../assets/css/v17.css">
+    <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
 
-				<!-- Header -->
-					<header id="header">
-						<div class="inner">
+    <header class="main-nav">
+        <div class="container">
+            <nav>
+                <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">Sizhe Tian</a></div>
+                <div class="nav-links">
+                    <a href="../index.html#work">Work</a>
+                    <a href="../index.html#skills">Capabilities</a>
+                    <a href="../index.html#about">Profile</a>
+                </div>
+            </nav>
+        </div>
+    </header>
 
-							<!-- Logo -->
-								<a href="../index.html" class="logo">
-									<span class="symbol"><img src="../images/logo.svg" alt="" /></span><span class="title">T.sz</span>
-								</a>
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="mono">// CASE_02: Control & Manipulation</span>
+                <h1>Impedance Control for Robotic Arm</h1>
+                <p class="mono" style="color: var(--text-muted);">Jan 2023 - Mar 2023</p>
+            </div>
+        </section>
 
-							<!-- Nav -->
-								<nav>
-									<ul>
-										<li><a href="#menu">Menu</a></li>
-									</ul>
-								</nav>
+        <section class="content-body">
+            <div class="container">
+                <div class="content-img">
+                    <img src="../images/arm_controller.png" alt="Arm Controller">
+                    <span>// Robot Arm Control Interface</span>
+                </div>
 
-						</div>
-					</header>
+                <p>
+                    A research module developed for evaluating force estimation performance in soft robotic systems. We implemented a high-precision force control strategy using a rigid robotic arm to apply specific force magnitudes in arbitrary directions.
+                </p>
 
-				<!-- Menu -->
-				<nav id="menu">
-					<h2>Menu</h2>
-					<ul>
-						<li><a href="../index.html">Home</a></li>
-						<li><a href="../portfolio.html">Portfolio</a></li>
-						<li><a href="../aboutme.html">About Me</a></li>
-						<!-- <li><a href="../contact.html">Contact</a></li> -->
-						<!-- <li><a href="elements.html">Element</a></li> -->
-					</ul>
-				</nav>
+                <h2>Controller Architecture</h2>
+                <p>The control strategy integrates position and torque control to achieve hybrid motion-force interaction.</p>
+                <div class="content-img">
+                    <img src="../images/control_diagram.png" alt="Control Diagram">
+                    <span>// Hybrid Motion-Force Control Loop</span>
+                </div>
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
-							<h1>Impedence Control for Robot Arm</h1>
-							<h2>Jan 2023 - Mar 2023</h2>
-							<span class="image quarter"><img src="../images/arm_controller.png" alt="" class="center"/></span>
-							<p>
-								A small project for the experiment involved in the <a href="./multi-tap.html">project</a>. 
+                <h2>Theoretical Foundation</h2>
+                <h3>Manipulator Equation</h3>
+                <p>
+                    Based on Newton's Law:
+                    \[
+                    M(q) \ddot{q} + b(q, \dot{q}) + g(q) = \tau + J_{ext}^T F_{ext}
+                    \]
+                    Where \(M(q)\) is the mass matrix, \(q\) is generalized coordinates, \(b(q, \dot{q})\) represents Coriolis/centrifugal terms, and \(g(q)\) is gravity.
+                </p>
 
-								We aim to implementing a force estimation module for a soft robotic finger.
-								To evaulate the performance of this module, we need to control the
-								force applied and record the force magnitude while applying the force.
-								Here, we use a robot arm to achieve this so that the can apply certain 
-								amount of force at certain direction. 
-							</p>
+                <h3>Hybrid Motion Force Control</h3>
+                <p>
+                    To achieve hybrid interaction, we introduce a selection matrix that defines constrained directions:
+                    \[
+                    \tau = J^T (\Lambda_e S_M \dot{w_e} + S_F F_{c} + \mu + p)
+                    \]
+                    We define \(\Sigma_p = Diag(\sigma_x, \sigma_y, \sigma_z)\) to switch between motion (1) and force (0) control modes dynamically across different axes.
+                </p>
 
-							<h2>Controller</h2>
-							<p>
-								The control diagram:
-							</p>
-								<span class="image quarter"><img src="../images/control_diagram.png" alt="" class="center"/></span>
-							
-							<h3>Theory</h3>
-							<h4>Manipulator Equation</h4>
-							<p>
-								From Newton's Law
-								\[
-								M(q) \ddot{q} + b(q, \dot{q}) + g(q) = \tau + J_{ext}^T F_{ext}
-								\]
-								Where \(M(q)\) is mass matrix, \(q\) is generalized coordinates, \(\dot{q}\) is generalized velocity, 
-								\(\ddot{q}\) is generalized acceleration, \(b(q, \dot{q})\) is Coriolis and centrifugal terms, 
-								\(g(q)\) is gravity term, \(\tau\) is generalized torques acting in direction of generalized coordinates, 
-								\(F_{ext}\) is external force and \(J_{ext}\) is its Jacobian.
+                <h3>Null Space Optimization</h3>
+                <p>
+                    We utilize the null space of the Jacobian to apply internal joint torques that don't affect the end-effector pose, used here for secondary tasks like posture maintenance:
+                    \[
+                    \tau_{\text{null}} = (\boldsymbol{I} - M^{-1}J^{T}\Lambda J) (-K\dot{q})
+                    \]
+                </p>
+            </div>
+        </section>
+    </main>
 
-								By definition:
-								\[
-								w_e =  J_e\dot{q}
-								\]
-								where \($w_e=(v, \omega)^T\) is end-effector speed, \(v\) is linear velocity of end-effecor, 
-								\(\omega\)$ is angular velocity of end-effector \(J_e\) is end-effecor Jacobian.
-								Taking derivate of \(w_e\) we have:
-								\[
-								\dot{w_e} = \dot{J_e}\dot{q} + J_e\ddot{q}
-								\]
-								Additionally, we have:
-								\[
-								\tau =  J_e^T F_e
-								\]
-								Combining above expression, we have manipulator equation:
-								\[
-								\Lambda_e \dot{w_e} + \mu + p = F_e
-								\]
-								Where
-								\[
-								\Lambda_e = (J_e M^{-1} J_e^T)^{-1}
-								\]
-								\[
-								\mu = \Lambda_e J_e M^{-1} b - \Lambda_e \dot{J_e} \dot{q}
-								\]
-								\[
-								p = \Lambda_e J_e M^{-1} g
-								\]
-							</p>
-							<h4>Position control</h4>
-							<p>
-								Position control is running in joint position mode, and based on the following relationship:
-								\[
-								w_e =  J_e\dot{q}
-								\]
-								\(w_e\) is the end-effector speed, which can be defined through feedback:
-								\[
-									e = (p_{target} - p, \Phi(r_{target}, r))^T
-								\]
-								\[
-									w_e^* = K_p e
-								\]
-								\(p\) is position vector, and \(r\) is orientation, \Phi is a mapping to calculate the error between two orientation, \(K_p\) are the parameters.
-								then
-								\[
-								\dot{q} = q^* - q = (J_e^T J_e)^{-1} J_e^T w_e
-								\]
-								\[
-								q^* = q + (J_e^T J_e)^{-1} J_e^T w_e
-								\]
-								We get the command for joint position: \(q^*\)
-							</p>
-							<h4>Hybrid Motion Force Control</h4>
-							<p>
-								Position control is running in joint torque mode, and based on the manipulator equation:
-								\[
-								\Lambda_e \dot{w_e} + \mu + p = F_e
-								\]
-								Which can be rewritten as
-								\[
-								\tau = J^T (\Lambda_e \dot{w_e} + \mu + p)
-								\]
-								desired acceleration can be defined through feedback:
-								\[
-									e = (p_{target} - p, \Phi(r_{target}, r))^T
-								\]
-								\[
-								\dot{w_e}^* = K_p e + K_d (w_e^* - w_e)
-								\]
-								\(p\) is position vector, and \(r\) is orientation, \(\Phi\) is a mapping to calculate the error between two orientation, \(K_p\) are the parameters.
-
-								Additionally, in order to achieve hybrid motion force control, we need to introduce a selection matrix which defines the direction to be constrained, 
-								as well as the external force target.
-								\[
-								\tau = J^T (\Lambda_e S_M \dot{w_e} + S_F F_{c} + \mu + p)
-								\]
-								We can define \(\Sigma_p = Diag(\sigma_x, \sigma_y, \sigma_z)\) and \(\Sigma_r = Diag(\sigma_{rx}, \sigma_{ry}, \sigma_{rz})\), 
-								where \(\sigma\) takes value between 0 and 1 denotes whether the motion on this direction is selected to be controlled 
-								(1 if motion is controlled, 0 if force is controlled)
-
-								Then selection matrix can be defined as
-								\[
-									S_M = \left[
-									\begin{aligned}
-										& C^T \Sigma_p C &\boldsymbol{0} \\
-										& \boldsymbol{0} & C^T \Sigma_r C
-									\end{aligned}
-									\right]
-								\]
-
-								\[
-									S_F = \left[
-									\begin{aligned}
-										& C^T (\boldsymbol{I} - \Sigma_p) C &\boldsymbol{0} \\
-										& \boldsymbol{0} & C^T (\boldsymbol{I} -\Sigma_r) C
-									\end{aligned}
-									\right]
-								\]
-								Then we get calculate toque command \(\tau\).
-							</p>	
-							<h4>Null Space</h4>
-							<p>
-								Null space is the linear subspace of the domain of the map which is mapped to the zero vector. In robotics, 
-								it is used to identify an extra torque that can be applied to the joint without impacting the motion and force at the end-effector.
-								In this case, this extra torque is used to hold the robot in place.
-								Null space mapping is defined as 
-								\[
-									\boldsymbol{N} = \boldsymbol{I} - M^{-1}J^{T}\Lambda J
-								\]
-								The additional torque can be obtained by:
-								\[
-								\tau_{\text{null}} = \boldsymbol{N} (-K\dot{q})
-								\]
-								where \(K\) is control parameter.
-							</p>
-
-							</div>
-					</div>
-
-				<!-- Footer -->
-					<footer id="footer">
-						<div class="inner">
-							<!-- <section>
-								<h2>Get in touch</h2>
-								<form method="post" action="#">
-									<div class="fields">
-										<div class="field half">
-											<input type="text" name="name" id="name" placeholder="Name" />
-										</div>
-										<div class="field half">
-											<input type="email" name="email" id="email" placeholder="Email" />
-										</div>
-										<div class="field">
-											<textarea name="message" id="message" placeholder="Message"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send" class="primary" /></li>
-									</ul>
-								</form>
-							</section> -->
-							<section>
-								<h2>Follow</h2>
-								<ul class="icons">
-									<!-- <li><a href="#" class="icon brands style2 fa-twitter"><span class="label">Twitter</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-instagram"><span class="label">Instagram</span></a></li> -->
-									<!-- <li><a href="https://www.linkedin.com/in/%E6%80%9D%E5%93%B2-%E7%94%B0-b4443514a/?locale=en_US" class="icon brands style2 fa-linkedin"><span class="label">Linkedin</span></a></li> -->
-									<li><a href="https://github.com/antennae" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
-									<!-- <li><a href="#" class="icon brands style2 fa-500px"><span class="label">500px</span></a></li> -->
-									<!-- <li><a href="call:+41 0763387508" class="icon solid style2 fa-phone"><span class="label">Phone</span></a></li> -->
-									<li><a href="mailto:sitian@ethz.ch" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
-								</ul>
-							</section>
-							<ul class="copyright">
-								<li>&copy; Sizhe Tian. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</footer>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="../assets/js/jquery.min.js"></script>
-			<script src="../assets/js/browser.min.js"></script>
-			<script src="../assets/js/breakpoints.min.js"></script>
-			<script src="../assets/js/util.js"></script>
-			<script src="../assets/js/main.js"></script>
-
-	</body>
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="mono" style="color: var(--text-muted);">&copy; 2026 SIZHE TIAN // PhD CANDIDATE</span>
+                <span class="mono" style="color: var(--text-muted);">LILLE // ZURICH // SHANGHAI</span>
+            </div>
+        </div>
+    </footer>
+</body>
 </html>

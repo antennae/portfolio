@@ -1,132 +1,106 @@
-<!DOCTYPE HTML>
-<!--
-	Phantom by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Sizhe Tian | Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="../assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-		<!-- Wrapper -->
-			<div id="wrapper">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizhe Tian | Force Estimation</title>
+    <link rel="stylesheet" href="../assets/css/v17.css">
+    <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
 
-				<!-- Header -->
-					<header id="header">
-						<div class="inner">
+    <header class="main-nav">
+        <div class="container">
+            <nav>
+                <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">Sizhe Tian</a></div>
+                <div class="nav-links">
+                    <a href="../index.html#work">Work</a>
+                    <a href="../index.html#skills">Capabilities</a>
+                    <a href="../index.html#about">Profile</a>
+                </div>
+            </nav>
+        </div>
+    </header>
 
-							<!-- Logo -->
-								<a href="../index.html" class="logo">
-									<span class="symbol"><img src="../images/logo.svg" alt="" /></span><span class="title">T.sz</span>
-								</a>
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="mono">// CASE_01: Modeling & Sensing</span>
+                <h1>Multi-Tap Resistive Sensing & FEM Modeling</h1>
+                <p class="mono" style="color: var(--text-muted);">Published in IEEE RA-L, 2024</p>
+            </div>
+        </section>
 
-							<!-- Nav -->
-								<nav>
-									<ul>
-										<li><a href="#menu">Menu</a></li>
-									</ul>
-								</nav>
+        <section class="content-body">
+            <div class="container">
+                <div class="content-img">
+                    <img src="../images/paper_finger_1.png" alt="Soft Robotic Finger">
+                    <span>// Soft Robotic Finger with Multi-tap Sensing</span>
+                </div>
 
-						</div>
-					</header>
+                <p>
+                    This research, based on my master's thesis at ETH Zurich, has been published in <b>IEEE Robotics and Automation Letters (RA-L)</b>. 
+                    The project introduces a high-resolution proprioceptive sensing architecture for soft robots by multi-tapping commercial resistive flex sensors.
+                </p>
+                <p>
+                    By integrating these multi-tapped sensors with a <b>Finite Element Method (FEM)</b> model in the SOFA Framework, we achieved real-time estimation of both the robot's shape and external force magnitudes without requiring external vision or tactile skins.
+                </p>
 
-				<!-- Menu -->
-				<nav id="menu">
-					<h2>Menu</h2>
-					<ul>
-						<li><a href="../index.html">Home</a></li>
-						<li><a href="../portfolio.html">Portfolio</a></li>
-						<li><a href="../aboutme.html">About Me</a></li>
-						<!-- <li><a href="../contact.html">Contact</a></li> -->
-						<!-- <li><a href="elements.html">Element</a></li> -->
-					</ul>
-				</nav>
+                <div style="margin: 3rem 0; padding: 2rem; background: var(--bg-subtle); border-left: 4px solid var(--accent); border-radius: 4px;">
+                    <h4 class="mono" style="margin-bottom: 1rem;">Full Citation</h4>
+                    <p style="font-family: var(--mono); font-size: 0.85rem; color: var(--text); margin-bottom: 1.5rem;">
+                        S. Tian, B. G. Cangan, S. E. Navarro, A. Beger, C. Duriez and R. K. Katzschmann, "Multi-Tap Resistive Sensing and FEM Modeling Enables Shape and Force Estimation in Soft Robots," in IEEE Robotics and Automation Letters, vol. 9, no. 3, pp. 2830-2837, March 2024.
+                    </p>
+                    <a href="https://doi.org/10.1109/LRA.2023.3339434" target="_blank" class="btn-cta" style="padding: 0.8rem 1.5rem; font-size: 0.8rem;">
+                        View on IEEE Xplore <i class="fas fa-external-link-alt" style="margin-left: 8px;"></i>
+                    </a>
+                </div>
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
-							<h1>Model-based Force Estimation in a Soft Actuator using Multi-Tap Resistive Curvature Measurements</h1>
-							<h2>Sept 2022 - </h2>
-							<span class="image quarter"><img src="../images/paper_finger_1.png" alt="" class="center"/></span>
-							<p>
-								A paper based on my master thesis. 
-								This project revolves around the development of a data-driven sensor model using modified commercial sensors 
-								and the construction of a Finite Element Method (FEM) model for a soft robotic finger. 
-								By combining the sensor model and the FEM model, our objective is to accurately estimate the external forces applied to the soft finger.
-							</p>
-							<p>
-								Currently, the manuscript is being prepared for submission to the 
-								IEEE Robotics and Automation Letters by mid-May 2023. 
-								To access the current version of the manuscript, please click <a href="./ResistiveProprioception.pdf">here</a>.
-							</p>
-							<h2>Abstract</h2>
-							<p> 
-								Soft robots require intrinsic proprioceptive sensing to freely function in unstructured environments.Measuring changes in capacitance, resistance, or magnetic field strength are methods to estimate deformations in soft grippers. Among these methods, resistance-based sensors have the advantage that their measurement can be less susceptible to external influences and more effectively packaged in tight spaces.
-							</p>
-							<p>
-								In this work, we extend the capabilities of commercially available resistive flex sensors by making multi-tapping and using Finite Element Method (FEM) to estimate soft body deformation under actuation input and external force disturbances.Multi-tapping provides local resolution for deformation, and the FEM model is calibrated against force measurement to estimate the magnitude of an external force acting on a pneumatically actuated soft finger at known arbitrary locations. Our experiments show that with multi-tapping, resistive flex sensing is adequate for sensing deformation with non-constant curvature. And combining this sensor with the FEM model gives robot the ability to estimate external forces.
-							</p>	
-							<p>
-								The combined sensor and modeling approach can eventually be integrated into robotic manipulation platforms for autonomous grasping in unstructured or human-centric environments. The resulting robotic manipulator will remain inherently safe and compliant while not requiring external sensors to reason about the system state.
-							</p>
+                <h2>Abstract</h2>
+                <p> 
+                    We address the challenge of reliable and accurate proprioception in soft robots, specifically soft robots with tight packaging constraints and relying only on internally embedded sensors. In our approach, we <b>multi-tap</b> an off-the-shelf resistive sensor by creating multiple electrical connections onto the resistive layer, providing improved resolution of local deformations.
+                </p>
+                <p>
+                    These measurements inform a model based on a <b>Finite Element Method (FEM)</b> that estimates the shape of the soft body and the magnitude of an external force. Our model-based approach estimates soft body deformation with approximately <b>3% average relative error</b>, while external force disturbance estimation achieved an <b>11% relative error</b> within a range of 0 to 5 N.
+                </p>
 
-							</div>
-					</div>
+                <h2>Key Results</h2>
+                <div class="img-grid">
+                    <div class="content-img" style="margin: 0;">
+                        <img src="../images/force_est.gif" alt="Force Estimation">
+                        <span>// Real-time Force Magnitude Estimation</span>
+                    </div>
+                    <div class="content-img" style="margin: 0;">
+                        <img src="../images/real_and_sim.png" alt="FEM Validation">
+                        <span>// FEM Model vs. Physical Shape Validation</span>
+                    </div>
+                </div>
+                <p>
+                    Experiments demonstrate that the combined sensing and modeling approach can be integrated into soft manipulation platforms to enable features such as identifying the shape and material properties of objects being grasped, relying entirely on embedded sensing.
+                </p>
+            </div>
+        </section>
+    </main>
 
-				<!-- Footer -->
-					<footer id="footer">
-						<div class="inner">
-							<!-- <section>
-								<h2>Get in touch</h2>
-								<form method="post" action="#">
-									<div class="fields">
-										<div class="field half">
-											<input type="text" name="name" id="name" placeholder="Name" />
-										</div>
-										<div class="field half">
-											<input type="email" name="email" id="email" placeholder="Email" />
-										</div>
-										<div class="field">
-											<textarea name="message" id="message" placeholder="Message"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send" class="primary" /></li>
-									</ul>
-								</form>
-							</section> -->
-							<section>
-								<h2>Follow</h2>
-								<ul class="icons">
-									<!-- <li><a href="#" class="icon brands style2 fa-twitter"><span class="label">Twitter</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li> -->
-									<!-- <li><a href="#" class="icon brands style2 fa-instagram"><span class="label">Instagram</span></a></li> -->
-									<!-- <li><a href="https://www.linkedin.com/in/%E6%80%9D%E5%93%B2-%E7%94%B0-b4443514a/?locale=en_US" class="icon brands style2 fa-linkedin"><span class="label">Linkedin</span></a></li> -->
-									<li><a href="https://github.com/antennae" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
-									<!-- <li><a href="#" class="icon brands style2 fa-500px"><span class="label">500px</span></a></li> -->
-									<!-- <li><a href="call:+41 0763387508" class="icon solid style2 fa-phone"><span class="label">Phone</span></a></li> -->
-									<li><a href="mailto:sitian@ethz.ch" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
-								</ul>
-							</section>
-							<ul class="copyright">
-								<li>&copy; Sizhe Tian. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</footer>
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="mono" style="color: var(--text-muted);">&copy; 2026 SIZHE TIAN // PhD CANDIDATE</span>
+                <span class="mono" style="color: var(--text-muted);">LILLE // ZURICH // SHANGHAI</span>
+            </div>
+        </div>
+    </footer>
 
-			</div>
-
-		<!-- Scripts -->
-			<script src="../assets/js/jquery.min.js"></script>
-			<script src="../assets/js/browser.min.js"></script>
-			<script src="../assets/js/breakpoints.min.js"></script>
-			<script src="../assets/js/util.js"></script>
-			<script src="../assets/js/main.js"></script>
-
-	</body>
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
 </html>
