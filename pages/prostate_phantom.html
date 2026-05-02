@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizhe Tian | Active Prostate Phantom</title>
+    <link rel="stylesheet" href="../assets/css/v17.css">
+    <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-nav">
+        <div class="container">
+            <nav>
+                <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">Sizhe Tian</a></div>
+                <div class="nav-links">
+                    <a href="../index.html#work">Research</a>
+                    <a href="../index.html#skills">Capabilities</a>
+                    <a href="../index.html#about">Profile</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="mono">// CASE_04: Soft Robotics & Surgical Sim</span>
+                <h1>Active Prostate Phantom with Multiple Chambers</h1>
+                <p class="mono" style="color: var(--text-muted);">Published in IEEE IROS 2025</p>
+            </div>
+        </section>
+
+        <section class="content-body">
+            <div class="container">
+                <div class="content-img">
+                    <img src="../images/prostate_phantom_compare.svg" alt="Prostate Phantom Comparison">
+                    <span>// Multi-chamber Phantom: Simulation vs. Physical World vs. 3D Reconstruction</span>
+                </div>
+
+                <p>
+                    Prostate cancer is a major global health concern, necessitating advancements in robotic surgery and diagnostics. This research presents a <b>pneumatically actuated prostate phantom</b> featuring multiple independently controlled chambers. This design allows for precise volumetric adjustments to replicate asymmetric and symmetric benign prostatic hyperplasia (BPH).
+                </p>
+                <p>
+                    The phantom was developed through a comprehensive pipeline involving <b>Variational Autoencoder (VAE)</b> based shape analysis of magnetic resonance imaging (MRI) datasets, <b>Finite Element Method (FEM)</b> modeling, and validation via 3D photogrammetric reconstruction.
+                </p>
+
+                <div style="margin: 3rem 0; padding: 2rem; background: var(--bg-subtle); border-left: 4px solid var(--accent); border-radius: 4px;">
+                    <h4 class="mono" style="margin-bottom: 1rem;">Full Citation</h4>
+                    <p style="font-family: var(--mono); font-size: 0.85rem; color: var(--text); margin-bottom: 1.5rem;">
+                        S. Tian, Y. Adagolodjo, and J. Dequidt, "Active Prostate Phantom with Multiple Chambers," in 2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2025, pp. 6904-6911.
+                    </p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://doi.org/10.1109/IROS60139.2025.11246726" target="_blank" class="btn-cta" style="padding: 0.8rem 1.5rem; font-size: 0.8rem;">
+                            IEEE Xplore <i class="fas fa-external-link-alt" style="margin-left: 8px;"></i>
+                        </a>
+                        <a href="https://hal.science/hal-05216849" target="_blank" class="btn-cta" style="padding: 0.8rem 1.5rem; font-size: 0.8rem; background: transparent; color: var(--text); border: 1px solid var(--border);">
+                            HAL Open Science <i class="fas fa-file-pdf" style="margin-left: 8px;"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <h2>Anatomical Shape Analysis</h2>
+                <div class="content-img">
+                    <img src="../images/prostate_VAE_architecture.svg" alt="VAE Architecture">
+                    <span>// Fig 1: Variational Autoencoder (VAE) architecture for shape variation analysis.</span>
+                </div>
+                <p>
+                    Using the <b>Cross-institution Male Pelvic Structures dataset</b> (589 samples), we implemented a 3D convolutional VAE to capture morphological variations. The architecture utilized a 64-dimensional latent space to represent 32&times;32×32 voxelized models.
+                </p>
+                <p>
+                    By clustering these representations, we identified that significant shape variations occur along the anteroposterior and proximodistal axes. This directly informed the phantom's three-chamber design: <b>Chambers 1 and 2</b> for asymmetrical side growth and <b>Chamber 0</b> for uniform volumetric expansion at the base.
+                </p>
+
+                <h2>System Design & Actuation</h2>
+                <div class="content-img">
+                    <img src="../images/prostate_system_diagram_update.svg" alt="Control System">
+                    <span>// Fig 3: Control system architecture with microblowers and pressure feedback.</span>
+                </div>
+                <p>
+                    The phantom is fabricated using <b>lost-wax casting</b> with Smooth-On EcoFlex 10 silicone (Young's modulus &approx; 50 kPa). We integrated three <b>Murata Microblowers (MZB3004T04)</b> as air pumps. These compact, lightweight devices utilize 23 kHz ultrasonic vibrations for rapid, precise volumetric control.
+                </p>
+                <p>
+                    A closed-loop pressure control system employs integrated pressure sensors (MPXV7025G) and an Arduino Leonardo controller to regulate targeted volumetric deformations, enabling the simulation of specific clinical pathological states.
+                </p>
+
+                <h2>Numerical Modeling (SOFA)</h2>
+                <p>
+                    The system behavior is governed by a quasi-static co-rotational FEM model implemented in the <b>SOFA Framework</b>. We solve the static equilibrium equation:
+                    \[
+                    \mathbf{F(x_p) - P(x_p) - G - H_p^T \lambda = 0}
+                    \]
+                    where \(\mathbf{F(x_p)}\) are internal elastic forces, \(\mathbf{P(x_p)}\) are fixation forces, and \(\mathbf{H_p^T \lambda}\) represents the pressure actuation mapped from cavity walls to the 3D tetrahedral mesh nodes.
+                </p>
+
+                <h3>Inverse Model-Based Control</h3>
+                <p>
+                    For goal-directed actuation, we formulate an inverse problem to find the optimal pressures \(\lambda_a^{*}\) required to reach a target volume \(\delta\). This is solved as a <b>Quadratic Programming (QP)</b> problem:
+                    \[
+                    \lambda_a^{*} = \argmin_{\lambda_a} \frac{1}{2} \delta^T \delta \quad \text{s.t.} \quad \lambda_a \geq 0
+                    \]
+                </p>
+
+                <h2>Results & Validation</h2>
+                <div class="content-img">
+                    <img src="../images/prostate_compare_inverse.svg" alt="Inverse Model Validation">
+                    <span>// Fig 10: Comparison of reconstructed and simulated phantom models across target volumes.</span>
+                </div>
+                <p>
+                    Experimental validation was performed using 3D reconstruction via <b>Meshroom</b>. The results demonstrated strong agreement between simulation and physical measurements:
+                </p>
+                <ul style="margin-bottom: 2rem;">
+                    <li><b>Forward Modeling Error:</b> 3.47% average volumetric error.</li>
+                    <li><b>Inverse Modeling Error:</b> 1.41% average volumetric error.</li>
+                </ul>
+                <p>
+                    These results establish the multi-chamber pneumatic approach as a reliable platform for validating medical robotic systems and improving simulation-based medical training.
+                </p>
+
+                <hr style="margin: 4rem 0; border: 0; border-top: 1px solid var(--border);">
+
+                <h2><i class="fas fa-check-circle" style="margin-right: 10px;"></i> Key Competencies</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <b>Technical Depth</b>
+                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
+                            <li><b>Simulation:</b> SOFA-based FEM for quasi-static soft body physics.</li>
+                            <li><b>Generative AI:</b> VAE architecture for anatomical shape analysis.</li>
+                            <li><b>Control:</b> QP-based inverse modeling for precise actuation.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <b>Transferable Value</b>
+                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
+                            <li><b>Medical Innovation:</b> Bridging data-driven analysis with physical phantoms.</li>
+                            <li><b>Prototyping:</b> Advanced casting and micro-pneumatic hardware integration.</li>
+                            <li><b>Scientific Writing:</b> Publishing results in peer-reviewed proceedings.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="mono" style="color: var(--text-muted);">&copy; 2026 SIZHE TIAN // PhD CANDIDATE</span>
+                <span class="mono" style="color: var(--text-muted);">LILLE // ZURICH // SHANGHAI</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

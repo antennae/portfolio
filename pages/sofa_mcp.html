@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizhe Tian | SOFA MCP Server</title>
+    <link rel="stylesheet" href="../assets/css/v17.css">
+    <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-nav">
+        <div class="container">
+            <nav>
+                <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">Sizhe Tian</a></div>
+                <div class="nav-links">
+                    <a href="../index.html#work">Research</a>
+                    <a href="../index.html#skills">Capabilities</a>
+                    <a href="../index.html#about">Profile</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="mono">// CASE_08: Simulation Infrastructure & AI Tooling</span>
+                <h1>SOFA MCP Server</h1>
+                <p class="mono" style="color: var(--text-muted);">Open Source Project (2025)</p>
+            </div>
+        </section>
+
+        <section class="content-body">
+            <div class="container">
+                <p>
+                    The <b>SOFA MCP Server</b> is a Model Context Protocol (MCP) implementation designed to bridge the gap between Large Language Models (LLMs) and the <b>SOFA (Simulation Open Framework Architecture)</b> environment. It enables AI agents to interact directly with physics simulations, facilitating autonomous scene generation, mesh analysis, and real-time data extraction.
+                </p>
+
+                <div style="margin: 3rem 0; padding: 2rem; background: var(--bg-subtle); border-left: 4px solid var(--accent); border-radius: 4px;">
+                    <h4 class="mono" style="margin-bottom: 1rem;">Project Source</h4>
+                    <p style="font-family: var(--mono); font-size: 0.85rem; color: var(--text); margin-bottom: 1.5rem;">
+                        A sim-to-real developer toolset for autonomous simulation architecting and validation.
+                    </p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://github.com/antennae/SOFA_MCP" target="_blank" class="btn-cta" style="padding: 0.8rem 1.5rem; font-size: 0.8rem;">
+                            View on GitHub <i class="fab fa-github" style="margin-left: 8px;"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <h2>Technical Overview</h2>
+                <p>
+                    Modern robotics research increasingly relies on the "Simulation-to-Real" pipeline. However, manual scene architecting in complex frameworks like SOFA can be bottlenecked by steep learning curves and fragmented documentation. This server provides a robust interface for AI agents to:
+                </p>
+                <ul style="margin-bottom: 2rem;">
+                    <li><b>Architect Scenes:</b> Automated generation and validation of SOFA Python scenes using natural language instructions.</li>
+                    <li><b>Inspect Meshes:</b> Deep topological analysis, bounding box calculation, and element statistics.</li>
+                    <li><b>simulation Control:</b> Programmatic stepping through simulations with real-time field data extraction.</li>
+                    <li><b>Live Patching:</b> Safe updating of simulation parameters in existing scene files via AST parsing.</li>
+                </ul>
+
+                <h2>Key Features</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+                    <div style="padding: 1.5rem; background: var(--bg-subtle); border-radius: 8px;">
+                        <h4 class="mono">🏛 Scene Architect</h4>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Validates generated snippets by initializing and animating them for a single step, reporting errors back to the agent for iterative refinement.</p>
+                    </div>
+                    <div style="padding: 1.5rem; background: var(--bg-subtle); border-radius: 8px;">
+                        <h4 class="mono">🔍 Component Discovery</h4>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Intelligent fuzzy-searching of the SOFA component registry to satisfy complex dependency requirements automatically.</p>
+                    </div>
+                </div>
+
+                <h2>Research Impact</h2>
+                <p>
+                    By providing a standardized protocol for LLMs to "understand" simulation states, this tool enables the creation of autonomous R&D agents. It has been used internally to calibrate physical parameters (like Young's Modulus) by closing the loop between experimental data and simulation updates.
+                </p>
+
+                <hr style="margin: 4rem 0; border: 0; border-top: 1px solid var(--border);">
+
+                <h2><i class="fas fa-check-circle" style="margin-right: 10px;"></i> Key Competencies</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <b>System Architecture</b>
+                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
+                            <li><b>Protocol Design:</b> Implementing Model Context Protocol (MCP) for AI inter-op.</li>
+                            <li><b>API Design:</b> Building stateless HTTP interfaces for simulation kernels.</li>
+                            <li><b>Automation:</b> Programmatic scene generation and auto-repair logic.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <b>Infrastructure R&D</b>
+                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
+                            <li><b>Developer Tooling:</b> Creating frameworks to accelerate robotics research.</li>
+                            <li><b>Integration:</b> Bridging modern AI stacks with legacy physics engines.</li>
+                            <li><b>Open Source:</b> Managing public repositories and developer outreach.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="mono" style="color: var(--text-muted);">&copy; 2026 SIZHE TIAN // PhD CANDIDATE</span>
+                <span class="mono" style="color: var(--text-muted);">LILLE // ZURICH // SHANGHAI</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

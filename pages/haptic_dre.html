@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizhe Tian | Haptic Feedback for DRE Training</title>
+    <link rel="stylesheet" href="../assets/css/v17.css">
+    <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-nav">
+        <div class="container">
+            <nav>
+                <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">Sizhe Tian</a></div>
+                <div class="nav-links">
+                    <a href="../index.html#work">Research</a>
+                    <a href="../index.html#skills">Capabilities</a>
+                    <a href="../index.html#about">Profile</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="mono">// CASE_05: Haptics & Augmented Reality</span>
+                <h1>Using Haptic Feedback in Digital Rectal Examination Training</h1>
+                <p class="mono" style="color: var(--text-muted);">Eurohaptics 2024 (WIP Poster)</p>
+            </div>
+        </section>
+
+        <section class="content-body">
+            <div class="container">
+                <!-- Banner Image -->
+                <div class="content-img" style="margin-bottom: 4rem;">
+                    <img src="../images/haptic_dre_in_touch.png" alt="High Quality DRE Rendering" style="width: 100%; border-radius: 8px;">
+                    <span>// High-fidelity rendering of the digital rectal examination simulation environment.</span>
+                </div>
+
+                <p>
+                    Digital rectal examination (DRE) is a crucial screening technique for prostate cancer. However, medical students often lack sufficient training, as traditional methods using manikins are costly and offer limited scenarios. This project explores a <b>digital training tool</b> that integrates real-time physical simulation with advanced haptic feedback to bridge this gap.
+                </p>
+                <p>
+                    The proposed system utilizes the <b>Finite Element Method (FEM)</b> to create detailed models of the probing finger, rectum, and prostate, allowing for the simulation of complex interactions and pathologies like benign prostatic hyperplasia (BPH) and carcinomas.
+                </p>
+
+                <div style="margin: 3rem 0; padding: 2rem; background: var(--bg-subtle); border-left: 4px solid var(--accent); border-radius: 4px;">
+                    <h4 class="mono" style="margin-bottom: 1rem;">Full Citation</h4>
+                    <p style="font-family: var(--mono); font-size: 0.85rem; color: var(--text); margin-bottom: 1rem;">
+                        S. Tian, Y. Adagolodjo, and J. Dequidt, "Using Haptic Feedback in Digital Rectal Examination Training," in Eurohaptics 2024, 2024.
+                    </p>
+                    <p style="font-style: italic; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                        Note: This work was presented as a Work-in-Progress (WIP) poster at Eurohaptics 2024.
+                    </p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://hal.science/hal-04886503" target="_blank" class="btn-cta" style="padding: 0.8rem 1.5rem; font-size: 0.8rem;">
+                            HAL Open Science <i class="fas fa-file-pdf" style="margin-left: 8px;"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <h2>Simulation-Driven Training</h2>
+                <div class="content-img" style="margin: 3rem 0;">
+                    <video autoplay loop muted playsinline style="width: 100%; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+                        <source src="../images/haptic_dre_simulation.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <span>// Fig 1: Real-time FEM simulation of probing finger and prostate interaction (SOFA Framework).</span>
+                </div>
+                <p>
+                    The numerical simulation is built on the <b>Simulation Open Framework Architecture (SOFA)</b>. We utilize anatomically accurate models generated from the <i>Cross-institution Male Pelvic Structures</i> dataset.
+                </p>
+                <ul style="margin-bottom: 2rem;">
+                    <li><b>Finger Modeling:</b> The probing finger is simulated based on cable actuation, modeled using <b>Cosserat rod theory</b>, enabling realistic bending and deformation.</li>
+                    <li><b>Constraint-based Interaction:</b> Interactions between the finger and organs are governed by a constraint-based method, ensuring stable and physically consistent force estimation.</li>
+                    <li><b>Pathology Simulation:</b> BPH is represented by volumetric expansion, while carcinomas are simulated by adjusting local stiffness and surface granularity.</li>
+                </ul>
+
+                <h2>Haptic Interface & Feedback</h2>
+                <div class="content-img">
+                    <img src="../images/haptic_dre_system_diagram.png" alt="DRE System Diagram">
+                    <span>// Fig 2: System diagram of the proposed DRE training platform.</span>
+                </div>
+                <p>
+                    To render the calculated interaction forces to the user, we leverage a <b>wearable haptic device</b>. The architecture is inspired by the <i>FingerPrint</i> origami-designed device, which provides:
+                </p>
+                <ul style="margin-bottom: 2rem;">
+                    <li><b>Tactile Sensation:</b> An actuated silicone layer under the fingertip provides granular feedback. For example, in a carcinoma simulation, the silicone cavity is pneumatically adjusted to provide a "grainy" feeling.</li>
+                    <li><b>Kinesthetic Feedback:</b> A moving platform adjusts the distance and resistance against the user's finger based on the simulation state, replicating the feeling of organ stiffness.</li>
+                </ul>
+
+                <hr style="margin: 4rem 0; border: 0; border-top: 1px solid var(--border);">
+
+                <h2><i class="fas fa-microchip" style="margin-right: 10px;"></i> Key Technologies</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <b>Software & Math</b>
+                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
+                            <li><b>SOFA Framework:</b> Core simulation engine for soft body physics.</li>
+                            <li><b>Cosserat Theory:</b> Modeling the mechanics of the virtual probing finger.</li>
+                            <li><b>Constraint Solvers:</b> Real-time contact and force estimation.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <b>Hardware Concepts</b>
+                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
+                            <li><b>Origami Haptics:</b> Flexible resin devices for 4-DOF tactile feedback.</li>
+                            <li><b>Pneumatic Actuation:</b> Using pressure to modulate surface texture and stiffness.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="mono" style="color: var(--text-muted);">&copy; 2026 SIZHE TIAN // PhD CANDIDATE</span>
+                <span class="mono" style="color: var(--text-muted);">LILLE // ZURICH // SHANGHAI</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
