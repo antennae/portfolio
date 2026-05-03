@@ -3,14 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="In-hand pose estimation via haptic feedback: manifold particle filter on contact-constrained state spaces using force-torque measurements.">
     <title>Sizhe Tian | In-hand Pose Estimation</title>
     <link rel="stylesheet" href="../assets/css/v17.css">
     <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700;1,900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="main-nav">
         <div class="container">
@@ -25,7 +28,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="page-header">
             <div class="container">
                 <span class="mono">// CASE_04: Algorithms & Tracking</span>
@@ -37,7 +40,7 @@
         <section class="content-body">
             <div class="container">
                 <div class="content-img">
-                    <img src="../images/arm_and_box.png" alt="Robot Arm and Box">
+                    <img loading="lazy" decoding="async" src="../images/arm_and_box.png" alt="Robot Arm and Box">
                     <span>// Experimental Setup for Haptic Pose Estimation</span>
                 </div>
 
@@ -50,7 +53,7 @@
                     The algorithm utilizes a <b>Particle Filter</b> to represent the Probability Distribution Function (PDF) of the object's state. By simulating active touch actions, we infer contact measurements from force-torque readings to weight and resample particles.
                 </p>
                 <div class="content-img">
-                    <img src="../images/particle_depletion.png" alt="Particle Depletion">
+                    <img loading="lazy" decoding="async" src="../images/particle_depletion.png" alt="Particle Depletion">
                     <span>// Visualization of Particle Depletion in 1D Space</span>
                 </div>
 
@@ -59,16 +62,16 @@
                     To combat particle depletion in discrete observation spaces, we implemented a <b>Manifold Particle Filter</b>. This method restricts particles to the contact manifold—the subset of state space where the object is in valid contact with its environment.
                 </p>
                 <div class="content-img">
-                    <img src="../images/manifold.png" alt="Manifold Logic">
+                    <img loading="lazy" decoding="async" src="../images/manifold.png" alt="Manifold Logic">
                     <span>// Contact Manifold Intersection Logic</span>
                 </div>
                 <p>
-                    Dual particles are introduced to ensure satisfy contact conditions, enabling the estimator to achieve high performance with a limited particle count.
+                    Dual particles are introduced to ensure they satisfy the contact conditions, enabling the estimator to achieve high performance with a limited particle count.
                 </p>
 
                 <h2>Results</h2>
                 <div class="content-img" style="max-width: 600px; margin-left: auto; margin-right: auto;">
-                    <img src="../images/in_hand_pose.gif" alt="Estimation GIF">
+                    <img loading="lazy" decoding="async" src="../images/in_hand_pose.gif" alt="Animation showing the particle filter converging to the true grasped-object pose during active touch">
                     <span>// Real-time Pose Convergence during Active Touch</span>
                 </div>
 
@@ -89,7 +92,7 @@
                         <ul style="margin-top: 1rem; font-size: 0.9rem;">
                             <li><b>Problem Solving:</b> Resolving particle depletion in R&D environments.</li>
                             <li><b>Efficiency:</b> Optimizing algorithms for real-time performance.</li>
-                            <li><b>Savoir-faire:</b> Managing uncertainty in high-noise physical systems.</li>
+                            <li><b>Robustness:</b> Managing measurement uncertainty under noisy contact conditions.</li>
                         </ul>
                     </div>
                 </div>

@@ -8,16 +8,18 @@
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700;1,900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="main-nav">
         <div class="container">
             <nav>
                 <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">Sizhe Tian</a></div>
                 <div class="nav-links">
-                    <a href="index.html#work">Research</a>
+                    <a href="index.html#work">Work</a>
                     <a href="index.html#skills">Capabilities</a>
                     <a href="index.html#about">Profile</a>
                 </div>
@@ -25,7 +27,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="page-header">
             <div class="container">
                 <span class="mono">// COMPLETE CATALOGUE</span>
@@ -39,7 +41,7 @@
                 <div class="work-grid">
                     <!-- Eurohaptics 2024 -->
                     <a href="pages/haptic_dre.html" class="work-card">
-                        <div class="work-img"><img src="images/haptic_dre_in_touch.png" alt="Haptic DRE Simulation"></div>
+                        <div class="work-img"><img loading="lazy" decoding="async" src="images/haptic_dre_in_touch.png" alt="Haptic DRE Simulation"></div>
                         <div class="work-body">
                             <span class="mono">Phase 03 // PhD // 2024</span>
                             <h3>Haptic Feedback for DRE Training</h3>
@@ -50,7 +52,7 @@
 
                     <!-- PHASE 03: PhD Consolidated -->
                     <a href="pages/prostate_phantom.html" class="work-card">
-                        <div class="work-img"><img src="images/prostate_phantom_compare.svg" alt="PhD Research"></div>
+                        <div class="work-img"><img loading="lazy" decoding="async" src="images/prostate_phantom_compare.svg" alt="Pneumatic multi-chamber prostate phantom: simulated vs physical vs 3D-reconstructed shape"></div>
                         <div class="work-body">
                             <span class="mono">Phase 03 // PhD // 2024 - 2026</span>
                             <h3>Active Prostate Phantom with Multiple Chambers</h3>
@@ -59,22 +61,33 @@
                         </div>
                     </a>
 
+                    <!-- Localization -->
+                    <a href="pages/localization.html" class="work-card">
+                        <div class="work-img"><img loading="lazy" decoding="async" src="images/localization_case_3d.png" alt="Sliding-Force Contact Localization"></div>
+                        <div class="work-body">
+                            <span class="mono">Phase 03 // PhD // 2025 - 2026</span>
+                            <h3>Sliding-Force Contact Localization</h3>
+                            <p>Joint contact localization and force estimation on a soft phantom — augmented inverse-FEM QP with ML warm-start. Currently <b>under review</b>.</p>
+                            <div class="work-tags"><span>Inverse-FEM</span><span>QP</span><span>SOFA</span><span>ML</span></div>
+                        </div>
+                    </a>
+
                     <!-- SOFA MCP -->
                     <a href="pages/sofa_mcp.html" class="work-card">
                         <div class="work-img" style="background: var(--bg-subtle); display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-terminal" style="font-size: 3rem; color: var(--accent); opacity: 0.5;"></i>
+                            <i class="fas fa-terminal" aria-hidden="true" style="font-size: 3rem; color: var(--accent); opacity: 0.5;"></i>
                         </div>
                         <div class="work-body">
-                            <span class="mono">Phase 03 // Open Source // 2025</span>
+                            <span class="mono">Phase 03 // Open Source // 2026</span>
                             <h3>SOFA MCP Server</h3>
-                            <p>Developer tooling for AI-driven simulation workflows using the Model Context Protocol (MCP).</p>
-                            <div class="work-tags"><span>Python</span><span>LLM</span><span>SOFA</span></div>
+                            <p>Developer tooling for AI-driven simulation workflows using the Model Context Protocol (MCP). Open source under MIT.</p>
+                            <div class="work-tags"><span>Python</span><span>LLM</span><span>SOFA</span><span>MCP</span></div>
                         </div>
                     </a>
 
                     <!-- PHASE 02: MSc -->
                     <a href="pages/multi-tap.html" class="work-card">
-                        <div class="work-img"><img src="images/real_and_sim.png" alt="MSc 1"></div>
+                        <div class="work-img"><img loading="lazy" decoding="async" src="images/real_and_sim.png" alt="Soft robotic finger: real bending pose alongside the matching FEM simulation"></div>
                         <div class="work-body">
                             <span class="mono">Phase 02 // MSc // 2022</span>
                             <h3>Model-based Force Estimation</h3>
@@ -84,7 +97,7 @@
                     </a>
 
                     <a href="pages/robot_arm.html" class="work-card">
-                        <div class="work-img"><img src="images/robot_arm.png" alt="MSc 2"></div>
+                        <div class="work-img"><img loading="lazy" decoding="async" src="images/robot_arm.png" alt="6-DOF robotic arm running a hybrid motion-force impedance controller"></div>
                         <div class="work-body">
                             <span class="mono">Phase 02 // MSc // 2023</span>
                             <h3>Impedance Control Strategy</h3>
@@ -94,7 +107,7 @@
                     </a>
 
                     <a href="pages/resistive.html" class="work-card">
-                        <div class="work-img"><img src="images/three_fingers_on_arm.jpg" alt="MSc 3"></div>
+                        <div class="work-img"><img loading="lazy" decoding="async" src="images/three_fingers_on_arm.jpg" alt="Three-finger soft bionic hand mounted on a robotic arm during proprioceptive sensing trials"></div>
                         <div class="work-body">
                             <span class="mono">Phase 02 // MSc // 2022</span>
                             <h3>Soft Bionic Sensing</h3>
@@ -104,7 +117,7 @@
                     </a>
 
                     <a href="pages/in_hand_pose.html" class="work-card">
-                        <div class="work-img"><img src="images/manifold.png" alt="MSc 4"></div>
+                        <div class="work-img"><img loading="lazy" decoding="async" src="images/manifold.png" alt="Contact-manifold visualisation used by the in-hand pose particle filter"></div>
                         <div class="work-body">
                             <span class="mono">Phase 02 // MSc // 2021</span>
                             <h3>In-hand Pose Estimation</h3>
@@ -115,7 +128,7 @@
 
                     <!-- PHASE 01: BSc -->
                     <a href="pages/heat_transfer.html" class="work-card">
-                        <div class="work-img"><img src="images/power_source_sim.png" alt="BSc 1"></div>
+                        <div class="work-img"><img loading="lazy" decoding="async" src="images/power_source_sim.png" alt="FEM heat-distribution map of the radioisotope power source"></div>
                         <div class="work-body">
                             <span class="mono">Phase 01 // BSc // 2019</span>
                             <h3>Space Power Heat Transfer</h3>
@@ -125,7 +138,7 @@
                     </a>
 
                     <a href="pages/brdf.html" class="work-card">
-                        <div class="work-img"><img src="images/brdf_device.png" alt="BSc 2"></div>
+                        <div class="work-img"><img loading="lazy" decoding="async" src="images/brdf_device.png" alt="Hemispherical BRDF measurement rig with optical-fiber emission and collection ports"></div>
                         <div class="work-body">
                             <span class="mono">Phase 01 // BSc // 2018</span>
                             <h3>BRDF Measurement System</h3>
@@ -135,7 +148,7 @@
                     </a>
 
                     <a href="pages/camera.html" class="work-card">
-                        <div class="work-img"><img src="images/cam_2.png" alt="BSc 3"></div>
+                        <div class="work-img"><img loading="lazy" decoding="async" src="images/cam_2.png" alt="Custom satellite-camera PCB built around the OV5640 sensor and an STM32 controller"></div>
                         <div class="work-body">
                             <span class="mono">Phase 01 // BSc // 2017</span>
                             <h3>On-board Satellite Camera</h3>
@@ -145,7 +158,7 @@
                     </a>
 
                     <a href="pages/iot_monitor.html" class="work-card">
-                        <div class="work-img"><img src="images/iot_monitor.png" alt="BSc 4"></div>
+                        <div class="work-img"><img loading="lazy" decoding="async" src="images/iot_monitor.png" alt="Solar-powered IoT structural-monitoring board and enclosure prototype"></div>
                         <div class="work-body">
                             <span class="mono">Phase 01 // BSc // 2016</span>
                             <h3>Safety Hazard Monitor</h3>

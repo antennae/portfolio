@@ -8,9 +8,42 @@
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,900;1,700;1,900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700;1,900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            z-index: 9999;
+            background: var(--text);
+            color: var(--bg-white);
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+        }
+        .skip-link:focus {
+            left: 1rem;
+            top: 1rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
 
         :root {
             --bg:         #f8fafc;
@@ -224,6 +257,20 @@
             transition: transform 0.4s ease, filter 0.4s ease;
             filter: grayscale(15%);
         }
+        .case-img-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            align-items: center;
+            justify-items: center;
+            background: var(--bg);
+        }
+        .case-img-split img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 230px;
+        }
         .case-img-wrap .img-placeholder {
             width: 100%; height: 100%;
             display: flex; align-items: center; justify-content: center;
@@ -423,19 +470,21 @@
 </head>
 <body>
 
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!-- Header -->
     <header>
         <div class="container">
             <a href="#" class="logo">Sizhe Tian</a>
             <nav class="nav-links">
                 <a href="#work">Work</a>
-                <a href="#skills">Skills</a>
+                <a href="#skills">Capabilities</a>
                 <a href="#about">Profile</a>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="main">
 
         <!-- Hero -->
         <section class="hero">
@@ -460,31 +509,55 @@
                 <div class="case-list">
 
                     <!-- Project 1 -->
-                    <a href="pages/haptic_dre.html" class="case-item">
+                    <a href="pages/localization.html" class="case-item">
                         <span class="case-index">01</span>
                         <div class="case-meta">
-                            <span class="label">PhD · EuroHaptics 2024</span>
-                            <h3>Haptic Feedback for DRE Training</h3>
+                            <span class="label">PhD · Under Review 2025–26</span>
+                            <h3>Sliding-Force Contact Localization</h3>
                             <div class="case-tags">
-                                <span>Haptics</span><span>SOFA</span><span>FEM</span><span>AR</span>
+                                <span>Inverse-FEM</span><span>QP</span><span>SOFA</span><span>ML Warm-Start</span><span>C++</span>
                             </div>
                         </div>
                         <div class="case-body">
-                            <div class="case-img-wrap">
-                                <img src="images/haptic_dre_in_touch.png" alt="Haptic DRE Simulation">
+                            <div class="case-img-wrap case-img-split">
+                                <img loading="lazy" decoding="async" src="images/localization_case_overlay.png" alt="Hardware phantom with FEM silhouette overlay and estimated contact">
+                                <img loading="lazy" decoding="async" src="images/localization_case_3d.png" alt="3D FEM simulation with estimated force vector and mesh deformation">
                                 <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
                             </div>
                             <div class="pmr">
-                                <div class="pmr-col"><span class="label-accent">Problem</span><p>Clinicians need realistic haptic feedback to train for digital rectal examination — without patients.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Method</span><p>FEM-based tissue simulation in SOFA, coupled to a wearable haptic glove via real-time force rendering pipeline.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Result</span><p>Validated simulation pipeline with measurable haptic fidelity. Foundational work for the physical phantom.</p></div>
+                                <div class="pmr-col"><span class="label-accent">Problem</span><p>Recovering contact location and force from sparse sensors on a soft body is fundamentally underdetermined — the few measurements respond to <i>where</i> and <i>how hard</i> at once.</p></div>
+                                <div class="pmr-col"><span class="label-accent">Method</span><p>Augmented inverse-FEM QP with continuous surface-location DOFs over a globally continuous spherical parameterization, warm-started by a domain-randomized multi-task network.</p></div>
+                                <div class="pmr-col"><span class="label-accent">Result</span><p>4.95 mm hardware MAE on the phantom ROI — below the ~7.5 mm DRE palpation threshold; 13.6% lift over ML-only (<i>p</i> = 0.031).</p></div>
                             </div>
                         </div>
                     </a>
 
                     <!-- Project 2 -->
-                    <a href="pages/prostate_phantom.html" class="case-item">
+                    <a href="pages/sofa_mcp.html" class="case-item">
                         <span class="case-index">02</span>
+                        <div class="case-meta">
+                            <span class="label">Open Source · 2026</span>
+                            <h3>SOFA MCP Server</h3>
+                            <div class="case-tags">
+                                <span>MCP</span><span>FastMCP</span><span>SOFA</span><span>LLM Agents</span><span>Python</span>
+                            </div>
+                        </div>
+                        <div class="case-body">
+                            <div class="case-img-wrap">
+                                <img loading="lazy" decoding="async" src="images/sofa_mcp_tri_leg.png" alt="Three-leg cable robot rendered by the SOFA MCP server">
+                                <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
+                            </div>
+                            <div class="pmr">
+                                <div class="pmr-col"><span class="label-accent">Problem</span><p>Authoring a SOFA simulation scene is a high-friction craft — fragmented docs, sprawling component registry, silent failure modes.</p></div>
+                                <div class="pmr-col"><span class="label-accent">Method</span><p>MCP server exposing 21 tools for scene authoring, validation, simulation, and runtime diagnostics over JSON-RPC.</p></div>
+                                <div class="pmr-col"><span class="label-accent">Result</span><p>Open-source (MIT). End-to-end natural-language → validated, runnable SOFA scene in a single agent loop.</p></div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Project 3 -->
+                    <a href="pages/prostate_phantom.html" class="case-item">
+                        <span class="case-index">03</span>
                         <div class="case-meta">
                             <span class="label">PhD · IROS 2025</span>
                             <h3>Active Prostate Phantom with Multiple Chambers</h3>
@@ -494,7 +567,7 @@
                         </div>
                         <div class="case-body">
                             <div class="case-img-wrap">
-                                <img src="images/prostate_phantom_compare.svg" alt="Active Prostate Phantom">
+                                <img loading="lazy" decoding="async" src="images/prostate_phantom_compare.svg" alt="Active Prostate Phantom">
                                 <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
                             </div>
                             <div class="pmr">
@@ -505,32 +578,32 @@
                         </div>
                     </a>
 
-                    <!-- Project 3 -->
-                    <a href="pages/localization.html" class="case-item">
-                        <span class="case-index">03</span>
+                    <!-- Project 4 -->
+                    <a href="pages/haptic_dre.html" class="case-item">
+                        <span class="case-index">04</span>
                         <div class="case-meta">
-                            <span class="label">PhD · In Preparation</span>
-                            <h3>Optimal Perception &amp; Force Localization</h3>
+                            <span class="label">PhD · EuroHaptics 2024</span>
+                            <h3>Haptic Feedback for DRE Training</h3>
                             <div class="case-tags">
-                                <span>Optimization</span><span>C++</span><span>QP</span><span>SOFA</span>
+                                <span>Haptics</span><span>SOFA</span><span>FEM</span><span>AR</span>
                             </div>
                         </div>
                         <div class="case-body">
                             <div class="case-img-wrap">
-                                <div class="img-placeholder"><i class="fas fa-project-diagram"></i></div>
+                                <img loading="lazy" decoding="async" src="images/haptic_dre_in_touch.png" alt="Haptic DRE Simulation">
                                 <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
                             </div>
                             <div class="pmr">
-                                <div class="pmr-col"><span class="label-accent">Problem</span><p>Identifying contact location and force magnitude from sparse sensor data is an ill-posed inverse problem.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Method</span><p>Regularized quadratic programming with greedy-search optimization for principled sensor placement.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Result</span><p>Robust contact identification framework under development for tactile and force sensing arrays.</p></div>
+                                <div class="pmr-col"><span class="label-accent">Problem</span><p>Clinicians need realistic haptic feedback to train for digital rectal examination — without patients.</p></div>
+                                <div class="pmr-col"><span class="label-accent">Method</span><p>FEM-based tissue simulation in SOFA, coupled to a wearable haptic glove via real-time force rendering pipeline.</p></div>
+                                <div class="pmr-col"><span class="label-accent">Result</span><p>Validated simulation pipeline with measurable haptic fidelity. Foundational work for the physical phantom.</p></div>
                             </div>
                         </div>
                     </a>
 
-                    <!-- Project 4 -->
+                    <!-- Project 5 -->
                     <a href="pages/multi-tap.html" class="case-item">
-                        <span class="case-index">04</span>
+                        <span class="case-index">05</span>
                         <div class="case-meta">
                             <span class="label">MSc · Modeling &amp; Sensing</span>
                             <h3>Model-based Force Estimation</h3>
@@ -540,7 +613,7 @@
                         </div>
                         <div class="case-body">
                             <div class="case-img-wrap">
-                                <img src="images/real_and_sim.png" alt="Force Estimation">
+                                <img loading="lazy" decoding="async" src="images/real_and_sim.png" alt="Force Estimation">
                                 <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
                             </div>
                             <div class="pmr">
@@ -551,9 +624,9 @@
                         </div>
                     </a>
 
-                    <!-- Project 5 -->
+                    <!-- Project 6 -->
                     <a href="pages/robot_arm.html" class="case-item">
-                        <span class="case-index">05</span>
+                        <span class="case-index">06</span>
                         <div class="case-meta">
                             <span class="label">MSc · Control &amp; Manipulation</span>
                             <h3>Impedance Control Strategy</h3>
@@ -563,7 +636,7 @@
                         </div>
                         <div class="case-body">
                             <div class="case-img-wrap">
-                                <img src="images/robot_arm.png" alt="Impedance Control">
+                                <img loading="lazy" decoding="async" src="images/robot_arm.png" alt="Impedance Control">
                                 <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
                             </div>
                             <div class="pmr">
@@ -587,14 +660,15 @@
             <div class="container">
                 <div class="section-head">
                     <span class="section-num">02</span>
-                    <h2>Technical Capabilities</h2>
+                    <h2>Capabilities</h2>
                 </div>
                 <div class="skills-grid">
 
+                    <!-- HARD: Programming & Tooling -->
                     <div class="skill-block">
                         <div class="skill-block-head">
                             <div class="skill-icon"><i class="fas fa-terminal"></i></div>
-                            <h4>Software</h4>
+                            <h4>Programming &amp; Tooling</h4>
                         </div>
                         <div class="badge-group">
                             <span class="label">Languages</span>
@@ -605,23 +679,24 @@
                             </div>
                         </div>
                         <div class="badge-group">
-                            <span class="label">Ecosystem</span>
+                            <span class="label">Frameworks &amp; Tools</span>
                             <div class="badge-row">
-                                <span class="badge">ROS / ROS2</span>
                                 <span class="badge">SOFA Framework</span>
+                                <span class="badge">ROS 2</span>
                                 <span class="badge">Git</span>
                                 <span class="badge">Docker</span>
                             </div>
                         </div>
                     </div>
 
+                    <!-- HARD: Hardware, CAD & Fabrication -->
                     <div class="skill-block">
                         <div class="skill-block-head">
                             <div class="skill-icon"><i class="fas fa-microchip"></i></div>
-                            <h4>Hardware</h4>
+                            <h4>Hardware, CAD &amp; Fabrication</h4>
                         </div>
                         <div class="badge-group">
-                            <span class="label">Design &amp; Simulation</span>
+                            <span class="label">CAD &amp; CAE</span>
                             <div class="badge-row">
                                 <span class="badge">SOLIDWORKS</span>
                                 <span class="badge">Fusion 360</span>
@@ -630,57 +705,76 @@
                             </div>
                         </div>
                         <div class="badge-group">
-                            <span class="label">Prototyping</span>
+                            <span class="label">Hardware &amp; Fabrication</span>
                             <div class="badge-row">
-                                <span class="badge">PCB — Altium</span>
-                                <span class="badge">CNC</span>
-                                <span class="badge">3D Printing</span>
+                                <span class="badge">PCB design (Altium)</span>
+                                <span class="badge">Arduino</span>
+                                <span class="badge">3D printing</span>
+                                <span class="badge">Silicone casting</span>
                             </div>
                         </div>
                     </div>
 
+                    <!-- HARD: Modeling, Control & Estimation -->
                     <div class="skill-block">
                         <div class="skill-block-head">
-                            <div class="skill-icon"><i class="fas fa-brain"></i></div>
-                            <h4>Specialty</h4>
+                            <div class="skill-icon"><i class="fas fa-cube"></i></div>
+                            <h4>Modeling, Control &amp; Estimation</h4>
+                        </div>
+                        <div class="badge-group">
+                            <span class="label">Simulation</span>
+                            <div class="badge-row">
+                                <span class="badge">Finite Element Method</span>
+                                <span class="badge">Inverse problems</span>
+                                <span class="badge">Quadratic programming</span>
+                            </div>
+                        </div>
+                        <div class="badge-group">
+                            <span class="label">Machine Learning</span>
+                            <div class="badge-row">
+                                <span class="badge">Variational autoencoders</span>
+                                <span class="badge">Multi-task learning</span>
+                                <span class="badge">Domain randomization</span>
+                            </div>
                         </div>
                         <div class="badge-group">
                             <span class="label">Control &amp; Estimation</span>
                             <div class="badge-row">
-                                <span class="badge">Impedance Control</span>
-                                <span class="badge">Particle Filters</span>
-                                <span class="badge">Manifold Estimation</span>
-                            </div>
-                        </div>
-                        <div class="badge-group">
-                            <span class="label">Simulation &amp; Physics</span>
-                            <div class="badge-row">
-                                <span class="badge">FEM (SOFA)</span>
-                                <span class="badge">Soft Body Physics</span>
-                                <span class="badge">Thermal Modeling</span>
+                                <span class="badge">Impedance control</span>
+                                <span class="badge">Hybrid motion-force control</span>
+                                <span class="badge">Particle filters</span>
                             </div>
                         </div>
                     </div>
 
+                    <!-- SOFT: Soft Skills & Transferable -->
                     <div class="skill-block">
                         <div class="skill-block-head">
-                            <div class="skill-icon"><i class="fas fa-sync-alt"></i></div>
-                            <h4>Transferable</h4>
+                            <div class="skill-icon"><i class="fas fa-globe"></i></div>
+                            <h4>Soft Skills &amp; Transferable</h4>
                         </div>
                         <div class="badge-group">
-                            <span class="label">Research</span>
+                            <span class="label">Communication</span>
                             <div class="badge-row">
-                                <span class="badge">IROS / RA-L</span>
-                                <span class="badge">Design-to-Build</span>
-                                <span class="badge">Scientific Watch</span>
+                                <span class="badge">Technical writing</span>
+                                <span class="badge">Technical documentation</span>
                             </div>
                         </div>
                         <div class="badge-group">
-                            <span class="label">Environments</span>
+                            <span class="label">Engineering Practice</span>
                             <div class="badge-row">
-                                <span class="badge">Physical Uncertainty</span>
-                                <span class="badge">LEO — Space</span>
-                                <span class="badge">Medical Constraints</span>
+                                <span class="badge">Project management</span>
+                                <span class="badge">Sim-to-real engineering</span>
+                                <span class="badge">Open-source development</span>
+                            </div>
+                        </div>
+                        <div class="badge-group">
+                            <span class="label">Languages</span>
+                            <div class="badge-row">
+                                <span class="badge">Mandarin — native</span>
+                                <span class="badge">English — fluent</span>
+                                <span class="badge">French — working</span>
+                                <span class="badge">German — basic</span>
                             </div>
                         </div>
                     </div>
@@ -725,16 +819,6 @@
             <span class="label">Lille &middot; Zurich &middot; Shanghai</span>
         </div>
     </footer>
-
-    <script>
-        document.querySelectorAll('a[href^="#"]').forEach(a => {
-            a.addEventListener('click', e => {
-                e.preventDefault();
-                const target = document.querySelector(a.getAttribute('href'));
-                if (target) target.scrollIntoView({ behavior: 'smooth' });
-            });
-        });
-    </script>
 
 </body>
 </html>

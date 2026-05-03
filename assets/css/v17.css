@@ -13,12 +13,47 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+html { scroll-behavior: smooth; }
+
 body {
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 9999;
+    background: var(--text);
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 /* Slightly wider container for more presence */
@@ -241,6 +276,9 @@ section { padding: 9rem 0; border-top: 1px solid var(--border-soft); }
 .content-body { padding: 6rem 0; }
 .content-body h2 { font-size: 1.5rem; font-weight: 900; margin: 3rem 0 1.5rem 0; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 2px solid var(--border); display: inline-block; }
 .content-body p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; max-width: 800px; line-height: 1.8; }
+.content-body ul, .content-body ol { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; max-width: 800px; line-height: 1.8; padding-left: 1.5rem; }
+.content-body li { margin-bottom: 0.6rem; }
+.content-body li::marker { color: var(--accent); }
 .content-body b, .content-body strong { color: var(--text); font-weight: 700; }
 .content-body a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid transparent; transition: border 0.2s; }
 .content-body a:hover { border-bottom-color: var(--accent); }
@@ -258,8 +296,61 @@ footer { padding: 6rem 0; border-top: 1px solid var(--border-soft); background: 
     .work-grid, .skills-grid, .profile-flex { grid-template-columns: 1fr; }
     .skill-row { grid-template-columns: 1fr; }
     .skill-content { grid-template-columns: 1fr; }
-    
+
     .featured-card { flex-direction: column; min-height: auto; }
     .featured-card .work-img { width: 100%; border-right: none; border-bottom: 1px solid var(--border-soft); padding: 3rem; }
     .featured-card .work-body { padding: 3rem; }
+}
+
+@media (max-width: 768px) {
+    .container { padding: 0 1.5rem; }
+    nav { height: 64px; }
+    .nav-links { gap: 1.25rem; }
+    .nav-links a { font-size: 0.7rem; }
+    .logo { font-size: 1rem; }
+
+    section { padding: 5rem 0; }
+    .section-head { margin-bottom: 2.5rem; }
+    .section-head h2 { font-size: 1.9rem; letter-spacing: -1px; }
+
+    .hero { height: auto; min-height: 80vh; padding: 7rem 0 4rem; }
+    .hero p { font-size: 1.05rem; }
+    .btn-cta { padding: 1rem 2rem; font-size: 0.85rem; }
+
+    .work-body, .featured-card .work-body { padding: 2rem; }
+    .work-img, .featured-card .work-img { padding: 1.5rem; }
+    .work-body h3 { font-size: 1.4rem; }
+    .work-body p { font-size: 1rem; }
+
+    .skill-label { padding: 1.5rem; }
+    .skill-content { padding: 1.5rem; gap: 1.5rem; }
+    .availability-card { padding: 2.5rem; }
+    .availability-card h3 { font-size: 1.9rem; }
+
+    .page-header { padding: 7rem 0 3rem; }
+    .content-body { padding: 3rem 0; }
+    .content-body h2 { font-size: 1.25rem; margin: 2rem 0 1rem; }
+    .content-body p,
+    .content-body ul,
+    .content-body ol { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .content-img { margin: 2.5rem 0; padding: 1rem; }
+    .content-img span { font-size: 0.7rem; }
+    footer { padding: 3rem 0; }
+}
+
+@media (max-width: 480px) {
+    .container { padding: 0 1rem; }
+    .nav-links { gap: 0.85rem; }
+    .nav-links a { font-size: 0.65rem; }
+    .section-head h2 { font-size: 1.5rem; }
+    .hero p { font-size: 0.95rem; }
+    .work-body, .featured-card .work-body { padding: 1.5rem; }
+    .work-img, .featured-card .work-img { padding: 1rem; }
+    .availability-card { padding: 1.75rem; }
+    .availability-card h3 { font-size: 1.5rem; }
+    .content-body h2 { font-size: 1.1rem; }
+    .content-body p,
+    .content-body ul,
+    .content-body ol { font-size: 0.95rem; }
+    .content-img { padding: 0.75rem; }
 }

@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time FEM tissue simulation in SOFA coupled to a wearable haptic glove for digital rectal examination training. EuroHaptics 2024 WIP poster.">
     <title>Sizhe Tian | Haptic Feedback for DRE Training</title>
     <link rel="stylesheet" href="../assets/css/v17.css">
     <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700;1,900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="main-nav">
         <div class="container">
             <nav>
                 <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">Sizhe Tian</a></div>
                 <div class="nav-links">
-                    <a href="../index.html#work">Research</a>
+                    <a href="../index.html#work">Work</a>
                     <a href="../index.html#skills">Capabilities</a>
                     <a href="../index.html#about">Profile</a>
                 </div>
@@ -26,7 +29,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="page-header">
             <div class="container">
                 <span class="mono">// CASE_05: Haptics & Augmented Reality</span>
@@ -39,7 +42,7 @@
             <div class="container">
                 <!-- Banner Image -->
                 <div class="content-img" style="margin-bottom: 4rem;">
-                    <img src="../images/haptic_dre_in_touch.png" alt="High Quality DRE Rendering" style="width: 100%; border-radius: 8px;">
+                    <img loading="lazy" decoding="async" src="../images/haptic_dre_in_touch.png" alt="High Quality DRE Rendering" style="width: 100%; border-radius: 8px;">
                     <span>// High-fidelity rendering of the digital rectal examination simulation environment.</span>
                 </div>
 
@@ -67,11 +70,11 @@
 
                 <h2>Simulation-Driven Training</h2>
                 <div class="content-img" style="margin: 3rem 0;">
-                    <video autoplay loop muted playsinline style="width: 100%; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+                    <video autoplay loop muted playsinline aria-label="Real-time FEM simulation showing a virtual probing finger deforming and contacting a prostate model inside the SOFA Framework" style="width: 100%; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
                         <source src="../images/haptic_dre_simulation.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
-                    <span>// Fig 1: Real-time FEM simulation of probing finger and prostate interaction (SOFA Framework).</span>
+                    <span>// Fig 1: Real-time FEM simulation of the probing finger entering the rectum and palpating the prostate; finger and tissues are coupled via constraint-based contact in the SOFA Framework.</span>
                 </div>
                 <p>
                     The numerical simulation is built on the <b>Simulation Open Framework Architecture (SOFA)</b>. We utilize anatomically accurate models generated from the <i>Cross-institution Male Pelvic Structures</i> dataset.
@@ -84,7 +87,7 @@
 
                 <h2>Haptic Interface & Feedback</h2>
                 <div class="content-img">
-                    <img src="../images/haptic_dre_system_diagram.png" alt="DRE System Diagram">
+                    <img loading="lazy" decoding="async" src="../images/haptic_dre_system_diagram.png" alt="DRE System Diagram">
                     <span>// Fig 2: System diagram of the proposed DRE training platform.</span>
                 </div>
                 <p>
