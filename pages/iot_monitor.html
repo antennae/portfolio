@@ -9,24 +9,28 @@
     <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700;1,900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 </head>
 <body>
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="main-nav">
+    <header class="pf-header">
         <div class="container">
+            <a href="../index.html" class="lockup" aria-label="Sizhe Tian — home">
+                <span class="mark" aria-hidden="true">ST</span>
+                <span class="name">Sizhe Tian</span>
+                <span class="role">Roboticist</span>
+            </a>
             <nav>
-                <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">Sizhe Tian</a></div>
-                <div class="nav-links">
-                    <a href="../index.html#work">Work</a>
-                    <a href="../index.html#skills">Capabilities</a>
-                    <a href="../index.html#about">Profile</a>
-                </div>
+                <a href="../index.html#work">Work</a>
+                <a href="../index.html#capabilities">Capabilities</a>
+                <a href="../index.html#about">About</a>
+                <a href="mailto:sitian@ethz.ch" class="cta">Get in Touch <i class="fas fa-arrow-right" aria-hidden="true" style="margin-left:6px;font-size:10px"></i></a>
             </nav>
         </div>
     </header>
+    <div class="pf-spacer"></div>
 
     <main id="main">
         <section class="page-header">
@@ -83,11 +87,14 @@
         </section>
     </main>
 
-    <footer>
+    <footer class="pf-footer">
         <div class="container">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span class="mono" style="color: var(--text-muted);">&copy; 2026 SIZHE TIAN // PhD CANDIDATE</span>
-                <span class="mono" style="color: var(--text-muted);">LILLE // ZURICH // SHANGHAI</span>
+            <div class="left">© 2026 SIZHE TIAN <span class="dim">// PhD candidate · Lille // Zurich // Shanghai</span></div>
+            <div class="right">
+                <span class="lang"><span class="act">EN</span>·<span>FR</span>·<span>ZH</span></span>
+                <a href="https://github.com/antennae" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/sizhe-tian-b4443514a/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="mailto:sitian@ethz.ch" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>

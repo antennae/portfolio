@@ -3,17 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sizhe Tian — Robotics Engineer and PhD Candidate. Physical modeling, simulation, and custom hardware across sensing, control, and mechanical design.">
-    <title>Sizhe Tian | Robotics Engineer</title>
+    <meta name="description" content="Sizhe Tian — Robotics PhD candidate working from first principles. FEM simulation, custom hardware, sensing and control. Open for R&D roles in 2026.">
+    <title>Sizhe Tian | Roboticist</title>
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700;1,900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { margin: 0; padding: 0; }
+        * { box-sizing: border-box; }
+        a { color: inherit; }
+
+        :root {
+            --paper:        #f8fafc;
+            --paper-dark:   #eef2f7;
+            --paper-deep:   #e3e9ee;
+            --ink:          #1c1c1a;
+            --dim:          #6b6b62;
+            --border:       #e8e7e0;
+            --oxide:        #b8412a;
+            --blue:         #1f4b7a;
+            --signal:       #4ade80;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 14px;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Centered max-width container — sections have full-width bg/border, contents stay aligned to a 1160px column. */
+        .container { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
 
         :focus-visible {
-            outline: 2px solid var(--accent);
+            outline: 2px solid var(--oxide);
             outline-offset: 3px;
         }
 
@@ -22,18 +50,16 @@
             left: -9999px;
             top: 0;
             z-index: 9999;
-            background: var(--text);
-            color: var(--bg-white);
-            padding: 0.75rem 1.25rem;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 12px 18px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 0.02em;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
         }
-        .skip-link:focus {
-            left: 1rem;
-            top: 1rem;
-        }
+        .skip-link:focus { left: 16px; top: 16px; }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -45,426 +71,505 @@
             }
         }
 
-        :root {
-            --bg:         #f8fafc;
-            --bg-white:   #ffffff;
-            --text:       #1c1c1a;
-            --text-muted: #6b6b62;
-            --accent:     #2563eb;
-            --border:     #e8e7e0;
-            --border-mid: #d4d3ca;
-            --sans:       'Inter', -apple-system, sans-serif;
-            --mono:       'Fira Code', monospace;
-            --container:  1160px;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--sans);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .container { max-width: var(--container); margin: 0 auto; padding: 0 2.5rem; }
-
-        /* ---- Utility ---- */
-        .label {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-        }
-        .label-accent {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--accent);
-        }
-
-        /* =====================
-           HEADER
-        ===================== */
-        header {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            height: 68px;
-            background: rgba(247,246,243,0.94);
+        /* ========= HEADER (fixed, glass) ========= */
+        .pf-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+            height: 64px;
+            background: rgba(248, 250, 252, 0.92);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
         }
-        header .container {
+        .pf-header .container {
             height: 100%;
             display: flex; align-items: center; justify-content: space-between;
         }
-        .logo {
-            font-size: 0.95rem;
-            font-weight: 700;
-            letter-spacing: -0.2px;
-            color: var(--text);
+        .pf-header .lockup {
+            display: flex; align-items: center; gap: 14px;
+            font-weight: 700; color: var(--ink);
             text-decoration: none;
         }
-        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
-        .nav-links a {
-            text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: var(--text-muted);
+        .pf-header .lockup .mark {
+            width: 28px; height: 28px;
+            border: 1.5px solid var(--ink);
+            background: var(--ink); color: var(--paper);
+            display: inline-flex; align-items: center; justify-content: center;
+            font-family: 'Archivo Black', monospace;
+            font-size: 14px; letter-spacing: -1px;
+        }
+        .pf-header .lockup .name { letter-spacing: 0.18em; }
+        .pf-header .lockup .role { color: var(--dim); font-weight: 500; }
+        .pf-header .lockup .role::before { content: " · "; }
+        .pf-header nav { display: flex; gap: 28px; align-items: center; }
+        .pf-header nav a {
+            text-decoration: none; color: var(--ink); font-weight: 700;
             transition: color 0.15s;
-            letter-spacing: 0.01em;
         }
-        .nav-links a:hover { color: var(--text); }
+        .pf-header nav a:hover { color: var(--oxide); }
+        .pf-header nav a.cta {
+            border: 1.5px solid var(--ink);
+            padding: 6px 12px;
+            background: var(--ink); color: var(--paper);
+            transition: all 0.15s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .pf-header nav a.cta:hover { background: var(--oxide); border-color: var(--oxide); color: var(--paper); }
 
-        /* =====================
-           HERO
-        ===================== */
-        .hero {
-            min-height: 100vh;
-            display: flex; align-items: center;
-            padding: 10rem 0 6rem;
+        .pf-spacer { height: 64px; }
+
+        /* ========= HERO ========= */
+        .pf-hero {
+            padding: 96px 0 80px;
+            position: relative;
             border-bottom: 1px solid var(--border);
+            overflow: hidden;
         }
-        .hero-inner { max-width: 820px; }
-        .hero-inner .label { display: block; margin-bottom: 2.5rem; }
-        .hero-inner h1 {
-            font-size: clamp(2.8rem, 5.5vw, 5rem);
-            font-weight: 900;
-            line-height: 1.06;
-            letter-spacing: -3px;
-            margin-bottom: 2rem;
+        .pf-hero .container {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 64px;
+            align-items: center;
         }
-        .hero-inner h1 em {
+        .pf-hero-left { min-width: 0; max-width: 640px; }
+
+        .pf-shell {
+            font-size: 12px;
+            color: var(--ink);
+            margin-bottom: 36px;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .pf-shell .prompt { color: var(--oxide); font-weight: 700; }
+        .pf-shell .arrow { color: var(--blue); }
+        .pf-shell .v { color: var(--ink); font-weight: 600; }
+        .pf-shell .dim { color: var(--dim); }
+        .pf-shell .blink { animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .pf-hero-meta {
+            font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--blue); font-weight: 700;
+            margin-bottom: 32px;
+            display: flex; gap: 28px; flex-wrap: wrap;
+        }
+        .pf-hero-meta span::before { content: "▸ "; color: var(--oxide); }
+
+        h1.pf-headline {
+            font-family: 'Newsreader', 'Fraunces', serif;
+            font-size: 78px;
+            line-height: 0.98;
+            letter-spacing: -2.2px;
+            margin: 0 0 28px;
+            color: var(--ink);
+            font-weight: 400;
+        }
+        h1.pf-headline .ital {
             font-style: italic;
-            color: var(--text-muted);
-        }
-        .hero-inner p {
-            font-size: 1.05rem;
-            color: var(--text-muted);
-            max-width: 560px;
-            line-height: 1.85;
-            margin-bottom: 3rem;
-        }
-        .btn-primary {
-            display: inline-flex; align-items: center; gap: 0.75rem;
-            background: var(--text);
-            color: var(--bg-white);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.9rem 1.75rem;
-            letter-spacing: 0.02em;
-            transition: opacity 0.15s;
-        }
-        .btn-primary:hover { opacity: 0.8; }
-
-        /* =====================
-           SECTION SHARED
-        ===================== */
-        section { padding: 8rem 0; border-bottom: 1px solid var(--border); }
-        section:last-of-type { border-bottom: none; }
-
-        .section-head {
-            display: flex; align-items: baseline; gap: 2.5rem;
-            margin-bottom: 5rem;
-        }
-        .section-num {
-            font-size: 4.5rem;
-            font-weight: 900;
-            color: var(--border);
+            font-weight: 500;
+            color: var(--ink);
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><line x1='0' y1='2' x2='14' y2='2' stroke='%23b8412a' stroke-width='1.5'/><line x1='4' y1='2' x2='0' y2='11' stroke='%23b8412a' stroke-width='1'/><line x1='11' y1='2' x2='7' y2='11' stroke='%23b8412a' stroke-width='1'/></svg>");
+            background-repeat: repeat-x;
+            background-position: bottom left;
+            background-size: 14px 16px;
+            padding-bottom: 22px;
+            display: inline-block;
             line-height: 1;
-            letter-spacing: -4px;
-            flex-shrink: 0;
-            user-select: none;
         }
-        .section-head h2 {
-            font-size: clamp(1.6rem, 3vw, 2.4rem);
-            font-weight: 900;
+        h1.pf-headline .sim {
+            display: inline-block;
+            font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 0 0.18em 0.06em;
+            font-size: 0.78em;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            vertical-align: 0.06em;
+            position: relative;
+        }
+        h1.pf-headline .sim::after {
+            content: "▌";
+            color: var(--oxide);
+            margin-left: 0.08em;
+            animation: blink 1s step-end infinite;
+            font-weight: 400;
+        }
+
+        .pf-deck {
+            font-size: 16px; line-height: 1.6;
+            color: var(--ink);
+            max-width: 600px;
+            margin: 0 0 32px;
+        }
+        .pf-deck::before { content: "// "; color: var(--oxide); font-weight: 700; }
+
+        .pf-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+        .pf-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            padding: 14px 22px;
+            border: 1.5px solid var(--ink);
+            background: var(--paper);
+            color: var(--ink);
+            text-decoration: none;
+            display: inline-flex; align-items: center; gap: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .pf-btn.primary { background: var(--ink); color: var(--paper); }
+        .pf-btn:hover { background: var(--oxide); border-color: var(--oxide); color: var(--paper); }
+
+        /* ===== Hero figure: animated soft-body / probe interaction (SMIL) ===== */
+        .pf-hero-figure {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .pf-hero-figure svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+        .pf-hero-figure .figcap-mini {
+            position: absolute;
+            bottom: -8px; right: 0;
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--dim);
+        }
+        .pf-hero-figure .figcap-mini b { color: var(--ink); font-weight: 700; }
+
+        /* ========= SCHEMATIC SECTION-HEADER ========= */
+        .pf-schematic {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--paper-dark);
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+        .pf-schematic .container {
+            display: flex; align-items: center; gap: 24px;
+        }
+        .pf-schematic .num {
+            font-family: 'Archivo Black', monospace;
+            font-size: 28px;
+            color: var(--oxide);
             letter-spacing: -1px;
         }
+        .pf-schematic .title { font-weight: 700; color: var(--ink); }
+        .pf-schematic .rule { flex: 1; height: 1px; background: var(--border); }
+        .pf-schematic .count { color: var(--dim); font-weight: 700; }
 
-        /* =====================
-           PROJECTS — case study list
-           with hover-reveal image overlay
-        ===================== */
-        #work { background: var(--bg); }
-
-        .case-list { display: flex; flex-direction: column; }
-
-        .case-item {
+        /* ========= CASES ========= */
+        .pf-cases { border-bottom: 1px solid var(--border); }
+        .pf-case {
+            display: block;
+            padding: 38px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--ink);
+            transition: background 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .pf-case:last-child { border-bottom: none; }
+        .pf-case:hover { background: #fff; }
+        .pf-case .container {
             display: grid;
             grid-template-columns: 52px 260px 1fr;
-            border-top: 1px solid var(--border);
-            padding: 3.5rem 0;
-            text-decoration: none;
-            color: var(--text);
-            transition: background 0.2s;
-            align-items: start;
-            cursor: pointer;
+            gap: 32px;
+            align-items: stretch;
         }
-        .case-item:hover { background: var(--bg-white); }
-        .case-item:last-child { border-bottom: 1px solid var(--border); }
 
-        .case-index {
-            font-size: 0.72rem;
-            font-family: var(--mono);
-            color: var(--border-mid);
-            padding-top: 0.2rem;
+        .pf-case .idx {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
             font-weight: 500;
+            color: var(--dim);
+            letter-spacing: 0.04em;
+            padding-top: 4px;
         }
-
-        .case-meta { padding-right: 2.5rem; }
-        .case-meta .label { display: block; margin-bottom: 0.8rem; }
-        .case-meta h3 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            letter-spacing: -0.3px;
-            line-height: 1.4;
-            margin-bottom: 1rem;
+        .pf-case .meta { min-width: 0; }
+        .pf-case .lab {
+            display: block;
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--oxide);
+            margin-bottom: 12px;
         }
-        .case-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-        .case-tags span {
-            font-size: 0.67rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 0.22rem 0.55rem;
-            background: var(--bg);
+        .pf-case .title {
+            font-size: 19px; font-weight: 700;
+            letter-spacing: -0.4px; line-height: 1.35;
+            color: var(--ink);
+            margin: 0 0 14px;
+            font-family: 'Newsreader', serif;
+        }
+        .pf-case .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+        .pf-case .tags span {
+            font-size: 10px; font-weight: 600;
+            letter-spacing: 0.06em; text-transform: uppercase;
+            color: var(--ink);
+            background: var(--paper-dark);
             border: 1px solid var(--border);
-            color: var(--text-muted);
+            padding: 3px 8px;
         }
-        .case-item:hover .case-tags span { background: var(--bg-white); }
 
-        /* Body: image + PMR */
-        .case-body {}
-
-        /* Image with hover overlay */
-        .case-img-wrap {
+        .pf-case .body { display: flex; flex-direction: column; gap: 22px; min-width: 0; justify-content: space-between; }
+        .pf-case .images {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            aspect-ratio: 16 / 9;
+        }
+        .pf-case .images.dual { grid-template-columns: 1fr 1fr; }
+        .pf-case .image {
             position: relative;
-            overflow: hidden;
             width: 100%;
-            height: 300px;
-            background: var(--bg);
-            margin-bottom: 1.75rem;
+            height: 100%;
+            background: #fff;
+            border: 1px solid var(--border);
+            overflow: hidden;
         }
-        .case-img-wrap img {
+        .pf-case .image img {
             width: 100%; height: 100%;
             object-fit: contain;
-            display: block;
-            transition: transform 0.4s ease, filter 0.4s ease;
-            filter: grayscale(15%);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
-        .case-img-split {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            align-items: center;
-            justify-items: center;
-            background: var(--bg);
-        }
-        .case-img-split img {
-            width: auto;
-            height: auto;
-            max-width: 100%;
-            max-height: 230px;
-        }
-        .case-img-wrap .img-placeholder {
-            width: 100%; height: 100%;
-            display: flex; align-items: center; justify-content: center;
-            background: var(--bg);
-        }
-        .case-img-wrap .img-placeholder i {
-            font-size: 2rem;
-            color: var(--border-mid);
-        }
-        /* Overlay on hover */
-        .case-img-wrap .img-overlay {
+        .pf-case:hover .image img { transform: scale(1.03); }
+        .pf-case .image .overlay {
             position: absolute; inset: 0;
             background: rgba(28, 28, 26, 0.72);
             display: flex; align-items: center; justify-content: center;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
-        .img-overlay span {
-            font-size: 0.82rem;
-            font-weight: 600;
+        .pf-case:hover .image .overlay { opacity: 1; }
+        .pf-case .image .overlay span {
             color: #fff;
-            letter-spacing: 0.08em;
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 0.16em; text-transform: uppercase;
+            display: inline-flex; align-items: center; gap: 8px;
+            border: 1px solid #fff;
+            padding: 8px 14px;
+        }
+        .pf-case .pmr {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            padding-top: 4px;
+        }
+        .pf-case .pmr .k {
+            display: block;
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 8px;
+        }
+        .pf-case .pmr p {
+            margin: 0; font-size: 12.5px;
+            color: var(--dim); line-height: 1.65;
+        }
+
+        .pf-archive-link {
+            padding: 32px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            display: flex; align-items: center; gap: 0.6rem;
-            border: 1px solid rgba(255,255,255,0.4);
-            padding: 0.6rem 1.2rem;
-        }
-        .case-item:hover .case-img-wrap .img-overlay { opacity: 1; }
-        .case-item:hover .case-img-wrap img {
-            transform: scale(1.04);
-            filter: grayscale(0%);
-        }
-
-        /* PMR */
-        .pmr {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-        .pmr-col {}
-        .pmr-col .label-accent { display: block; margin-bottom: 0.5rem; }
-        .pmr-col p {
-            font-size: 0.83rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-        }
-
-        /* Archive */
-        .archive-row { margin-top: 4rem; }
-        .btn-outline {
-            display: inline-flex; align-items: center; gap: 0.6rem;
-            border: 1px solid var(--border-mid);
-            color: var(--text-muted);
+            color: var(--ink);
+            background: var(--paper);
+            display: block;
             text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            padding: 0.8rem 1.5rem;
-            transition: border-color 0.15s, color 0.15s;
+            transition: background 0.2s, color 0.2s;
         }
-        .btn-outline:hover { border-color: var(--text); color: var(--text); }
+        .pf-archive-link:hover { background: var(--paper-dark); color: var(--oxide); }
+        .pf-archive-link b { color: var(--oxide); margin-right: 6px; font-family: 'JetBrains Mono', monospace; }
 
-        /* =====================
-           SKILLS — badge grid
-        ===================== */
-        #skills { background: var(--bg-white); }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-        }
-        .skill-block {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            padding: 2.5rem;
-        }
-        .skill-block-head {
-            display: flex; align-items: center; gap: 1rem;
-            margin-bottom: 2rem;
-            padding-bottom: 1.5rem;
+        /* ========= CAPABILITIES ========= */
+        .pf-capabilities {
+            padding: 56px 0;
             border-bottom: 1px solid var(--border);
         }
-        .skill-icon {
-            width: 36px; height: 36px;
-            background: var(--text);
-            display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0;
-        }
-        .skill-icon i { color: var(--bg-white); font-size: 0.85rem; }
-        .skill-block-head h4 {
-            font-size: 0.92rem;
-            font-weight: 700;
-            letter-spacing: -0.1px;
-        }
-        .badge-group { margin-bottom: 1.25rem; }
-        .badge-group:last-child { margin-bottom: 0; }
-        .badge-group .label { display: block; margin-bottom: 0.6rem; }
-        .badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-        .badge {
-            font-size: 0.8rem;
-            font-weight: 500;
-            padding: 0.3rem 0.75rem;
-            background: var(--bg-white);
-            border: 1px solid var(--border);
-            color: var(--text);
-            letter-spacing: 0.01em;
-        }
-
-        /* =====================
-           PROFILE
-        ===================== */
-        #about { background: var(--bg); }
-
-        .profile-grid {
+        .pf-capabilities .container {
             display: grid;
-            grid-template-columns: 1fr 360px;
-            gap: 6rem;
-            align-items: start;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 36px;
         }
-        .profile-text .section-head { margin-bottom: 2.5rem; }
-        .profile-text p {
-            font-size: 0.97rem;
-            color: var(--text-muted);
-            line-height: 1.85;
-            margin-bottom: 1.25rem;
-        }
-        .profile-text strong { color: var(--text); font-weight: 600; }
-        .social-row { display: flex; gap: 1.5rem; margin-top: 2.5rem; }
-        .social-row a {
-            color: var(--text-muted);
-            font-size: 1.3rem;
-            text-decoration: none;
-            transition: color 0.15s;
-        }
-        .social-row a:hover { color: var(--accent); }
-
-        .avail-card {
-            background: var(--bg-white);
+        .pf-cap {
             border: 1px solid var(--border);
-            padding: 3rem;
+            background: #fff;
+            padding: 24px;
         }
-        .avail-card .label { display: block; margin-bottom: 1.5rem; }
-        .avail-card h3 {
-            font-size: 1.9rem;
-            font-weight: 900;
-            letter-spacing: -1px;
-            line-height: 1.15;
-            margin-bottom: 1.25rem;
+        .pf-cap-head {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 16px; padding-bottom: 12px;
+            border-bottom: 1px dashed var(--ink);
         }
-        .avail-card p {
-            font-size: 0.86rem;
-            color: var(--text-muted);
-            line-height: 1.75;
-            margin-bottom: 2rem;
+        .pf-cap-head .ico {
+            width: 36px; height: 36px;
+            background: var(--ink); color: var(--paper);
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 14px;
         }
-        .avail-card .btn-primary { font-size: 0.82rem; padding: 0.75rem 1.4rem; }
+        .pf-cap-head .t {
+            font-family: 'Archivo Black', monospace;
+            font-size: 16px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .pf-cap-group {
+            margin-bottom: 12px;
+            display: grid; grid-template-columns: 110px 1fr; gap: 12px;
+            font-size: 12.5px;
+        }
+        .pf-cap-group:last-child { margin-bottom: 0; }
+        .pf-cap-group .k {
+            color: var(--blue); font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.06em;
+            font-size: 11px; padding-top: 2px;
+        }
+        .pf-cap-group .v {
+            color: var(--ink); font-weight: 600; line-height: 1.65;
+        }
 
-        /* =====================
-           FOOTER
-        ===================== */
-        footer {
-            padding: 2.5rem 0;
-            border-top: 1px solid var(--border);
-            background: var(--bg);
+        /* ========= AVAILABILITY ========= */
+        .pf-avail {
+            padding: 56px 0;
+            background: var(--ink);
+            color: var(--paper);
+            border-bottom: 1px solid var(--border);
         }
-        footer .container {
-            display: flex;
-            justify-content: space-between;
+        .pf-avail .container {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 48px;
             align-items: center;
         }
-        footer .label { color: var(--text-muted); }
+        .pf-avail .signal {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--paper); font-weight: 700;
+        }
+        .pf-avail .signal .dot {
+            width: 10px; height: 10px; background: var(--signal);
+            border-radius: 50%; animation: pulse 1.6s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
+            50% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+        }
+        .pf-avail h2 {
+            font-family: 'Archivo Black', monospace;
+            font-size: 56px;
+            letter-spacing: -1.5px;
+            line-height: 1;
+            margin: 14px 0 16px;
+            text-transform: none;
+        }
+        .pf-avail h2 .ital {
+            font-family: 'Newsreader', serif;
+            font-style: italic;
+            font-weight: 500;
+            letter-spacing: -1px;
+        }
+        .pf-avail .deck {
+            font-size: 14px; line-height: 1.65;
+            max-width: 580px; opacity: 0.88; margin: 0 0 12px;
+        }
+        .pf-avail .deck:last-of-type { margin-bottom: 24px; }
+        .pf-avail .deck b { color: var(--paper); font-weight: 700; }
+        .pf-avail .actions { display: flex; flex-direction: column; gap: 10px; }
+        .pf-avail .pf-btn { background: transparent; color: var(--paper); border-color: var(--paper); }
+        .pf-avail .pf-btn.primary { background: var(--paper); color: var(--ink); }
+        .pf-avail .pf-btn:hover { background: var(--oxide); border-color: var(--oxide); color: var(--paper); }
 
-        /* =====================
-           RESPONSIVE
-        ===================== */
+        /* ========= FOOTER ========= */
+        .pf-footer {
+            padding: 28px 0;
+            background: var(--paper-deep);
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+        .pf-footer .container {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 16px;
+        }
+        .pf-footer .left { color: var(--ink); font-weight: 700; }
+        .pf-footer .left .dim { color: var(--dim); font-weight: 500; margin-left: 12px; }
+        .pf-footer .right { display: flex; gap: 14px; align-items: center; }
+        .pf-footer .right a {
+            width: 28px; height: 28px;
+            border: 1.5px solid var(--ink);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--ink); text-decoration: none;
+            font-size: 12px;
+            transition: all 0.15s;
+        }
+        .pf-footer .right a:hover { background: var(--ink); color: var(--paper); }
+        .pf-footer .lang {
+            display: flex; gap: 6px;
+            font-size: 11px; letter-spacing: 0.1em;
+            color: var(--dim);
+            margin-right: 12px;
+        }
+        .pf-footer .lang span.act { color: var(--ink); font-weight: 700; }
+
+        /* ========= RESPONSIVE ========= */
         @media (max-width: 1024px) {
-            .case-item { grid-template-columns: 44px 1fr; }
-            .case-body { grid-column: 2; }
-            .case-meta { padding-right: 0; margin-bottom: 2rem; }
-            .profile-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .container { padding: 0 32px; }
+            .pf-hero { padding: 80px 0 64px; }
+            .pf-hero .container { grid-template-columns: 1fr; gap: 48px; }
+            .pf-hero-figure { max-width: 420px; }
+            .pf-case .container { grid-template-columns: 44px 220px 1fr; gap: 24px; }
+            .pf-avail .container { grid-template-columns: 1fr; gap: 32px; }
+            .pf-avail .actions { flex-direction: row; flex-wrap: wrap; }
         }
+
         @media (max-width: 768px) {
-            .skills-grid { grid-template-columns: 1fr; }
-            .pmr { grid-template-columns: 1fr; gap: 1.25rem; }
-            .case-item { grid-template-columns: 1fr; }
-            .case-index { display: none; }
-            .section-head { flex-direction: column; gap: 0.25rem; }
-            .section-num { font-size: 3rem; }
+            .container { padding: 0 24px; }
+            .pf-header nav { gap: 16px; font-size: 10px; }
+            .pf-header .lockup .role { display: none; }
+            .pf-header nav a:not(.cta) { display: none; }
+
+            .pf-hero { padding: 64px 0 48px; }
+            .pf-hero .container { gap: 36px; }
+            h1.pf-headline { font-size: 52px; letter-spacing: -1.5px; }
+            .pf-deck { font-size: 14px; }
+            .pf-hero-meta { gap: 16px; }
+
+            .pf-schematic { padding: 18px 0; }
+            .pf-schematic .container { gap: 14px; }
+            .pf-schematic .num { font-size: 22px; }
+
+            .pf-case { padding: 28px 0; }
+            .pf-case .container { grid-template-columns: 1fr; gap: 16px; }
+            .pf-case .idx { display: none; }
+            .pf-case .images.dual { grid-template-columns: 1fr; }
+            .pf-case .pmr { grid-template-columns: 1fr; gap: 16px; }
+
+            .pf-archive-link { padding: 24px 0; font-size: 11px; }
+
+            .pf-capabilities { padding: 32px 0; }
+            .pf-capabilities .container { grid-template-columns: 1fr; gap: 20px; }
+            .pf-cap-group { grid-template-columns: 90px 1fr; gap: 8px; }
+
+            .pf-avail { padding: 40px 0; }
+            .pf-avail h2 { font-size: 36px; letter-spacing: -1px; }
+
+            .pf-footer { padding: 20px 0; }
+            .pf-footer .container { flex-direction: column; gap: 14px; text-align: center; }
         }
+
         @media (max-width: 480px) {
-            .container { padding: 0 1.5rem; }
-            .nav-links { gap: 1.5rem; }
+            .container { padding: 0 18px; }
+            .pf-hero { padding: 56px 0 40px; }
+            h1.pf-headline { font-size: 40px; }
+            .pf-shell { font-size: 11px; }
+            .pf-case { padding: 24px 0; }
         }
     </style>
 </head>
@@ -472,353 +577,461 @@
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Header -->
-    <header>
+    <header class="pf-header">
         <div class="container">
-            <a href="#" class="logo">Sizhe Tian</a>
-            <nav class="nav-links">
+            <a href="#" class="lockup" aria-label="Sizhe Tian — home">
+                <span class="mark" aria-hidden="true">ST</span>
+                <span class="name">Sizhe Tian</span>
+                <span class="role">Roboticist</span>
+            </a>
+            <nav>
                 <a href="#work">Work</a>
-                <a href="#skills">Capabilities</a>
-                <a href="#about">Profile</a>
+                <a href="#capabilities">Capabilities</a>
+                <a href="#about">About</a>
+                <a href="mailto:sitian@ethz.ch" class="cta">Get in Touch <i class="fas fa-arrow-right" aria-hidden="true" style="margin-left:6px;font-size:10px"></i></a>
             </nav>
         </div>
     </header>
+    <div class="pf-spacer"></div>
 
     <main id="main">
 
-        <!-- Hero -->
-        <section class="hero">
+        <!-- HERO -->
+        <section class="pf-hero">
             <div class="container">
-                <div class="hero-inner">
-                    <span class="label">Robotics Engineer &amp; PhD Candidate</span>
-                    <h1>Modeling.<br>Building.<br><em>Validating.</em></h1>
-                    <p>I work across the full engineering pipeline — from first-principles physical modeling and FEM simulation, to custom hardware fabrication and real-world validation. Sensing, control, mechanical design.</p>
-                    <a href="#work" class="btn-primary">View Projects <i class="fas fa-arrow-down"></i></a>
+            <div class="pf-hero-left">
+                <div class="pf-shell">
+                    <span class="prompt">~/sizhe</span> <span class="dim">$</span> whoami <span class="arrow">→</span>
+                    <span class="v">roboticist · soft+rigid · sim+hardware · open for R&amp;D 2026</span><span class="blink">▌</span>
                 </div>
+
+                <div class="pf-hero-meta">
+                    <span>PhD Candidate · Roboticist</span>
+                    <span>Lille · Zurich · Shanghai</span>
+                    <span>Open for hire — 2026</span>
+                </div>
+
+                <h1 class="pf-headline">
+                    A roboticist<br>
+                    between <span class="sim">simulation</span><br>
+                    <span class="ital">and the world.</span>
+                </h1>
+
+                <p class="pf-deck">I work across the full robotics pipeline — first-principles modeling and FEM simulation, custom hardware fabrication, and real-world validation. Soft and rigid, sim and bench, sensing and control. Currently a PhD candidate at Inria &amp; University of Lille, finishing 2026.</p>
+
+                <div class="pf-ctas">
+                    <a class="pf-btn primary" href="#work">View Projects <i class="fas fa-arrow-down" aria-hidden="true" style="font-size:10px"></i></a>
+                    <a class="pf-btn" href="mailto:sitian@ethz.ch">Get in Touch <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:10px"></i></a>
+                </div>
+            </div>
+
+            <!-- HERO FIGURE: probe descends, deforms a soft body, retracts; body damps back to rest. -->
+            <div class="pf-hero-figure" aria-hidden="true">
+                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Soft-body fill — physics-driven, single compression -->
+                    <path fill="rgba(28, 28, 26, 0.045)" stroke="none" d="M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z">
+                        <animate attributeName="d"
+                            values="M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105.3 C 239.9 102.2, 269.9 116.1, 281.9 138.1 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115.1 140.1 C 140 116.1, 168 105.2, 200 105.3 Z;
+                                    M 200 142 C 232.6 129.7, 257.1 130.8, 269.1 150.9 C 308 164.8, 326.6 199.8, 324.6 231.8 C 326.6 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 75.2 268, 75.2 231.7 C 75.2 200, 92 165, 130.7 151.1 C 143.7 130.8, 168 129.9, 200 142 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 107.9 C 239.4 104.1, 269 117.1, 281 139 C 308 162.2, 322.4 198.1, 320.4 230.1 C 322.4 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 77.8 268, 77.8 228.3 C 77.8 200, 92 165, 116.2 140.9 C 140.3 117.1, 168 106.9, 200 107.9 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z"
+                            keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000"
+                            calcMode="linear"
+                            dur="6.0s" repeatCount="indefinite"/>
+                    </path>
+
+                    <!-- Soft-body outline -->
+                    <path fill="none" stroke="#1c1c1a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" d="M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z">
+                        <animate attributeName="d"
+                            values="M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105.3 C 239.9 102.2, 269.9 116.1, 281.9 138.1 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115.1 140.1 C 140 116.1, 168 105.2, 200 105.3 Z;
+                                    M 200 142 C 232.6 129.7, 257.1 130.8, 269.1 150.9 C 308 164.8, 326.6 199.8, 324.6 231.8 C 326.6 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 75.2 268, 75.2 231.7 C 75.2 200, 92 165, 130.7 151.1 C 143.7 130.8, 168 129.9, 200 142 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 107.9 C 239.4 104.1, 269 117.1, 281 139 C 308 162.2, 322.4 198.1, 320.4 230.1 C 322.4 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 77.8 268, 77.8 228.3 C 77.8 200, 92 165, 116.2 140.9 C 140.3 117.1, 168 106.9, 200 107.9 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
+                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z"
+                            keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000"
+                            calcMode="linear"
+                            dur="6.0s" repeatCount="indefinite"/>
+                    </path>
+
+                    <!-- Probe — outer group translates, inner group rotates around probe centre -->
+                    <g transform="translate(200, -130)" opacity="1">
+                        <animateTransform attributeName="transform" type="translate"
+                            values="200,-130; 200,-130; 200,105; 200,151; 200,105; 219,91; 237,80; 256,72; 274,65; 293,61; 312,59; 330,59; 349,62; 367,67; 386,74; 405,83; 423,95; 442,109; 460,125; 460,125; 460,125"
+                            keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000"
+                            calcMode="linear"
+                            dur="6.0s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity"
+                            values="1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 0; 0; 0"
+                            keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000"
+                            calcMode="discrete"
+                            dur="6.0s" repeatCount="indefinite"/>
+                        <g transform="rotate(0 0 -55)">
+                            <line x1="0" y1="-110" x2="0" y2="-15" stroke="#1c1c1a" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M -7 -15 L 0 0 L 7 -15 Z" fill="#1c1c1a"/>
+                            <line x1="-13" y1="-110" x2="13" y2="-110" stroke="#1c1c1a" stroke-width="1.6" stroke-linecap="round"/>
+                            <line x1="-9" y1="-100" x2="9" y2="-100" stroke="#1c1c1a" stroke-width="1" stroke-linecap="round"/>
+                            <animateTransform attributeName="transform" type="rotate"
+                                values="0 0 -55; 0 0 -55; 0 0 -55; 0 0 -55; 0 0 -55; 7 0 -55; 13 0 -55; 20 0 -55; 26 0 -55; 33 0 -55; 39 0 -55; 46 0 -55; 52 0 -55; 59 0 -55; 65 0 -55; 72 0 -55; 78 0 -55; 85 0 -55; 91 0 -55; 91 0 -55; 91 0 -55"
+                                keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000"
+                                calcMode="linear"
+                                dur="6.0s" repeatCount="indefinite"/>
+                        </g>
+                    </g>
+
+                    <!-- F (force) — pulses only during the single compression -->
+                    <text x="218" y="142" font-family="Newsreader, serif" font-style="italic" font-size="18" fill="#b8412a" opacity="0">F<animate attributeName="opacity" values="0.00; 0.00; 0.01; 1.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.13; 0.00; 0.00; 0.00" keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000" calcMode="linear" dur="6.0s" repeatCount="indefinite"/></text>
+
+                    <!-- Reference frame (lower-right, oxide red) -->
+                    <line x1="345" y1="385" x2="385" y2="385" stroke="#b8412a" stroke-width="1.2"/>
+                    <line x1="345" y1="385" x2="345" y2="345" stroke="#b8412a" stroke-width="1.2"/>
+                    <text x="388" y="389" font-family="JetBrains Mono, monospace" font-size="9" fill="#b8412a" letter-spacing="1">x</text>
+                    <text x="340" y="338" font-family="JetBrains Mono, monospace" font-size="9" fill="#b8412a" letter-spacing="1">y</text>
+                </svg>
+                <div class="figcap-mini">FIG. 00 · <b>SOFT-BODY CONTACT DYNAMICS</b></div>
+            </div>
             </div>
         </section>
 
-        <!-- Projects -->
-        <section id="work">
+        <!-- SECTION HEADER · 01 -->
+        <div class="pf-schematic" id="work">
             <div class="container">
-                <div class="section-head">
-                    <span class="section-num">01</span>
-                    <h2>Selected Work</h2>
+                <span class="num">01</span>
+                <span class="title">Selected Work</span>
+                <span class="rule" aria-hidden="true"></span>
+                <span class="count">06 ITEMS · +6 IN ARCHIVE</span>
+            </div>
+        </div>
+
+        <!-- CASES -->
+        <section class="pf-cases">
+
+            <!-- 01 -->
+            <a href="pages/localization.html" class="pf-case">
+                <div class="container">
+                <span class="idx">01</span>
+                <div class="meta">
+                    <span class="lab">PhD · Under Review 2025–26</span>
+                    <h3 class="title">Sliding-Force Contact Localization</h3>
+                    <div class="tags">
+                        <span>Inverse-FEM</span><span>QP</span><span>SOFA</span><span>ML Warm-Start</span><span>C++</span>
+                    </div>
                 </div>
-
-                <div class="case-list">
-
-                    <!-- Project 1 -->
-                    <a href="pages/localization.html" class="case-item">
-                        <span class="case-index">01</span>
-                        <div class="case-meta">
-                            <span class="label">PhD · Under Review 2025–26</span>
-                            <h3>Sliding-Force Contact Localization</h3>
-                            <div class="case-tags">
-                                <span>Inverse-FEM</span><span>QP</span><span>SOFA</span><span>ML Warm-Start</span><span>C++</span>
-                            </div>
+                <div class="body">
+                    <div class="images dual">
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/localization_case_overlay.png" alt="Hardware phantom with FEM silhouette overlay and estimated contact location">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
                         </div>
-                        <div class="case-body">
-                            <div class="case-img-wrap case-img-split">
-                                <img loading="lazy" decoding="async" src="images/localization_case_overlay.png" alt="Hardware phantom with FEM silhouette overlay and estimated contact">
-                                <img loading="lazy" decoding="async" src="images/localization_case_3d.png" alt="3D FEM simulation with estimated force vector and mesh deformation">
-                                <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
-                            </div>
-                            <div class="pmr">
-                                <div class="pmr-col"><span class="label-accent">Problem</span><p>Recovering contact location and force from sparse sensors on a soft body is fundamentally underdetermined — the few measurements respond to <i>where</i> and <i>how hard</i> at once.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Method</span><p>Augmented inverse-FEM QP with continuous surface-location DOFs over a globally continuous spherical parameterization, warm-started by a domain-randomized multi-task network.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Result</span><p>4.95 mm hardware MAE on the phantom ROI — below the ~7.5 mm DRE palpation threshold; 13.6% lift over ML-only (<i>p</i> = 0.031).</p></div>
-                            </div>
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/localization_case_3d.png" alt="3D FEM simulation with estimated force vector and mesh deformation">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
                         </div>
-                    </a>
-
-                    <!-- Project 2 -->
-                    <a href="pages/sofa_mcp.html" class="case-item">
-                        <span class="case-index">02</span>
-                        <div class="case-meta">
-                            <span class="label">Open Source · 2026</span>
-                            <h3>SOFA MCP Server</h3>
-                            <div class="case-tags">
-                                <span>MCP</span><span>FastMCP</span><span>SOFA</span><span>LLM Agents</span><span>Python</span>
-                            </div>
-                        </div>
-                        <div class="case-body">
-                            <div class="case-img-wrap">
-                                <img loading="lazy" decoding="async" src="images/sofa_mcp_tri_leg.png" alt="Three-leg cable robot rendered by the SOFA MCP server">
-                                <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
-                            </div>
-                            <div class="pmr">
-                                <div class="pmr-col"><span class="label-accent">Problem</span><p>Authoring a SOFA simulation scene is a high-friction craft — fragmented docs, sprawling component registry, silent failure modes.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Method</span><p>MCP server exposing 21 tools for scene authoring, validation, simulation, and runtime diagnostics over JSON-RPC.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Result</span><p>Open-source (MIT). End-to-end natural-language → validated, runnable SOFA scene in a single agent loop.</p></div>
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Project 3 -->
-                    <a href="pages/prostate_phantom.html" class="case-item">
-                        <span class="case-index">03</span>
-                        <div class="case-meta">
-                            <span class="label">PhD · IROS 2025</span>
-                            <h3>Active Prostate Phantom with Multiple Chambers</h3>
-                            <div class="case-tags">
-                                <span>IROS</span><span>SOFA</span><span>FEM</span><span>Sensing</span><span>VAE</span>
-                            </div>
-                        </div>
-                        <div class="case-body">
-                            <div class="case-img-wrap">
-                                <img loading="lazy" decoding="async" src="images/prostate_phantom_compare.svg" alt="Active Prostate Phantom">
-                                <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
-                            </div>
-                            <div class="pmr">
-                                <div class="pmr-col"><span class="label-accent">Problem</span><p>Existing surgical training phantoms cannot dynamically replicate BPH morphology changes for realistic training.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Method</span><p>Pneumatically actuated multi-chamber soft phantom, VAE-based shape analysis, real-time FEM co-simulation.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Result</span><p>Published at IROS 2025. Achieves bio-faithful deformation profiles validated against clinical imaging data.</p></div>
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Project 4 -->
-                    <a href="pages/haptic_dre.html" class="case-item">
-                        <span class="case-index">04</span>
-                        <div class="case-meta">
-                            <span class="label">PhD · EuroHaptics 2024</span>
-                            <h3>Haptic Feedback for DRE Training</h3>
-                            <div class="case-tags">
-                                <span>Haptics</span><span>SOFA</span><span>FEM</span><span>AR</span>
-                            </div>
-                        </div>
-                        <div class="case-body">
-                            <div class="case-img-wrap">
-                                <img loading="lazy" decoding="async" src="images/haptic_dre_in_touch.png" alt="Haptic DRE Simulation">
-                                <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
-                            </div>
-                            <div class="pmr">
-                                <div class="pmr-col"><span class="label-accent">Problem</span><p>Clinicians need realistic haptic feedback to train for digital rectal examination — without patients.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Method</span><p>FEM-based tissue simulation in SOFA, coupled to a wearable haptic glove via real-time force rendering pipeline.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Result</span><p>Validated simulation pipeline with measurable haptic fidelity. Foundational work for the physical phantom.</p></div>
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Project 5 -->
-                    <a href="pages/multi-tap.html" class="case-item">
-                        <span class="case-index">05</span>
-                        <div class="case-meta">
-                            <span class="label">MSc · Modeling &amp; Sensing</span>
-                            <h3>Model-based Force Estimation</h3>
-                            <div class="case-tags">
-                                <span>FEM</span><span>C++</span><span>ROS</span>
-                            </div>
-                        </div>
-                        <div class="case-body">
-                            <div class="case-img-wrap">
-                                <img loading="lazy" decoding="async" src="images/real_and_sim.png" alt="Force Estimation">
-                                <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
-                            </div>
-                            <div class="pmr">
-                                <div class="pmr-col"><span class="label-accent">Problem</span><p>Soft actuators lack sensorless force feedback due to their inherent compliance and nonlinear behaviour.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Method</span><p>Curvature-based estimation using multi-tap resistive sensors, validated against FEM predictions.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Result</span><p>Real-time force estimation without dedicated force sensors, fully integrated via ROS.</p></div>
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Project 6 -->
-                    <a href="pages/robot_arm.html" class="case-item">
-                        <span class="case-index">06</span>
-                        <div class="case-meta">
-                            <span class="label">MSc · Control &amp; Manipulation</span>
-                            <h3>Impedance Control Strategy</h3>
-                            <div class="case-tags">
-                                <span>Control</span><span>C++</span><span>Real-time</span>
-                            </div>
-                        </div>
-                        <div class="case-body">
-                            <div class="case-img-wrap">
-                                <img loading="lazy" decoding="async" src="images/robot_arm.png" alt="Impedance Control">
-                                <div class="img-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
-                            </div>
-                            <div class="pmr">
-                                <div class="pmr-col"><span class="label-accent">Problem</span><p>Rigid position controllers fail in contact-rich tasks requiring compliant, safe physical interaction.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Method</span><p>Hybrid motion-force impedance control with real-time task switching on a 6-DOF robotic arm.</p></div>
-                                <div class="pmr-col"><span class="label-accent">Result</span><p>Stable compliant manipulation in unstructured environments with sub-millimeter force regulation.</p></div>
-                            </div>
-                        </div>
-                    </a>
-
+                    </div>
+                    <div class="pmr">
+                        <div><span class="k">Problem</span><p>Recovering contact location and force from sparse sensors on a soft body is fundamentally underdetermined — the few measurements respond to <i>where</i> and <i>how hard</i> at once.</p></div>
+                        <div><span class="k">Method</span><p>Augmented inverse-FEM QP with continuous surface-location DOFs over a globally continuous spherical parameterization, warm-started by a domain-randomized multi-task network.</p></div>
+                        <div><span class="k">Result</span><p>4.95 mm hardware MAE on the phantom ROI — below the ~7.5 mm DRE palpation threshold; 13.6% lift over ML-only (<i>p</i> = 0.031).</p></div>
+                    </div>
                 </div>
-
-                <div class="archive-row">
-                    <a href="archive.html" class="btn-outline">Full Archive (incl. Bachelor's) <i class="fas fa-archive"></i></a>
                 </div>
+            </a>
+
+            <!-- 02 -->
+            <a href="pages/sofa_mcp.html" class="pf-case">
+                <div class="container">
+                <span class="idx">02</span>
+                <div class="meta">
+                    <span class="lab">Open Source · 2026</span>
+                    <h3 class="title">SOFA MCP Server</h3>
+                    <div class="tags">
+                        <span>MCP</span><span>FastMCP</span><span>SOFA</span><span>LLM Agents</span><span>Python</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="images dual">
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/mcp_logo.svg" alt="Official Model Context Protocol logo — three interlocking strokes">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                        </div>
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/sofa_mcp_tri_leg.png" alt="Three-leg cable robot rendered by the SOFA MCP server">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="pmr">
+                        <div><span class="k">Problem</span><p>Authoring a SOFA simulation scene is a high-friction craft — fragmented docs, sprawling component registry, silent failure modes.</p></div>
+                        <div><span class="k">Method</span><p>MCP server exposing 21 tools for scene authoring, validation, simulation, and runtime diagnostics over JSON-RPC.</p></div>
+                        <div><span class="k">Result</span><p>Open-source (MIT). End-to-end natural-language → validated, runnable SOFA scene in a single agent loop.</p></div>
+                    </div>
+                </div>
+                </div>
+            </a>
+
+            <!-- 03 -->
+            <a href="pages/prostate_phantom.html" class="pf-case">
+                <div class="container">
+                <span class="idx">03</span>
+                <div class="meta">
+                    <span class="lab">PhD · IROS 2025</span>
+                    <h3 class="title">Active Prostate Phantom with Multiple Chambers</h3>
+                    <div class="tags">
+                        <span>IROS</span><span>SOFA</span><span>FEM</span><span>Sensing</span><span>VAE</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="images">
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/prostate_phantom_compare.svg" alt="Pneumatic multi-chamber prostate phantom: simulated vs physical vs 3D-reconstructed shape">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="pmr">
+                        <div><span class="k">Problem</span><p>Existing surgical training phantoms cannot dynamically replicate BPH morphology changes for realistic training.</p></div>
+                        <div><span class="k">Method</span><p>Pneumatically actuated multi-chamber soft phantom, VAE-based shape analysis, real-time FEM co-simulation.</p></div>
+                        <div><span class="k">Result</span><p>Published at IROS 2025. 3.47% forward / 1.41% inverse volumetric error vs 3D-reconstructed ground truth.</p></div>
+                    </div>
+                </div>
+                </div>
+            </a>
+
+            <!-- 04 -->
+            <a href="pages/haptic_dre.html" class="pf-case">
+                <div class="container">
+                <span class="idx">04</span>
+                <div class="meta">
+                    <span class="lab">PhD · EuroHaptics 2024</span>
+                    <h3 class="title">Haptic Feedback for DRE Training</h3>
+                    <div class="tags">
+                        <span>Haptics</span><span>SOFA</span><span>FEM</span><span>AR</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="images">
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/haptic_dre_in_touch.png" alt="High-fidelity rendering of the digital rectal examination simulation environment">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="pmr">
+                        <div><span class="k">Problem</span><p>Clinicians need realistic haptic feedback to train for digital rectal examination — without patients.</p></div>
+                        <div><span class="k">Method</span><p>FEM-based tissue simulation in SOFA, coupled to a wearable haptic glove via real-time force rendering pipeline.</p></div>
+                        <div><span class="k">Result</span><p>Validated simulation pipeline with measurable haptic fidelity. Foundational work for the physical phantom.</p></div>
+                    </div>
+                </div>
+                </div>
+            </a>
+
+            <!-- 05 -->
+            <a href="pages/multi-tap.html" class="pf-case">
+                <div class="container">
+                <span class="idx">05</span>
+                <div class="meta">
+                    <span class="lab">MSc · Modeling &amp; Sensing</span>
+                    <h3 class="title">Model-based Force Estimation</h3>
+                    <div class="tags">
+                        <span>FEM</span><span>C++</span><span>ROS</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="images">
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/real_and_sim.png" alt="Soft robotic finger: real bending pose alongside the matching FEM simulation">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="pmr">
+                        <div><span class="k">Problem</span><p>Soft actuators lack sensorless force feedback due to their inherent compliance and nonlinear behaviour.</p></div>
+                        <div><span class="k">Method</span><p>Curvature-based estimation using multi-tap resistive sensors, validated against FEM predictions.</p></div>
+                        <div><span class="k">Result</span><p>Real-time shape (~3% error) and force (~11% error within 0–5 N), fully integrated via ROS. Published in IEEE RA-L.</p></div>
+                    </div>
+                </div>
+                </div>
+            </a>
+
+            <!-- 06 -->
+            <a href="pages/robot_arm.html" class="pf-case">
+                <div class="container">
+                <span class="idx">06</span>
+                <div class="meta">
+                    <span class="lab">MSc · Control &amp; Manipulation</span>
+                    <h3 class="title">Impedance Control Strategy</h3>
+                    <div class="tags">
+                        <span>Control</span><span>C++</span><span>Real-time</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="images">
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/robot_arm.png" alt="6-DOF robotic arm running a hybrid motion-force impedance controller">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="pmr">
+                        <div><span class="k">Problem</span><p>Rigid position controllers fail in contact-rich tasks requiring compliant, safe physical interaction.</p></div>
+                        <div><span class="k">Method</span><p>Hybrid motion-force impedance control with real-time task switching on a 6-DOF robotic arm.</p></div>
+                        <div><span class="k">Result</span><p>Stable compliant manipulation in unstructured environments via selection-matrix switching and null-space optimisation.</p></div>
+                    </div>
+                </div>
+                </div>
+            </a>
+
+        </section>
+
+        <a href="archive.html" class="pf-archive-link"><span class="container"><b>⌫</b> Full Archive — 6 more projects (Bachelor's + side work) →</span></a>
+
+        <!-- SECTION HEADER · 02 -->
+        <div class="pf-schematic" id="capabilities">
+            <div class="container">
+                <span class="num">02</span>
+                <span class="title">Capabilities</span>
+                <span class="rule" aria-hidden="true"></span>
+                <span class="count">FULL STACK</span>
+            </div>
+        </div>
+
+        <!-- CAPABILITIES -->
+        <section class="pf-capabilities">
+            <div class="container">
+
+            <div class="pf-cap">
+                <div class="pf-cap-head">
+                    <span class="ico" aria-hidden="true"><i class="fas fa-terminal"></i></span>
+                    <span class="t">Programming &amp; Tooling</span>
+                </div>
+                <div class="pf-cap-group">
+                    <span class="k">Languages</span>
+                    <span class="v">C++ · Python · MATLAB</span>
+                </div>
+                <div class="pf-cap-group">
+                    <span class="k">Frameworks</span>
+                    <span class="v">SOFA Framework · ROS 2 · Git · Docker</span>
+                </div>
+            </div>
+
+            <div class="pf-cap">
+                <div class="pf-cap-head">
+                    <span class="ico" aria-hidden="true"><i class="fas fa-microchip"></i></span>
+                    <span class="t">Hardware, CAD &amp; Fabrication</span>
+                </div>
+                <div class="pf-cap-group">
+                    <span class="k">CAD &amp; CAE</span>
+                    <span class="v">SOLIDWORKS · Fusion 360 · ANSYS · COMSOL</span>
+                </div>
+                <div class="pf-cap-group">
+                    <span class="k">Hardware</span>
+                    <span class="v">PCB design (Altium) · Arduino · 3D printing · Silicone casting</span>
+                </div>
+            </div>
+
+            <div class="pf-cap">
+                <div class="pf-cap-head">
+                    <span class="ico" aria-hidden="true"><i class="fas fa-cube"></i></span>
+                    <span class="t">Modeling, Control &amp; Estimation</span>
+                </div>
+                <div class="pf-cap-group">
+                    <span class="k">Simulation</span>
+                    <span class="v">Finite Element Method · Inverse problems · Quadratic programming</span>
+                </div>
+                <div class="pf-cap-group">
+                    <span class="k">ML</span>
+                    <span class="v">Variational autoencoders · Multi-task learning · Domain randomization</span>
+                </div>
+                <div class="pf-cap-group">
+                    <span class="k">Control</span>
+                    <span class="v">Impedance control · Hybrid motion-force control · Particle filters</span>
+                </div>
+            </div>
+
+            <div class="pf-cap">
+                <div class="pf-cap-head">
+                    <span class="ico" aria-hidden="true"><i class="fas fa-globe"></i></span>
+                    <span class="t">Communication &amp; Languages</span>
+                </div>
+                <div class="pf-cap-group">
+                    <span class="k">Engineering</span>
+                    <span class="v">Technical writing · Sim-to-real · Open-source development</span>
+                </div>
+                <div class="pf-cap-group">
+                    <span class="k">Languages</span>
+                    <span class="v">Mandarin native · English fluent · French working · German basic</span>
+                </div>
+            </div>
+
             </div>
         </section>
 
-        <!-- Skills -->
-        <section id="skills">
+        <!-- AVAILABILITY -->
+        <section class="pf-avail" id="about">
             <div class="container">
-                <div class="section-head">
-                    <span class="section-num">02</span>
-                    <h2>Capabilities</h2>
-                </div>
-                <div class="skills-grid">
-
-                    <!-- HARD: Programming & Tooling -->
-                    <div class="skill-block">
-                        <div class="skill-block-head">
-                            <div class="skill-icon"><i class="fas fa-terminal"></i></div>
-                            <h4>Programming &amp; Tooling</h4>
-                        </div>
-                        <div class="badge-group">
-                            <span class="label">Languages</span>
-                            <div class="badge-row">
-                                <span class="badge">C++</span>
-                                <span class="badge">Python</span>
-                                <span class="badge">MATLAB</span>
-                            </div>
-                        </div>
-                        <div class="badge-group">
-                            <span class="label">Frameworks &amp; Tools</span>
-                            <div class="badge-row">
-                                <span class="badge">SOFA Framework</span>
-                                <span class="badge">ROS 2</span>
-                                <span class="badge">Git</span>
-                                <span class="badge">Docker</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- HARD: Hardware, CAD & Fabrication -->
-                    <div class="skill-block">
-                        <div class="skill-block-head">
-                            <div class="skill-icon"><i class="fas fa-microchip"></i></div>
-                            <h4>Hardware, CAD &amp; Fabrication</h4>
-                        </div>
-                        <div class="badge-group">
-                            <span class="label">CAD &amp; CAE</span>
-                            <div class="badge-row">
-                                <span class="badge">SOLIDWORKS</span>
-                                <span class="badge">Fusion 360</span>
-                                <span class="badge">ANSYS</span>
-                                <span class="badge">COMSOL</span>
-                            </div>
-                        </div>
-                        <div class="badge-group">
-                            <span class="label">Hardware &amp; Fabrication</span>
-                            <div class="badge-row">
-                                <span class="badge">PCB design (Altium)</span>
-                                <span class="badge">Arduino</span>
-                                <span class="badge">3D printing</span>
-                                <span class="badge">Silicone casting</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- HARD: Modeling, Control & Estimation -->
-                    <div class="skill-block">
-                        <div class="skill-block-head">
-                            <div class="skill-icon"><i class="fas fa-cube"></i></div>
-                            <h4>Modeling, Control &amp; Estimation</h4>
-                        </div>
-                        <div class="badge-group">
-                            <span class="label">Simulation</span>
-                            <div class="badge-row">
-                                <span class="badge">Finite Element Method</span>
-                                <span class="badge">Inverse problems</span>
-                                <span class="badge">Quadratic programming</span>
-                            </div>
-                        </div>
-                        <div class="badge-group">
-                            <span class="label">Machine Learning</span>
-                            <div class="badge-row">
-                                <span class="badge">Variational autoencoders</span>
-                                <span class="badge">Multi-task learning</span>
-                                <span class="badge">Domain randomization</span>
-                            </div>
-                        </div>
-                        <div class="badge-group">
-                            <span class="label">Control &amp; Estimation</span>
-                            <div class="badge-row">
-                                <span class="badge">Impedance control</span>
-                                <span class="badge">Hybrid motion-force control</span>
-                                <span class="badge">Particle filters</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- SOFT: Soft Skills & Transferable -->
-                    <div class="skill-block">
-                        <div class="skill-block-head">
-                            <div class="skill-icon"><i class="fas fa-globe"></i></div>
-                            <h4>Soft Skills &amp; Transferable</h4>
-                        </div>
-                        <div class="badge-group">
-                            <span class="label">Communication</span>
-                            <div class="badge-row">
-                                <span class="badge">Technical writing</span>
-                                <span class="badge">Technical documentation</span>
-                            </div>
-                        </div>
-                        <div class="badge-group">
-                            <span class="label">Engineering Practice</span>
-                            <div class="badge-row">
-                                <span class="badge">Project management</span>
-                                <span class="badge">Sim-to-real engineering</span>
-                                <span class="badge">Open-source development</span>
-                            </div>
-                        </div>
-                        <div class="badge-group">
-                            <span class="label">Languages</span>
-                            <div class="badge-row">
-                                <span class="badge">Mandarin — native</span>
-                                <span class="badge">English — fluent</span>
-                                <span class="badge">French — working</span>
-                                <span class="badge">German — basic</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+            <div>
+                <span class="signal"><span class="dot" aria-hidden="true"></span>Open for R&amp;D Roles — 2026</span>
+                <h2>Open for R&amp;D Roles<br><span class="ital">in 2026.</span></h2>
+                <p class="deck"><b>Looking for R&amp;D engineering roles in 2026</b> — robotics, simulation, applied ML, hardware.</p>
+                <p class="deck">PhD candidate at Inria &amp; U. Lille; MSc from ETH Zurich. Paris-based, open to relocate.</p>
+                <p class="deck">A generalist who ships across the stack — from FEM models to soldered PCBs.</p>
             </div>
-        </section>
-
-        <!-- Profile -->
-        <section id="about">
-            <div class="container">
-                <div class="profile-grid">
-                    <div class="profile-text">
-                        <div class="section-head">
-                            <span class="section-num">03</span>
-                            <h2>Profile</h2>
-                        </div>
-                        <p>Mechanical and robotics engineer bridging theoretical modeling with physical implementation. Currently a PhD Candidate at <strong>Inria</strong> and the <strong>University of Lille</strong>, developing bio-faithful phantoms and sensing architectures for surgical simulation.</p>
-                        <p>MSc from <strong>ETH Zurich</strong>. I adapt quickly to new problem domains and bring academic rigor into pragmatic engineering — whether writing real-time C++ control loops or fabricating custom soft-robotic hardware.</p>
-                        <div class="social-row">
-                            <a href="https://www.linkedin.com/in/sizhe-tian-b4443514a/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                            <a href="https://github.com/antennae" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                            <a href="mailto:sitian@ethz.ch" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                        </div>
-                    </div>
-
-                    <div class="avail-card">
-                        <span class="label">Availability</span>
-                        <h3>Open for R&amp;D Roles in 2026.</h3>
-                        <p>Seeking positions in robotic control, sensing architectures, or simulation-driven design. Based in Paris, open to relocation.</p>
-                        <a href="mailto:sitian@ethz.ch" class="btn-primary">Get in Touch <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
+            <div class="actions">
+                <a class="pf-btn primary" href="mailto:sitian@ethz.ch">Email Me <i class="fas fa-envelope" aria-hidden="true" style="font-size:10px"></i></a>
+                <a class="pf-btn" href="https://www.linkedin.com/in/sizhe-tian-b4443514a/" target="_blank" rel="noopener">LinkedIn <i class="fab fa-linkedin" aria-hidden="true" style="font-size:10px"></i></a>
+                <a class="pf-btn" href="https://github.com/antennae" target="_blank" rel="noopener">GitHub <i class="fab fa-github" aria-hidden="true" style="font-size:10px"></i></a>
+            </div>
             </div>
         </section>
 
     </main>
 
-    <footer>
+    <footer class="pf-footer">
         <div class="container">
-            <span class="label">&copy; 2026 Sizhe Tian</span>
-            <span class="label">Lille &middot; Zurich &middot; Shanghai</span>
+        <div class="left">© 2026 SIZHE TIAN <span class="dim">// PhD candidate · Lille // Zurich // Shanghai</span></div>
+        <div class="right">
+            <span class="lang"><span class="act">EN</span>·<span>FR</span>·<span>ZH</span></span>
+            <a href="https://github.com/antennae" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/sizhe-tian-b4443514a/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="mailto:sitian@ethz.ch" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
         </div>
     </footer>
+
+    <script>
+        // Strip SMIL animations if user prefers reduced motion (CSS reduced-motion rules don't reach SMIL).
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.pf-hero-figure svg animate, .pf-hero-figure svg animateTransform')
+                .forEach(el => el.remove());
+        }
+    </script>
 
 </body>
 </html>
