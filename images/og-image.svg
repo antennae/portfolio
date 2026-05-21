@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+
+  <!-- top-left lockup -->
+  <rect x="60" y="60" width="56" height="56" fill="#1c1c1a"/>
+  <text x="88" y="100" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="30" font-weight="900" fill="#f8fafc" letter-spacing="-2">ST</text>
+  <text x="138" y="100" font-family="JetBrains Mono, monospace" font-size="16" fill="#1c1c1a" font-weight="700" letter-spacing="3">SIZHE TIAN</text>
+  <text x="138" y="120" font-family="JetBrains Mono, monospace" font-size="13" fill="#6b6b62" font-weight="500" letter-spacing="3">ROBOTICIST</text>
+
+  <!-- eyebrow -->
+  <text x="60" y="220" font-family="JetBrains Mono, monospace" font-size="20" fill="#1f4b7a" letter-spacing="6" font-weight="700">▸ PHD CANDIDATE · INRIA &amp; U. LILLE</text>
+
+  <!-- big headline -->
+  <text x="60" y="335" font-family="Newsreader, serif" font-size="84" fill="#1c1c1a" font-weight="400" letter-spacing="-2">A roboticist between</text>
+  <text x="60" y="425" font-family="Newsreader, serif" font-size="84" fill="#1c1c1a" font-style="italic" font-weight="500" letter-spacing="-2">simulation and the world.</text>
+
+  <!-- tagline / availability -->
+  <g transform="translate(60, 510)">
+    <circle cx="6" cy="0" r="6" fill="#4ade80"/>
+    <text x="22" y="5" font-family="JetBrains Mono, monospace" font-size="16" fill="#1c1c1a" letter-spacing="3" font-weight="700">OPEN FOR R&amp;D ROLES — 2026</text>
+  </g>
+
+  <!-- right-side hero diagram (simplified soft body + probe) -->
+  <g transform="translate(950, 295)">
+    <!-- ground hatching -->
+    <line x1="-160" y1="170" x2="160" y2="170" stroke="#1c1c1a" stroke-width="0.8" opacity="0.4"/>
+    <g stroke="#1c1c1a" stroke-width="0.6" opacity="0.4">
+      <line x1="-150" y1="170" x2="-160" y2="186"/>
+      <line x1="-110" y1="170" x2="-120" y2="186"/>
+      <line x1="-70" y1="170" x2="-80" y2="186"/>
+      <line x1="-30" y1="170" x2="-40" y2="186"/>
+      <line x1="10" y1="170" x2="0" y2="186"/>
+      <line x1="50" y1="170" x2="40" y2="186"/>
+      <line x1="90" y1="170" x2="80" y2="186"/>
+      <line x1="130" y1="170" x2="120" y2="186"/>
+    </g>
+
+    <!-- soft body -->
+    <path d="M 0 -120 C 60 -116, 100 -98, 110 -68 C 138 -42, 152 0, 150 35 C 152 80, 138 116, 120 145 C 90 168, 60 178, 0 178 C -60 178, -90 168, -120 145 C -138 116, -152 80, -152 35 C -152 0, -138 -42, -110 -68 C -100 -98, -60 -116, 0 -120 Z"
+          fill="rgba(28,28,26,0.045)" stroke="#1c1c1a" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <!-- probe (with slight rotation for visual interest) -->
+    <g transform="translate(-30, -200) rotate(-12)">
+      <line x1="0" y1="-100" x2="0" y2="-12" stroke="#1c1c1a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M -8 -12 L 0 0 L 8 -12 Z" fill="#1c1c1a"/>
+      <line x1="-15" y1="-100" x2="15" y2="-100" stroke="#1c1c1a" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- F annotation -->
+    <text x="14" y="-110" font-family="Newsreader, serif" font-style="italic" font-size="24" fill="#b8412a">F</text>
+
+    <!-- caption -->
+    <text x="0" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6b6b62" letter-spacing="3">FIG. 00 · SOFT-BODY CONTACT</text>
+  </g>
+
+  <!-- bottom oxide accent stripe -->
+  <rect x="0" y="618" width="1200" height="12" fill="#b8412a"/>
+</svg>

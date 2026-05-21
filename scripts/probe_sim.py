@@ -165,7 +165,7 @@ ktstr = "; ".join(f"{k/T:.4f}" for k in key_times)
 probe_str = "; ".join(f"{x},{y}" for x, y in probe_pos)
 opa_str = "; ".join(f"{o:.0f}" for o in opacity_vals)
 # rotation values: rotate around probe centre (0, -55)
-rot_str = "; ".join(f"{r:.0f} 0 -55" for r in rotations)
+rot_str = "; ".join(f"{r:.0f} 15 -25" for r in rotations)
 blob_str = ";\n                                    ".join(blob_paths)
 F_str = "; ".join(f"{o:.2f}" for o in F_op)
 
@@ -201,11 +201,18 @@ NEW_SVG = f'''<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
                             keyTimes="{ktstr}"
                             calcMode="discrete"
                             dur="{T}s" repeatCount="indefinite"/>
-                        <g transform="rotate(0 0 -55)">
-                            <line x1="0" y1="-110" x2="0" y2="-15" stroke="#1c1c1a" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M -7 -15 L 0 0 L 7 -15 Z" fill="#1c1c1a"/>
-                            <line x1="-13" y1="-110" x2="13" y2="-110" stroke="#1c1c1a" stroke-width="1.6" stroke-linecap="round"/>
-                            <line x1="-9" y1="-100" x2="9" y2="-100" stroke="#1c1c1a" stroke-width="1" stroke-linecap="round"/>
+                        <g transform="rotate(0 15 -25)">
+                            <!-- Lucide axe icon: scaled 5x, rotated 180 so blade points down, blade tip at local (0,0). -->
+                            <g transform="translate(-10 -75) scale(5) rotate(180 12 12)">
+                                <path d="m14 12-8.381 8.38a1 1 0 0 1-3.001-3L11 9"
+                                      fill="none" stroke="#1c1c1a" stroke-width="2"
+                                      vector-effect="non-scaling-stroke"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M15 15.5a.5.5 0 0 0 .5.5A6.5 6.5 0 0 0 22 9.5a.5.5 0 0 0-.5-.5h-1.672a2 2 0 0 1-1.414-.586l-5.062-5.062a1.205 1.205 0 0 0-1.704 0L9.352 5.648a1.205 1.205 0 0 0 0 1.704l5.062 5.062A2 2 0 0 1 15 13.828z"
+                                      fill="none" stroke="#1c1c1a" stroke-width="2"
+                                      vector-effect="non-scaling-stroke"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
                             <animateTransform attributeName="transform" type="rotate"
                                 values="{rot_str}"
                                 keyTimes="{ktstr}"
