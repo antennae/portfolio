@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sizhe Tian — Robotics PhD candidate working from first principles. FEM simulation, custom hardware, sensing and control. Open for R&D roles in 2026.">
+    <meta name="description" content="Sizhe Tian — Robotics PhD candidate working from first principles. FEM simulation, custom hardware, sensing and control. Open to R&D roles — available May 2027.">
     <title>Sizhe Tian | Roboticist</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="apple-touch-icon" href="images/favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sizhe Tian | Roboticist">
-    <meta property="og:description" content="Sizhe Tian — Robotics PhD candidate working from first principles. FEM simulation, custom hardware, sensing and control. Open for R&D roles in 2026.">
+    <meta property="og:description" content="Sizhe Tian — Robotics PhD candidate working from first principles. FEM simulation, custom hardware, sensing and control. Open to R&D roles — available May 2027.">
     <meta property="og:image" content="images/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sizhe Tian | Roboticist">
-    <meta name="twitter:description" content="Sizhe Tian — Robotics PhD candidate working from first principles. FEM simulation, custom hardware, sensing and control. Open for R&D roles in 2026.">
+    <meta name="twitter:description" content="Sizhe Tian — Robotics PhD candidate working from first principles. FEM simulation, custom hardware, sensing and control. Open to R&D roles — available May 2027.">
     <meta name="twitter:image" content="images/og-image.svg">
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -445,6 +445,86 @@
             color: var(--ink); font-weight: 600; line-height: 1.65;
         }
 
+        /* ========= TRAJECTORY ========= */
+        .pf-trajectory {
+            padding: 56px 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--paper);
+        }
+        .pf-trajectory .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .pf-traj {
+            border: 1px solid var(--border);
+            background: #fff;
+            padding: 24px;
+            position: relative;
+            display: flex; flex-direction: column;
+        }
+        .pf-traj-head {
+            display: flex; align-items: baseline; justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px; padding-bottom: 12px;
+            border-bottom: 1px dashed var(--ink);
+        }
+        .pf-traj-head .horizon {
+            font-family: 'Archivo Black', monospace;
+            font-size: 14px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--ink);
+        }
+        .pf-traj-head .marker {
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--oxide);
+        }
+        .pf-traj-goal {
+            margin: 0 0 18px;
+            font-family: 'Newsreader', serif;
+            font-size: 17px;
+            line-height: 1.4;
+            color: var(--ink);
+            font-weight: 500;
+        }
+        .pf-traj-goal::before {
+            content: "GOAL ";
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--blue);
+            display: block;
+            margin-bottom: 6px;
+        }
+        .pf-traj-how-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+        .pf-traj-how {
+            margin: 0; padding: 0; list-style: none;
+            display: flex; flex-direction: column; gap: 8px;
+            font-size: 12.5px;
+            color: var(--ink);
+            line-height: 1.55;
+        }
+        .pf-traj-how li {
+            padding-left: 18px;
+            position: relative;
+        }
+        .pf-traj-how li::before {
+            content: "▸";
+            color: var(--oxide);
+            position: absolute;
+            left: 0; top: 0;
+            font-weight: 700;
+        }
+
         /* ========= AVAILABILITY ========= */
         .pf-avail {
             padding: 56px 0;
@@ -567,6 +647,9 @@
             .pf-capabilities .container { grid-template-columns: 1fr; gap: 20px; }
             .pf-cap-group { grid-template-columns: 90px 1fr; gap: 8px; }
 
+            .pf-trajectory { padding: 32px 0; }
+            .pf-trajectory .container { grid-template-columns: 1fr; gap: 20px; }
+
             .pf-avail { padding: 40px 0; }
             .pf-avail h2 { font-size: 36px; letter-spacing: -1px; }
 
@@ -612,13 +695,13 @@
             <div class="pf-hero-left">
                 <div class="pf-shell">
                     <span class="prompt">~/sizhe</span> <span class="dim">$</span> whoami <span class="arrow">→</span>
-                    <span class="v">roboticist · sim-to-real · open for R&amp;D 2026</span><span class="blink">▌</span>
+                    <span class="v">roboticist · sim-to-real · available May 2027</span><span class="blink">▌</span>
                 </div>
 
                 <div class="pf-hero-meta">
                     <span>PhD Candidate · Roboticist</span>
                     <!-- <span>Lille · Zurich · Shanghai</span> -->
-                    <span>Open for hire — 2026</span>
+                    <span>Available May 2027</span>
                 </div>
 
                 <h1 class="pf-headline">
@@ -748,7 +831,7 @@
                 <span class="num">01</span>
                 <span class="title">Selected Work</span>
                 <span class="rule" aria-hidden="true"></span>
-                <span class="count">05 ITEMS · +6 IN ARCHIVE</span>
+                <span class="count">06 ITEMS · +6 IN ARCHIVE</span>
             </div>
         </div>
 
@@ -760,10 +843,10 @@
                 <div class="container">
                 <span class="idx">01</span>
                 <div class="meta">
-                    <span class="lab">PhD · Under Review 2025–26</span>
+                    <span class="lab">PhD · Under Review, IEEE T-RO</span>
                     <h3 class="title">Sliding-Force Contact Localization</h3>
                     <div class="tags">
-                        <span>Inverse-FEM</span><span>QP</span><span>SOFA</span><span>ML Warm-Start</span><span>C++</span>
+                        <span>Inverse FEM</span><span>SOFA</span><span>C++</span><span>PyTorch</span><span>Sim-to-Real</span>
                     </div>
                 </div>
                 <div class="body">
@@ -778,18 +861,49 @@
                         </div>
                     </div>
                     <div class="pmr">
-                        <div><span class="k">Problem</span><p>Recovering contact location and force from sparse sensors on a soft body is fundamentally underdetermined — the few measurements respond to <i>where</i> and <i>how hard</i> at once.</p></div>
-                        <div><span class="k">Method</span><p>Augmented inverse-FEM QP with continuous surface-location DOFs over a globally continuous spherical parameterization, warm-started by a domain-randomized multi-task network.</p></div>
-                        <div><span class="k">Result</span><p>4.95 mm hardware MAE on the phantom ROI — below the ~7.5 mm DRE palpation threshold; 13.6% lift over ML-only (<i>p</i> = 0.031).</p></div>
+                        <div><span class="k">Problem</span><p>Telling <i>where</i> and <i>how hard</i> a soft body is touched, from only a few sensors.</p></div>
+                        <div><span class="k">Method</span><p>An inverse-FEM solver that treats the contact location as a variable it optimizes along with the force. A network trained only in simulation gives it a starting guess.</p></div>
+                        <div><span class="k">Result</span><p>About 2 mm localization error in simulation and under 5 mm on hardware.</p></div>
                     </div>
                 </div>
                 </div>
             </a>
 
             <!-- 02 -->
-            <a href="pages/sofa_mcp.html" class="pf-case">
+            <a href="pages/mor.html" class="pf-case">
                 <div class="container">
                 <span class="idx">02</span>
+                <div class="meta">
+                    <span class="lab">PhD · In Preparation 2026</span>
+                    <h3 class="title">Learning Deformation: Nonlinear Model Reduction</h3>
+                    <div class="tags">
+                        <span>Model Reduction</span><span>SOFA</span><span>C++</span><span>Kernel-PCA</span><span>Autoencoder</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="images dual">
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/mor_trunk.png" alt="Cable-driven soft trunk benchmark scene for model-order reduction">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                        </div>
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/mor_diamond.png" alt="Hyperelastic diamond robot benchmark scene">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="pmr">
+                        <div><span class="k">Problem</span><p>High-fidelity FEM makes soft-robot simulation accurate but slow — the bottleneck for real-time and inverse control. Linear POD–Galerkin reduction struggles under strong material and geometric nonlinearity.</p></div>
+                        <div><span class="k">Method</span><p>A general nonlinear Galerkin framework in SOFA, instantiated with a library of reduction mappings — kernel-PCA, autoencoder, quadratic manifold, residual-kernel — with hyper-reduction and adaptive mode selection.</p></div>
+                        <div><span class="k">Result</span><p>Open-source SOFA plugin, benchmarked across a soft-robot scene roster (corotational + hyperelastic, forward + inverse control). Detailed results in preparation.</p></div>
+                    </div>
+                </div>
+                </div>
+            </a>
+
+            <!-- 03 -->
+            <a href="pages/sofa_mcp.html" class="pf-case">
+                <div class="container">
+                <span class="idx">03</span>
                 <div class="meta">
                     <span class="lab">Open Source · 2026</span>
                     <h3 class="title">SOFA MCP Server</h3>
@@ -817,10 +931,10 @@
                 </div>
             </a>
 
-            <!-- 03 -->
+            <!-- 04 -->
             <a href="pages/prostate_phantom.html" class="pf-case">
                 <div class="container">
-                <span class="idx">03</span>
+                <span class="idx">04</span>
                 <div class="meta">
                     <span class="lab">PhD · IROS 2025</span>
                     <h3 class="title">Active Prostate Phantom with Multiple Chambers</h3>
@@ -844,10 +958,10 @@
                 </div>
             </a>
 
-            <!-- 04 -->
+            <!-- 05 -->
             <a href="pages/haptic_dre.html" class="pf-case">
                 <div class="container">
-                <span class="idx">04</span>
+                <span class="idx">05</span>
                 <div class="meta">
                     <span class="lab">PhD · EuroHaptics 2024</span>
                     <h3 class="title">Haptic Feedback for DRE Training</h3>
@@ -871,10 +985,10 @@
                 </div>
             </a>
 
-            <!-- 05 -->
+            <!-- 06 -->
             <a href="pages/multi-tap.html" class="pf-case">
                 <div class="container">
-                <span class="idx">05</span>
+                <span class="idx">06</span>
                 <div class="meta">
                     <span class="lab">MSc · Modeling &amp; Sensing</span>
                     <h3 class="title">Model-based Force Estimation</h3>
@@ -891,7 +1005,7 @@
                     </div>
                     <div class="pmr">
                         <div><span class="k">Problem</span><p>Soft actuators lack sensorless force feedback due to their inherent compliance and nonlinear behaviour.</p></div>
-                        <div><span class="k">Method</span><p>Curvature-based estimation using multi-tap resistive sensors, validated against FEM predictions and a 6-DOF impedance-controlled rig.</p></div>
+                        <div><span class="k">Method</span><p>Curvature-based estimation using multi-tap resistive sensors, validated against FEM predictions and a 7-DOF impedance-controlled rig.</p></div>
                         <div><span class="k">Result</span><p>Real-time shape (~3% error) and force (~11% error within 0–5 N), fully integrated via ROS. Published in IEEE RA-L.</p></div>
                     </div>
                 </div>
@@ -927,7 +1041,7 @@
                 </div>
                 <div class="pf-cap-group">
                     <span class="k">Frameworks</span>
-                    <span class="v">SOFA Framework · ROS 2 · Git · Docker</span>
+                    <span class="v">SOFA Framework · ROS 2 · PyTorch · OpenCV · Git · Docker · CMake · CI/CD</span>
                 </div>
             </div>
 
@@ -938,11 +1052,11 @@
                 </div>
                 <div class="pf-cap-group">
                     <span class="k">CAD &amp; CAE</span>
-                    <span class="v">SOLIDWORKS · Fusion 360 · ANSYS · COMSOL</span>
+                    <span class="v">SOLIDWORKS · Fusion 360 · ANSYS · COMSOL · Gmsh</span>
                 </div>
                 <div class="pf-cap-group">
                     <span class="k">Hardware</span>
-                    <span class="v">PCB design (Altium) · Arduino · 3D printing · Silicone casting</span>
+                    <span class="v">PCB design (Altium) · Arduino · Pneumatics · Motion capture · 3D printing · Silicone casting</span>
                 </div>
             </div>
 
@@ -953,11 +1067,11 @@
                 </div>
                 <div class="pf-cap-group">
                     <span class="k">Simulation</span>
-                    <span class="v">Finite Element Method · Inverse problems · Quadratic programming</span>
+                    <span class="v">Finite Element Method · Model-order reduction · Inverse problems · Quadratic programming</span>
                 </div>
                 <div class="pf-cap-group">
                     <span class="k">ML</span>
-                    <span class="v">Variational autoencoders · Multi-task learning · Domain randomization</span>
+                    <span class="v">Variational autoencoders · Kernel PCA · Multi-task learning · Domain randomization</span>
                 </div>
                 <div class="pf-cap-group">
                     <span class="k">Control</span>
@@ -972,7 +1086,7 @@
                 </div>
                 <div class="pf-cap-group">
                     <span class="k">Engineering</span>
-                    <span class="v">Technical writing · Sim-to-real · Open-source development</span>
+                    <span class="v">Technical writing · Sim-to-real · Open-source development · LLM tooling (MCP)</span>
                 </div>
                 <div class="pf-cap-group">
                     <span class="k">Languages</span>
@@ -987,10 +1101,10 @@
         <section class="pf-avail" id="about">
             <div class="container">
             <div>
-                <span class="signal"><span class="dot" aria-hidden="true"></span>Open for R&amp;D Roles — 2026</span>
-                <h2>Open for R&amp;D Roles<br><span class="ital">in 2026.</span></h2>
-                <p class="deck"><b>Looking for R&amp;D engineering roles in 2026</b> — robotics, simulation, applied ML, hardware.</p>
-                <p class="deck">PhD candidate at Inria &amp; U. Lille; MSc from ETH Zurich; Bachelor from HIT. Looking for Paris-based positions, open to relocate.</p>
+                <span class="signal"><span class="dot" aria-hidden="true"></span>Open for R&amp;D Roles — Available May 2027</span>
+                <h2>Open for R&amp;D Roles<br><span class="ital">from May 2027.</span></h2>
+                <p class="deck"><b>Looking for R&amp;D engineering roles, available May 2027</b> — robotics, simulation, applied ML, hardware.</p>
+                <p class="deck">PhD candidate at Inria &amp; U. Lille; MSc from ETH Zurich; Bachelor from HIT. Open to relocation.</p>
                 <p class="deck">A generalist who ships across the stack — from FEM models to soldered PCBs.</p>
             </div>
             <div class="actions">

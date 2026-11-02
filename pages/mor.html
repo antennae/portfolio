@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nonlinear model-order reduction for soft-robot FEM simulation: a general nonlinear Galerkin framework in SOFA with a library of reduction mappings (kernel-PCA, autoencoder, quadratic manifold). PhD work, in preparation.">
+    <title>Sizhe Tian | Nonlinear Model-Order Reduction</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="apple-touch-icon" href="../images/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sizhe Tian | Nonlinear Model-Order Reduction">
+    <meta property="og:description" content="A general nonlinear Galerkin framework in SOFA with a library of reduction mappings, benchmarked across a soft-robot scene roster. PhD work, in preparation.">
+    <meta property="og:image" content="../images/og-image.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sizhe Tian | Nonlinear Model-Order Reduction">
+    <meta name="twitter:description" content="A general nonlinear Galerkin framework in SOFA with a library of reduction mappings, benchmarked across a soft-robot scene roster. PhD work, in preparation.">
+    <meta name="twitter:image" content="../images/og-image.svg">
+    <link rel="stylesheet" href="../assets/css/v17.css">
+    <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="pf-header">
+        <div class="container">
+            <a href="../index.html" class="lockup" aria-label="Sizhe Tian — home">
+                <span class="mark" aria-hidden="true">ST</span>
+                <span class="name">Sizhe Tian</span>
+                <span class="role">Roboticist</span>
+            </a>
+            <nav>
+                <a href="../index.html#work">Work</a>
+                <a href="../index.html#capabilities">Capabilities</a>
+                <a href="../index.html#about">About</a>
+                <a href="mailto:sizhe.tian@inria.fr" class="cta">Get in Touch <i class="fas fa-arrow-right" aria-hidden="true" style="margin-left:6px;font-size:10px"></i></a>
+            </nav>
+        </div>
+    </header>
+    <div class="pf-spacer"></div>
+
+    <main id="main">
+        <section class="page-header">
+            <div class="container">
+                <span class="mono">// CASE_09: Model Reduction &amp; Scientific Computing</span>
+                <h1>Learning Deformation: Nonlinear Model-Order Reduction</h1>
+                <p class="mono" style="color: var(--text-muted);">Research in preparation (2026) // with É. Ménager &amp; J. Carpentier (Inria Paris), J. Dequidt (U. Lille)</p>
+            </div>
+        </section>
+
+        <section class="content-body">
+            <div class="container">
+                <p><i>This page summarizes the problem, approach, and scope. Detailed benchmark results are in preparation for publication.</i></p>
+
+                <h2>The Problem</h2>
+                <p>
+                    High-fidelity FEM makes soft-robot simulation accurate but <b>slow</b> — and that cost is the bottleneck for real-time control, inverse (QP-actuated) control, and large design sweeps. <b>Model-Order Reduction (MOR)</b> attacks this by projecting the high-dimensional full-order model (FOM) onto a low-dimensional subspace that captures the dominant deformation behaviour.
+                </p>
+                <p>
+                    The established approach builds a <b>linear</b> projection with PCA / POD and derives the reduced model through a Galerkin projection. It is effective on many systems, but a linear subspace <b>struggles to capture strongly nonlinear dynamics</b> — exactly the regime soft robots live in (large deflections, hyperelastic materials, contact-rich actuation).
+                </p>
+
+                <h2>The Approach</h2>
+                <p>
+                    This work implements a <b>general nonlinear Galerkin projection framework</b> inside the SOFA <code>ModelOrderReduction</code> plugin, then instantiates it with a <b>library of reduction mappings</b> so they can be compared on equal footing against the linear baseline:
+                </p>
+                <ul style="margin-bottom: 2rem;">
+                    <li><b>Linear POD</b> — the Galerkin baseline.</li>
+                    <li><b>Kernel PCA</b> (RBF) — a nonlinear manifold with a learned pre-image map.</li>
+                    <li><b>Autoencoder</b> — a learned nonlinear decoder from latent coordinates to full deformation.</li>
+                    <li><b>Quadratic manifold</b> — a low-order curvature correction on top of the linear subspace.</li>
+                    <li><b>Residual-kernel decoder</b> — a kernel correction layered on the POD reconstruction.</li>
+                </ul>
+                <p>
+                    The hard part of nonlinear MOR is the <b>internal-force bottleneck</b>: reconstructing and projecting forces through the decoder Jacobian every step. The framework addresses it with <b>hyper-reduction</b> (ECSW with leverage-score element selection), explicit handling of <b>rigid-body modes</b>, and an <b>adaptive search</b> for kernel bandwidth and mode count (replacing hand-tuned heuristics with ARD-style relevance length-scales).
+                </p>
+
+                <h2><i class="fas fa-th" style="margin-right: 10px;"></i> Benchmark Scene Roster</h2>
+                <p>
+                    The methods are evaluated on a roster of soft-robot scenes spanning <b>corotational and hyperelastic</b> materials; <b>cable, pneumatic, and servo</b> actuation; moving-anchor and cross-parent (<code>Rigidify</code>) topologies; and <b>forward as well as inverse (QP) control</b> — so each reduction mapping is stress-tested across the regimes that matter in practice.
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0;">
+                    <div class="content-img" style="margin: 0;"><img loading="lazy" decoding="async" src="../images/mor_trunk.png" alt="Cable-driven soft trunk benchmark scene" style="width: 100%; border-radius: 4px;"></div>
+                    <div class="content-img" style="margin: 0;"><img loading="lazy" decoding="async" src="../images/mor_diamond.png" alt="Hyperelastic diamond robot benchmark scene" style="width: 100%; border-radius: 4px;"></div>
+                    <div class="content-img" style="margin: 0;"><img loading="lazy" decoding="async" src="../images/mor_tripod.png" alt="Three-servo tripod benchmark scene" style="width: 100%; border-radius: 4px;"></div>
+                    <div class="content-img" style="margin: 0;"><img loading="lazy" decoding="async" src="../images/mor_soft_finger.png" alt="Moving-anchor soft finger benchmark scene" style="width: 100%; border-radius: 4px;"></div>
+                    <div class="content-img" style="margin: 0;"><img loading="lazy" decoding="async" src="../images/mor_pneunet.png" alt="Pneumatic network (PneuNet) benchmark scene" style="width: 100%; border-radius: 4px;"></div>
+                    <div class="content-img" style="margin: 0;"><img loading="lazy" decoding="async" src="../images/mor_cantilever_beam.png" alt="Corotational cantilever beam benchmark scene" style="width: 100%; border-radius: 4px;"></div>
+                </div>
+                <p class="mono" style="color: var(--text-muted); font-size: 0.8rem;">// A subset of the benchmark roster: cable trunk, hyperelastic diamond, servo tripod, moving-anchor finger, pneumatic network, and corotational cantilever.</p>
+
+                <h2>Status</h2>
+                <p>
+                    The framework, the reduction-mapping library, and the benchmark harness are implemented and running across the roster. <b>Quantitative comparisons (accuracy vs. speedup per method and scene) are in preparation for publication</b> and are intentionally not reproduced here.
+                </p>
+
+                <hr style="margin: 4rem 0; border: 0; border-top: 1px solid var(--border);">
+
+                <h2><i class="fas fa-microchip" style="margin-right: 10px;"></i> Key Technologies</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <b>Numerics &amp; Reduction</b>
+                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
+                            <li><b>Nonlinear Galerkin projection</b> framework over a shared decoder-Jacobian interface.</li>
+                            <li><b>Reduction mappings:</b> POD, kernel-PCA, autoencoder, quadratic manifold, residual-kernel.</li>
+                            <li><b>Hyper-reduction:</b> ECSW with leverage-score element selection; rigid-mode handling.</li>
+                            <li><b>Adaptive selection</b> of bandwidth and mode count (ARD-style length-scales).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <b>Software &amp; Validation</b>
+                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
+                            <li><b>SOFA plugin (C++):</b> reduced forcefields, projectors, and mappings.</li>
+                            <li><b>Python tooling:</b> snapshot generation, training, and an automated benchmark harness.</li>
+                            <li><b>Scope:</b> corotational + hyperelastic; cable / pneumatic / servo; forward + inverse control.</li>
+                            <li><b>Code:</b> <a href="https://github.com/antennae/ModelOrderReduction" target="_blank" rel="noopener">github.com/antennae/ModelOrderReduction</a> (nonlinear extensions to the lab's MOR plugin).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pf-footer">
+        <div class="container">
+            <div class="left">© 2026 SIZHE TIAN <span class="dim">// PhD candidate</span></div>
+            <div class="right">
+                <span class="lang"><span class="act">EN</span>·<span>FR</span>·<span>ZH</span></span>
+                <a href="https://github.com/antennae" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/sizhe-tian-b4443514a/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="mailto:sizhe.tian@inria.fr" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
