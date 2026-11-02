@@ -63,27 +63,25 @@
                 </div>
 
                 <p>
-                    When something touches a soft body, we want to know <b>where</b> it is touched and <b>how hard</b>. This comes up across soft robotics: medical simulators, soft manipulation, tactile sensing. Cameras are often occluded and dense sensor skins stiffen the body, so both quantities must be recovered from a few sensors.
+                    When something touches a soft body, we want to know <b>where</b> it is touched and <b>how hard</b>. This comes up across soft robotics: medical simulators, soft manipulation, tactile sensing. In a training phantom, it is what lets the simulator give trainees objective feedback instead of the subjective feel of a passive silicone model. Cameras are often occluded and dense sensor skins stiffen the body, so both quantities must be recovered from a few sensors.
                 </p>
                 <p>
                     This work reconstructs contact location and force together, combining a physics-based (FEM) solver with a learned initialization. It is validated on the <a href="prostate_phantom.html" style="color: var(--accent);">active prostate phantom from IROS 2025</a>, a training simulator for the digital rectal examination, sensed by only 10 surface markers and 3 pressure sensors.
                 </p>
 
                 <h2 style="margin-top: 3rem;">Key Competencies</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
-                    <div>
-                        <b>Technical Depth</b>
-                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
-                            <li><b>Inverse FEM:</b> recovering contact from sparse, noisy measurements with physics-based simulation.</li>
-                            <li><b>Machine learning:</b> neural networks trained on simulation, with domain randomization for sim-to-real transfer.</li>
-                        </ul>
+                <div class="pf-skills">
+                    <div class="pf-skills-row">
+                        <span class="k">Methods</span>
+                        <div class="v"><span>Inverse problems</span><span>Finite element methods</span><span>Machine learning</span><span>Sim-to-real transfer</span></div>
                     </div>
-                    <div>
-                        <b>Implementation</b>
-                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
-                            <li><b>SOFA framework:</b> C++ component development.</li>
-                            <li><b>Hardware experiments:</b> motion capture and pressure sensing, synchronized over ROS2.</li>
-                        </ul>
+                    <div class="pf-skills-row">
+                        <span class="k">Software</span>
+                        <div class="v"><span>SOFA Framework</span><span>C++</span><span>ROS 2</span></div>
+                    </div>
+                    <div class="pf-skills-row">
+                        <span class="k">Hardware</span>
+                        <div class="v"><span>Optical motion capture</span><span>Pressure sensing</span></div>
                     </div>
                 </div>
             </div>
