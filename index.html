@@ -617,6 +617,7 @@
             .pf-hero { padding: 80px 0 64px; }
             .pf-hero .container { grid-template-columns: 1fr; gap: 48px; }
             .pf-hero-figure { max-width: 420px; }
+            .pf-hero-figure svg { overflow: hidden; } /* stacked layout: keep the probe from flying over the CTA buttons */
             .pf-case .container { grid-template-columns: 44px 220px 1fr; gap: 24px; }
             .pf-avail .container { grid-template-columns: 1fr; gap: 32px; }
             .pf-avail .actions { flex-direction: row; flex-wrap: wrap; }
@@ -711,7 +712,7 @@
                     <span class="ital">and the world.</span>
                 </h1>
 
-                <p class="pf-deck">Robotics R&amp;D engineer: physics-based (FEM) simulation combined with machine learning, validated on hardware I build. PhD candidate at Inria &amp; University of Lille, defending December 2026, available May 2027.</p>
+                <p class="pf-deck">Robotics R&amp;D engineer: physics-based (FEM) simulation combined with machine learning, validated on hardware I build. C++, Python, SOFA, PyTorch, ROS 2. PhD candidate at Inria &amp; University of Lille, defending December 2026, available May 2027.</p>
 
                 <div class="pf-ctas">
                     <a class="pf-btn primary" href="#work">View Projects <i class="fas fa-arrow-down" aria-hidden="true" style="font-size:10px"></i></a>
@@ -964,7 +965,7 @@
                         <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
                     </div>
                     <div class="pmr one">
-                        <p>MCP server that lets an LLM agent author, validate, run and debug SOFA scenes. In daily use.</p>
+                        <p>MCP server that lets an LLM agent author, validate, run and debug SOFA scenes. In daily use in my own simulation work.</p>
                     </div>
                 </div>
                 </div>
