@@ -3,21 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Joint contact localization and force estimation on a soft phantom: augmented inverse-FEM QP with ML warm-start. PhD work, under review 2025–26.">
-    <title>Sizhe Tian | Sliding-Force Contact Localization</title>
+    <meta name="description" content="Reconstructing where and how hard a soft body is touched, from a few sensors. Validated on a prostate phantom. PhD work, under review.">
+    <title>Sizhe Tian | Contact Reconstruction</title>
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="apple-touch-icon" href="../images/favicon.svg">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Sizhe Tian | Sliding-Force Contact Localization">
-    <meta property="og:description" content="Joint contact localization and force estimation on a soft phantom: augmented inverse-FEM QP with ML warm-start. PhD work, under review 2025–26.">
+    <meta property="og:title" content="Sizhe Tian | Contact Reconstruction">
+    <meta property="og:description" content="Reconstructing where and how hard a soft body is touched, from a few sensors. Validated on a prostate phantom. PhD work, under review.">
     <meta property="og:image" content="../images/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Sizhe Tian | Sliding-Force Contact Localization">
-    <meta name="twitter:description" content="Joint contact localization and force estimation on a soft phantom: augmented inverse-FEM QP with ML warm-start. PhD work, under review 2025–26.">
+    <meta name="twitter:title" content="Sizhe Tian | Contact Reconstruction">
+    <meta name="twitter:description" content="Reconstructing where and how hard a soft body is touched, from a few sensors. Validated on a prostate phantom. PhD work, under review.">
     <meta name="twitter:image" content="../images/og-image.svg">
     <link rel="stylesheet" href="../assets/css/v17.css">
     <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -47,399 +46,46 @@
         <section class="page-header">
             <div class="container">
                 <span class="mono">// CASE_06: Perception & Inverse Problems</span>
-                <h1>Sliding-Force Localization on a Soft Robotic Phantom</h1>
-                <p class="mono" style="color: var(--text-muted);">Under review (2025-2026) // Companion extended abstract submitted</p>
-                <p class="mono" style="color: var(--text-muted);">with Y. Adagolodjo, T. Navez, C. Duriez &amp; J. Dequidt (Inria / U. Lille)</p>
+                <h1>Contact Reconstruction on Soft Bodies from Sparse Sensors</h1>
+                <p class="mono" style="color: var(--text-muted);">Under review // with Y. Adagolodjo, T. Navez, C. Duriez &amp; J. Dequidt (Inria / U. Lille)</p>
             </div>
         </section>
 
         <section class="content-body">
             <div class="container">
 
-                <!-- Hero: paired hardware overlay + 3D reconstruction -->
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
-                    <div class="content-img" style="margin: 0;">
-                        <img loading="lazy" decoding="async" src="../images/localization_case_overlay.png" alt="Camera view: deformed FEM silhouette overlaid on hardware, with predicted contact in red" style="width: 100%; border-radius: 4px;">
+                <div class="content-img" style="margin-top: 0;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+                        <img decoding="async" src="../images/localization_case_overlay.png" alt="Camera view of a probe pressing the phantom, with the estimated contact in red" style="width: 100%; height: 320px; object-fit: cover; border-radius: 4px;">
+                        <img decoding="async" src="../images/localization_case_3d.png" alt="Simulation of the same contact with the estimated force" style="width: 100%; height: 320px; object-fit: contain; border-radius: 4px;">
                     </div>
-                    <div class="content-img" style="margin: 0;">
-                        <img loading="lazy" decoding="async" src="../images/localization_case_3d.png" alt="3D FEM simulation: predicted contact location, force vector, and mesh deformation" style="width: 100%; border-radius: 4px;">
-                    </div>
-                </div>
-                <p class="mono" style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 4rem;">// The system operating on the physical phantom. Left: deformed FEM silhouette (yellow) overlaid on the camera feed; red dot is the estimated contact. Right: corresponding 3D simulation with estimated force vector and mesh deformation.</p>
-
-                <h2>The Problem</h2>
-                <p>
-                    Recovering an unknown contact on a soft deformable body from sparse sensor data is fundamentally <b>underdetermined</b>: the few available measurements respond simultaneously to <i>where</i> the contact is and <i>how hard</i> it pushes. When the contact location is known, the problem reduces to a quadratic program (QP) that finds the force best explaining the sensor readings. When it is unknown, the QP becomes ill-defined &mdash; the Jacobian \( J_a \) relating force to sensors cannot be assembled without knowing where the force is applied.
-                </p>
-                <p>
-                    Existing approaches sidestep this coupling. Pure learning maps sensors directly to force but transfers poorly out of distribution. Physics-based inverse-FEM assumes the contact location is known. <b>No prior method augments the volumetric inverse-FEM optimization with continuous surface-location degrees of freedom.</b>
-                </p>
-
-                <div style="margin: 3rem 0; padding: 2rem; background: var(--bg-subtle); border-left: 4px solid var(--accent); border-radius: 4px;">
-                    <h4 class="mono" style="margin-bottom: 1rem;">Status</h4>
-                    <p style="font-size: 0.9rem; color: var(--text); margin-bottom: 0.5rem;">
-                        <b>Main paper:</b> Sliding-force formulation for joint contact localization and force estimation. <i>In final revision.</i>
-                    </p>
-                    <p style="font-size: 0.9rem; color: var(--text); margin-bottom: 0;">
-                        <b>Companion extended abstract:</b> Compliance-based sensor placement on the same phantom. <i>Submitted.</i>
-                    </p>
-                </div>
-
-                <h2>The Phantom Platform</h2>
-                <p>
-                    Validation runs on a soft silicone phantom (Ecoflex 00-10) with three internal pneumatic chambers, geometry derived from an MRI scan, and <b>regional stiffening</b> at the tube openings to model epoxy bonding. The FEM model uses 6347 tetrahedra, calibrated against actuated-marker measurements via Optuna (\( E = 21\,307 \)\,Pa, \( \nu = 0.472 \)). Calibration achieves a mean marker error of 0.53\,mm. The platform itself is from <a href="prostate_phantom.html" style="color: var(--accent);">prior IROS 2025 work</a>.
-                </p>
-                <p>
-                    Two sensor modalities are combined: <b>10 optical surface markers</b> tracked by motion capture, and <b>3 internal pneumatic chambers</b> repurposed as intrinsic pressure sensors (chamber pressure varies with externally-induced volume change via the isothermal ideal gas law).
-                </p>
-
-                <h2>Sensor Placement: Compliance-Based, ROI-Aware</h2>
-                <p>
-                    Placement of the 10 surface markers is optimized for <b>force reconstructability</b> within a clinically meaningful 15\,mm-radius region of interest (ROI) on the posterior surface &mdash; the expected DRE contact zone. We construct a compliance matrix \( S \) (mapping unit force inputs to sensor readings) by sweeping 1000 force locations sampled via farthest-point-sampling in SOFA. Modality-specific scaling normalizes pressure (Pa) and displacement (mm) so the optimization is not biased toward one modality.
-                </p>
-                <p>
-                    We extend the QR-based selection of Manohar et al.\ with a <b>weighted greedy</b> search that prioritizes the ROI without sacrificing global observability. The 10 markers cluster around the ROI and are excluded <i>from inside</i> it by design (the ROI is reserved for evaluation).
-                </p>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0;">
-                    <div class="content-img" style="margin: 0;">
-                        <img loading="lazy" decoding="async" src="../images/localization_sensors_posterior.png" alt="Posterior view of phantom showing 6 markers around the ROI (orange patch)" style="width: 100%; border-radius: 4px;">
-                    </div>
-                    <div class="content-img" style="margin: 0;">
-                        <img loading="lazy" decoding="async" src="../images/localization_sensors_anterior.png" alt="Anterior view of phantom showing remaining 4 markers" style="width: 100%; border-radius: 4px;">
-                    </div>
-                </div>
-                <p class="mono" style="color: var(--text-muted); font-size: 0.8rem;">// Fig 1: Selected sensor configuration. Posterior view (left) shows 6 markers around the ROI (orange patch); anterior view (right) shows the remaining 4. Markers are excluded from <i>inside</i> the ROI by design.</p>
-
-                <h2>The Sliding-Force Formulation</h2>
-
-                <!-- Diagram A: sliding force localization (paper Fig 1b redraw) -->
-                <div style="background: var(--bg-subtle); border-radius: 8px; padding: 1.5rem; margin: 2rem 0;">
-                    <div style="font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; margin-bottom: 1rem; font-weight: 700;">// SLIDING FORCE LOCALIZATION</div>
-                    <svg viewBox="0 -60 780 340" style="width: 100%; height: auto; display: block;" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <marker id="loc-arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker>
-                            <marker id="loc-arr-green"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker>
-                        </defs>
-                        <path d="M 40 240 C 70 160, 140 90, 240 80 C 320 75, 360 120, 410 155 C 440 175, 470 175, 500 155 C 540 120, 570 105, 590 105 C 690 115, 740 180, 740 240 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-                        <g stroke="#94a3b8" stroke-width="1">
-                            <line x1="40" y1="240" x2="25" y2="258"/><line x1="80" y1="240" x2="65" y2="258"/><line x1="120" y1="240" x2="105" y2="258"/><line x1="160" y1="240" x2="145" y2="258"/><line x1="200" y1="240" x2="185" y2="258"/><line x1="240" y1="240" x2="225" y2="258"/><line x1="280" y1="240" x2="265" y2="258"/><line x1="320" y1="240" x2="305" y2="258"/><line x1="360" y1="240" x2="345" y2="258"/><line x1="400" y1="240" x2="385" y2="258"/><line x1="440" y1="240" x2="425" y2="258"/><line x1="480" y1="240" x2="465" y2="258"/><line x1="520" y1="240" x2="505" y2="258"/><line x1="560" y1="240" x2="545" y2="258"/><line x1="600" y1="240" x2="585" y2="258"/><line x1="640" y1="240" x2="625" y2="258"/><line x1="680" y1="240" x2="665" y2="258"/><line x1="720" y1="240" x2="705" y2="258"/><line x1="740" y1="240" x2="725" y2="258"/>
-                        </g>
-                        <circle cx="120" cy="125" r="4" fill="#1d4ed8"/><circle cx="220" cy="82" r="4" fill="#1d4ed8"/><circle cx="320" cy="85" r="4" fill="#1d4ed8"/><circle cx="370" cy="130" r="4" fill="#1d4ed8"/><circle cx="540" cy="125" r="4" fill="#1d4ed8"/><circle cx="630" cy="120" r="4" fill="#1d4ed8"/><circle cx="700" cy="170" r="4" fill="#1d4ed8"/>
-                        <polygon points="455,153 458.5,162 468,162 460,167.5 463.5,176.5 455,171 446.5,176.5 450,167.5 442,162 451.5,162" fill="#fbbf24" stroke="#16a34a" stroke-width="1.4"/>
-                        <g stroke="#dc2626" stroke-width="2.5" stroke-linecap="round">
-                            <line x1="252" y1="72" x2="268" y2="88"/>
-                            <line x1="268" y1="72" x2="252" y2="88"/>
-                        </g>
-                        <path d="M 270 80 C 300 75, 330 85, 355 100 C 375 115, 400 135, 435 158" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#loc-arr-orange)"/>
-                        <circle cx="305" cy="77" r="2.5" fill="#ea580c"/><circle cx="345" cy="90" r="2.5" fill="#ea580c"/><circle cx="375" cy="115" r="2.5" fill="#ea580c"/><circle cx="400" cy="140" r="2.5" fill="#ea580c"/>
-                        <circle cx="445" cy="162" r="5" fill="#16a34a"/>
-                        <line x1="445" y1="30" x2="445" y2="152" stroke="#16a34a" stroke-width="2" marker-end="url(#loc-arr-green)"/>
-                        <text x="437" y="22" font-size="13" font-family="serif" font-style="italic" fill="#16a34a" font-weight="700">F̂</text>
-                        <g transform="translate(560, -40)">
-                            <rect x="-8" y="-8" width="200" height="120" fill="white" stroke="#cbd5e1" stroke-width="1" rx="3"/>
-                            <g stroke="#dc2626" stroke-width="2" stroke-linecap="round" transform="translate(8, 8)">
-                                <line x1="-3" y1="-3" x2="6" y2="6"/>
-                                <line x1="6" y1="-3" x2="-3" y2="6"/>
-                            </g>
-                            <text x="22" y="14" font-size="11" font-family="var(--mono), monospace" fill="#475569">initial estimate</text>
-                            <line x1="3" y1="38" x2="14" y2="38" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="3,2"/>
-                            <circle cx="9" cy="38" r="1.6" fill="#ea580c"/>
-                            <text x="22" y="42" font-size="11" font-family="var(--mono), monospace" fill="#475569">solver trajectory</text>
-                            <circle cx="9" cy="66" r="4" fill="#16a34a"/>
-                            <text x="22" y="70" font-size="11" font-family="var(--mono), monospace" fill="#475569">converged</text>
-                            <polygon points="9,90 11.5,97 19,97 13,101.5 15.5,109 9,104.5 2.5,109 5,101.5 -1,97 6.5,97" fill="#fbbf24" stroke="#16a34a" stroke-width="1"/>
-                            <text x="22" y="100" font-size="11" font-family="var(--mono), monospace" fill="#475569">ground truth</text>
-                        </g>
-                    </svg>
-                    <p class="mono" style="color: var(--text-muted); font-size: 0.78rem; margin: 1rem 0 0; max-width: none;">// Fig 2: Sensors (blue dots) report displacements consistent with a contact in the indented region. The ML network starts at the red &times;; the inverse-FEM solver slides along the surface (orange trajectory) until the predicted sensor response matches the observation. Converged contact (green) sits at the ground truth (gold star); the recovered force vector \( \hat{\mathbf{F}} \) is plotted at the converged point.</p>
+                    <span>// The physical phantom, with the simulated outline in yellow and the estimated contact in red, and the matching simulation with the estimated force.</span>
                 </div>
 
                 <p>
-                    The core contribution: contact location becomes a <b>continuous optimization variable</b> inside the inverse-FEM QP. The Lagrange multiplier is augmented:
-                </p>
-                <p style="text-align: center; font-size: 1.05rem; margin: 1.5rem 0;">
-                    \[ \hat{\lambda}_i = \begin{bmatrix} F_x & F_y & F_z & \delta s_1 & \delta s_2 \end{bmatrix}^T \]
+                    When something touches a soft body, we want to know <b>where</b> it is touched and <b>how hard</b>. This comes up across soft robotics: medical simulators, soft manipulation, tactile sensing. Cameras are often occluded and dense sensor skins stiffen the body, so both quantities must be recovered from a few sensors.
                 </p>
                 <p>
-                    where \((\delta s_1, \delta s_2)\) is the change in contact location in a 2D surface parameterization. The QP solver optimizes force <i>and</i> location update simultaneously; the contact point can <b>slide along the surface</b> until the predicted sensor response matches the observation. New Jacobian rows encode \( \partial w_i / \partial s_k \) &mdash; how barycentric weights change as the contact moves &mdash; with the force replaced by its normalized direction \( \hat{\mathbf{F}} \) for conditioning.
-                </p>
-                <p>Two surface parameterizations are compared:</p>
-                <ul style="margin-bottom: 2rem;">
-                    <li><b>Local barycentric:</b> tangent-plane \((u, v)\) within the current triangle. Simple and efficient, but each triangle defines its own basis &mdash; the parameterization is <b>discontinuous at triangle boundaries</b>.</li>
-                    <li><b>Globally continuous spherical \( S^{\mathrm{Par}} \):</b> any genus-0 surface is topologically equivalent to a sphere. We use the curvature-driven projection of Mocanu &amp; Zaharia (Gaussian-curvature flattening &rarr; sphere projection &rarr; Laplacian smoothing) to build a <b>bijective map</b> with shared triangle connectivity. The mesh barycentric weights match those on the sphere, so sensitivities propagate by chain rule. The pole singularity is parked at the phantom's fixed base.</li>
-                </ul>
-
-                <!-- Diagram B: two parameterizations — many local charts vs single global chart -->
-                <div style="background: var(--bg-subtle); border-radius: 8px; padding: 1.5rem; margin: 2rem 0;">
-                    <div style="font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; margin-bottom: 1rem; font-weight: 700;">// TWO SURFACE PARAMETERIZATIONS</div>
-                    <svg viewBox="0 0 760 280" style="width: 100%; height: auto; display: block;" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <marker id="par-arr-blue"   viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker>
-                            <marker id="par-arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/></marker>
-                            <marker id="par-arr-purp"   viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9333ea"/></marker>
-                            <marker id="par-arr-axis"   viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/></marker>
-                        </defs>
-
-                        <line x1="380" y1="20" x2="380" y2="260" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-
-                        <!-- LEFT: Barycentric -->
-                        <text x="20" y="35" font-size="13" font-family="var(--mono), monospace" fill="#0f172a" font-weight="700">Barycentric (u, v)</text>
-                        <text x="20" y="52" font-size="10" font-family="var(--mono), monospace" fill="#94a3b8">one local chart per triangle</text>
-
-                        <polygon points="80,180 200,100 220,200" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-                        <polygon points="220,200 200,100 320,150" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-                        <circle cx="80" cy="180" r="3.5" fill="#0f172a"/>
-                        <circle cx="200" cy="100" r="3.5" fill="#0f172a"/>
-                        <circle cx="220" cy="200" r="3.5" fill="#0f172a"/>
-                        <circle cx="320" cy="150" r="3.5" fill="#0f172a"/>
-
-                        <line x1="80" y1="180" x2="107" y2="162" stroke="#2563eb" stroke-width="2" marker-end="url(#par-arr-blue)"/>
-                        <line x1="80" y1="180" x2="112" y2="184" stroke="#2563eb" stroke-width="2" marker-end="url(#par-arr-blue)"/>
-                        <text x="108" y="155" font-size="11" font-family="serif" fill="#2563eb" font-style="italic" font-weight="700">e₁</text>
-                        <text x="118" y="194" font-size="11" font-family="serif" fill="#2563eb" font-style="italic" font-weight="700">e₂</text>
-
-                        <line x1="320" y1="150" x2="291" y2="138" stroke="#d97706" stroke-width="2" marker-end="url(#par-arr-orange)"/>
-                        <line x1="320" y1="150" x2="292" y2="165" stroke="#d97706" stroke-width="2" marker-end="url(#par-arr-orange)"/>
-                        <text x="278" y="135" font-size="11" font-family="serif" fill="#d97706" font-style="italic" font-weight="700">e₁</text>
-                        <text x="278" y="178" font-size="11" font-family="serif" fill="#d97706" font-style="italic" font-weight="700">e₂</text>
-
-                        <line x1="200" y1="100" x2="220" y2="200" stroke="#dc2626" stroke-width="3" stroke-dasharray="4,2"/>
-
-                        <text x="80" y="245" font-size="10" font-family="var(--mono), monospace" fill="#dc2626" font-weight="700">⚠ basis flips across edge → Jacobian discontinuous</text>
-
-
-                        <!-- RIGHT: Spherical -->
-                        <text x="400" y="35" font-size="13" font-family="var(--mono), monospace" fill="#0f172a" font-weight="700">Spherical S^Par (θ, φ)</text>
-                        <text x="400" y="52" font-size="10" font-family="var(--mono), monospace" fill="#94a3b8">single global chart — every point identified by (θ, φ)</text>
-
-                        <!-- phantom mesh on the left -->
-                        <path d="M 415 100 Q 395 130, 415 170 Q 445 210, 495 190 Q 535 170, 525 120 Q 515 90, 485 85 Q 445 85, 415 100 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-                        <line x1="415" y1="100" x2="485" y2="85"  stroke="#94a3b8" stroke-width="0.5"/>
-                        <line x1="415" y1="100" x2="485" y2="140" stroke="#94a3b8" stroke-width="0.5"/>
-                        <line x1="415" y1="170" x2="485" y2="140" stroke="#94a3b8" stroke-width="0.5"/>
-                        <line x1="495" y1="190" x2="485" y2="140" stroke="#94a3b8" stroke-width="0.5"/>
-                        <line x1="485" y1="85"  x2="525" y2="120" stroke="#94a3b8" stroke-width="0.5"/>
-                        <line x1="525" y1="120" x2="485" y2="140" stroke="#94a3b8" stroke-width="0.5"/>
-                        <line x1="485" y1="85"  x2="485" y2="140" stroke="#94a3b8" stroke-width="0.5"/>
-                        <polygon points="415,100 485,85 485,140" fill="#9333ea" fill-opacity="0.20" stroke="#9333ea" stroke-width="1.2"/>
-                        <polygon points="485,85 525,120 485,140" fill="#9333ea" fill-opacity="0.20" stroke="#9333ea" stroke-width="1.2"/>
-                        <line x1="485" y1="85" x2="485" y2="140" stroke="#16a34a" stroke-width="2"/>
-                        <circle cx="525" cy="120" r="4" fill="#9333ea"/>
-                        <text x="510" y="116" font-size="13" font-family="serif" font-style="italic" fill="#9333ea" font-weight="700">P</text>
-                        <text x="416" y="225" font-size="10" font-family="var(--mono), monospace" fill="#475569">phantom mesh</text>
-
-                        <!-- bijection arrow -->
-                        <g transform="translate(560, 135)">
-                            <line x1="-15" y1="0" x2="35" y2="0" stroke="#9333ea" stroke-width="2" marker-end="url(#par-arr-purp)"/>
-                            <text x="-2" y="-6" font-size="10" font-family="var(--mono), monospace" fill="#9333ea" font-weight="700">S^Par</text>
-                        </g>
-
-                        <!-- sphere -->
-                        <circle cx="660" cy="145" r="60" fill="#dbeafe" fill-opacity="0.6" stroke="#2563eb" stroke-width="1.5"/>
-                        <ellipse cx="660" cy="145" rx="60" ry="15" fill="none" stroke="#94a3b8" stroke-width="0.6"/>
-
-                        <!-- two highlighted triangles on sphere -->
-                        <polygon points="616,117 660,97 660,145" fill="#9333ea" fill-opacity="0.20" stroke="#9333ea" stroke-width="1.2"/>
-                        <polygon points="660,97 704,127 660,145" fill="#9333ea" fill-opacity="0.20" stroke="#9333ea" stroke-width="1.2"/>
-                        <line x1="660" y1="97" x2="660" y2="145" stroke="#16a34a" stroke-width="2"/>
-
-                        <!-- xyz axes at sphere origin -->
-                        <line x1="660" y1="145" x2="660" y2="65"  stroke="#0f172a" stroke-width="1.7" marker-end="url(#par-arr-axis)"/>
-                        <text x="666" y="65"  font-size="13" font-family="serif" font-style="italic" fill="#0f172a" font-weight="700">z</text>
-                        <line x1="660" y1="145" x2="744" y2="145" stroke="#0f172a" stroke-width="1.7" marker-end="url(#par-arr-axis)"/>
-                        <text x="748" y="149" font-size="13" font-family="serif" font-style="italic" fill="#0f172a" font-weight="700">y</text>
-                        <line x1="660" y1="145" x2="615" y2="195" stroke="#0f172a" stroke-width="1.7" marker-end="url(#par-arr-axis)"/>
-                        <text x="600" y="208" font-size="13" font-family="serif" font-style="italic" fill="#0f172a" font-weight="700">x</text>
-                        <circle cx="660" cy="145" r="2.8" fill="#0f172a"/>
-
-                        <!-- point P on sphere at vertex -->
-                        <circle cx="704" cy="127" r="4.5" fill="#9333ea"/>
-                        <text x="710" y="124" font-size="13" font-family="serif" font-style="italic" fill="#9333ea" font-weight="700">P</text>
-
-                        <!-- radial OP -->
-                        <line x1="660" y1="145" x2="704" y2="127" stroke="#9333ea" stroke-width="1.6" stroke-dasharray="3,2"/>
-
-                        <!-- projection P' -->
-                        <circle cx="704" cy="155" r="2.8" fill="#9333ea" fill-opacity="0.7"/>
-                        <text x="709" y="166" font-size="11" font-family="serif" font-style="italic" fill="#9333ea">P'</text>
-                        <line x1="704" y1="127" x2="704" y2="155" stroke="#9333ea" stroke-width="1" stroke-dasharray="2,2" opacity="0.7"/>
-                        <line x1="660" y1="145" x2="704" y2="155" stroke="#9333ea" stroke-width="1" stroke-dasharray="2,2" opacity="0.7"/>
-
-                        <!-- θ arc -->
-                        <path d="M 660 123 A 22 22 0 0 1 680 137" fill="none" stroke="#9333ea" stroke-width="1.7"/>
-                        <text x="666" y="134" font-size="13" font-family="serif" font-style="italic" fill="#9333ea" font-weight="700">θ</text>
-
-                        <!-- φ arc -->
-                        <path d="M 686 145 A 26 6.5 0 0 1 684 152" fill="none" stroke="#9333ea" stroke-width="1.7"/>
-                        <text x="690" y="156" font-size="13" font-family="serif" font-style="italic" fill="#9333ea" font-weight="700">φ</text>
-                    </svg>
-                    <p class="mono" style="color: var(--text-muted); font-size: 0.78rem; margin: 1rem 0 0; max-width: none;">// Fig 3: Same two adjacent triangles, two parameterizations. <i>Left:</i> barycentric attaches a separate \((u, v)\) chart to each triangle, with its \((e_1, e_2)\) basis anchored at a corner &mdash; the QP Jacobian is discontinuous across the red edge. <i>Right:</i> the spherical \( S^{\mathrm{Par}} \) bijection sends the entire phantom mesh to the unit sphere. A single Cartesian frame at the origin defines the global \((\theta, \varphi)\) parameterization &mdash; polar angle \( \theta \) from the z-axis, azimuth \( \varphi \) in the xy-plane. Both highlighted triangles are described in this single chart, so chain-rule sensitivities flow smoothly across the green edge.</p>
-                </div>
-
-                <p>
-                    Stability is ensured with compliance-based regularization \( \tfrac{1}{2}\epsilon\,\lambda^T W_{aa} \lambda \) (separate \( \epsilon_F \), \( \epsilon_s \)), Ridge terms, EMA momentum smoothing across solver iterations, step clamping, and a global Jacobian scale factor \( \gamma \) tuned by Optuna.
+                    This work reconstructs contact location and force together, combining a physics-based (FEM) solver with a learned initialization. It is validated on the <a href="prostate_phantom.html" style="color: var(--accent);">active prostate phantom from IROS 2025</a>, a training simulator for the digital rectal examination, sensed by only 10 surface markers and 3 pressure sensors.
                 </p>
 
-                <h2>ML Warm-Start with Domain Randomization</h2>
-                <p>
-                    The sliding solver is non-convex. A <b>convergence-basin analysis</b> over 208 random initializations on four representative ROI contacts shows only 11-28% of starts converge within 5\,mm of ground truth. The pooled curve gives the operating range: <b>83% success when initialized within 10\,mm</b>, falling below 25% beyond 30\,mm.
-                </p>
-                <p>
-                    A <b>multi-task network</b> places the solver inside the basin. Three heads predict the rest contact position \( \hat{\mathbf{p}}_0 \), the deformed contact position \( \hat{\mathbf{p}}_{\mathrm{def}} \), and the force \( \hat{\mathbf{f}} \) &mdash; with the force head's gradients <b>detached</b> from the shared backbone so the geometry-focused features aren't distorted by the regression task. At inference, only \( \hat{\mathbf{p}}_0 \) is used (no projection from deformed to undeformed surface, so no projection error).
-                </p>
-                <p>
-                    Inputs are <b>relative</b> displacements \( \Delta \mathbf{q}_k = \mathbf{q}_k - \mathbf{q}_k^0 \) plus chamber pressures &mdash; isolating the deformation signal from absolute geometry. The model is checkpointed on position-only validation loss so the saved weights optimize what matters for initialization quality.
-                </p>
-                <p>
-                    Training uses pure simulation with <b>domain randomization</b> over Young's modulus (log-normal, \( \pm 20\% \)), Poisson's ratio (Gaussian, \( \sigma = 0.02 \)), tube stiffening factor (\( 0.5\times \)-\( 2\times \)), and marker registration noise. Sensitivity sweeps showed Young's modulus dominates and tube stiffening is nearly flat &mdash; so the DR ranges are <b>sensitivity-informed</b>, not arbitrary. The DR dataset is also filtered to the hardware operating range (max marker displacement 2.91\,mm), discarding 17.5% of out-of-distribution samples.
-                </p>
-
-                <!-- Diagram C: inference pipeline (paper Fig 1c redraw) -->
-                <div style="background: var(--bg-subtle); border-radius: 8px; padding: 1.5rem; margin: 3rem 0;">
-                    <div style="font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; margin-bottom: 1rem; font-weight: 700;">// END-TO-END INFERENCE PIPELINE</div>
-                    <svg viewBox="0 0 760 240" style="width: 100%; height: auto; display: block;" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <marker id="pipe-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
-                        </defs>
-                        <rect x="30" y="100" width="120" height="50" fill="white" stroke="#475569" stroke-width="1.5" rx="4"/>
-                        <text x="90" y="123" font-size="13" font-family="Inter, sans-serif" fill="#0f172a" text-anchor="middle" font-weight="700">Sensor data</text>
-                        <text x="90" y="140" font-size="10" font-family="var(--mono), monospace" fill="#64748b" text-anchor="middle">10 markers + 3 chambers</text>
-
-                        <rect x="220" y="50" width="160" height="56" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" rx="4"/>
-                        <text x="300" y="74" font-size="13" font-family="Inter, sans-serif" fill="#0f172a" text-anchor="middle" font-weight="700">Multi-task network</text>
-                        <text x="300" y="92" font-size="10" font-family="var(--mono), monospace" fill="#1e40af" text-anchor="middle">3 heads &middot; force detached</text>
-
-                        <rect x="430" y="56" width="140" height="44" fill="white" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,2" rx="4"/>
-                        <text x="500" y="76" font-size="12" font-family="Inter, sans-serif" fill="#0f172a" text-anchor="middle" font-weight="700">Initial estimate</text>
-                        <text x="500" y="92" font-size="10" font-family="serif" fill="#64748b" text-anchor="middle" font-style="italic">p̂₀</text>
-
-                        <rect x="220" y="160" width="200" height="56" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5" rx="4"/>
-                        <text x="320" y="184" font-size="13" font-family="Inter, sans-serif" fill="#0f172a" text-anchor="middle" font-weight="700">Sliding force solver</text>
-                        <text x="320" y="202" font-size="10" font-family="var(--mono), monospace" fill="#6b21a8" text-anchor="middle">augmented inverse-FEM QP</text>
-
-                        <rect x="580" y="148" width="160" height="50" fill="white" stroke="#475569" stroke-width="1.5" rx="4"/>
-                        <text x="660" y="170" font-size="13" font-family="Inter, sans-serif" fill="#0f172a" text-anchor="middle" font-weight="700">Contact + force</text>
-                        <text x="660" y="187" font-size="10" font-family="var(--mono), monospace" fill="#64748b" text-anchor="middle">jointly recovered</text>
-
-                        <path d="M 150 115 L 180 115 L 180 78 L 220 78" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#pipe-arr)"/>
-                        <path d="M 150 135 L 180 135 L 180 188 L 220 188" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#pipe-arr)"/>
-                        <line x1="380" y1="78" x2="430" y2="78" stroke="#475569" stroke-width="1.5" marker-end="url(#pipe-arr)"/>
-                        <path d="M 500 100 L 500 130 L 320 130 L 320 160" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#pipe-arr)"/>
-                        <line x1="420" y1="188" x2="580" y2="173" stroke="#475569" stroke-width="1.5" marker-end="url(#pipe-arr)"/>
-
-                        <text x="385" y="125" font-size="10" font-family="var(--mono), monospace" fill="#9333ea" font-weight="700">warm start</text>
-                        <text x="385" y="140" font-size="9" font-family="var(--mono), monospace" fill="#9333ea">basin: 83% if init &lt; 10mm</text>
-                    </svg>
-                    <p class="mono" style="color: var(--text-muted); font-size: 0.78rem; margin: 1rem 0 0; max-width: none;">// Fig 4: Inference pipeline. Sensor data feeds <i>both</i> the network and the physics solver. The network's output is a warm-start that lands inside the solver's convergence basin (83% within 10\,mm); the solver then refines location and force jointly.</p>
-                </div>
-
-                <hr style="margin: 4rem 0; border: 0; border-top: 1px solid var(--border);">
-
-                <h2><i class="fas fa-chart-line" style="margin-right: 10px;"></i> Simulation Results</h2>
-                <div class="content-img" style="margin: 2rem 0;">
-                    <img loading="lazy" decoding="async" src="../images/localization_method_comparison.png" alt="Box plots comparing six initialization strategies on 50 noiseless simulation cases" style="width: 100%; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
-                    <span>// Fig 2: Six initialization strategies on 50 noiseless simulation cases. Oracle \(N=10\) (ground-truth-guided restart selection) is an upper bound not available at inference. ML-init \(S^{\mathrm{Par}}\) sliding outperforms it in a single solver pass.</span>
-                </div>
-                <p>
-                    Three observations from 50 test cases (force range 0.05-0.3\,N):
-                </p>
-                <ul style="margin-bottom: 2rem;">
-                    <li>A <b>single random initialization</b> gives 16.78\,mm MAE; oracle selection from 10 random restarts gets to 3.63\,mm. The gap quantifies how badly the inverse problem depends on initial conditions.</li>
-                    <li>The ML-initialized \( S^{\mathrm{Par}} \) sliding solver achieves <b>3.05\,mm MAE (median 1.49\,mm)</b> in a single pass &mdash; <i>better than the oracle 10-restart upper bound</i>. In the compliant zones (excluding tube-stiffened bands) MAE drops to <b>2.04\,mm</b>.</li>
-                    <li>Force-magnitude error: median 5.6%, direction error median 3.1°. Robust up to \( \sigma = 0.2 \)\,mm displacement noise; pressure noise 0-20% changes MAE by less than 0.2\,mm (the solver leans on displacement under the tuned weighting).</li>
-                </ul>
-
-                <h2><i class="fas fa-flask" style="margin-right: 10px;"></i> Hardware Results</h2>
-                <p>
-                    Probe contacts are recorded with the Qualisys MoCap and three MPX7007DP differential pressure sensors, synchronized over ROS2. Ground-truth probe-tip position comes from rigid-body registration of probe markers. 35 contact configurations recorded, 34 retained, 26 within the ROI.
-                </p>
-                <div class="content-img" style="margin: 2rem 0;">
-                    <img loading="lazy" decoding="async" src="../images/localization_hw_comparison.png" alt="Hardware ROI localization error: ML-only vs barycentric sliding vs spherical sliding" style="width: 100%; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
-                    <span>// Fig 3: Hardware ROI localization (\(n=26\)). \(S^{\mathrm{Par}}\) sliding reduces mean error from 5.73\,mm (ML-only) to 4.95\,mm. Barycentric sliding <i>degrades</i> to 7.53\,mm &mdash; Jacobian discontinuities at triangle boundaries are unstable under real sensor noise.</span>
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0;">
-                    <div style="padding: 1.5rem; border: 1px solid var(--border-soft); border-radius: 6px;">
-                        <span class="mono" style="font-size: 0.75rem; color: var(--text-muted);">SIM &mdash; COMPLIANT ZONE (45)</span>
-                        <h3 style="font-size: 1.6rem; margin: 0.5rem 0;">2.04 mm</h3>
-                        <p style="font-size: 0.85rem; margin: 0;">MAE (median 1.35) on the compliant subset (excludes tube-stiffened bands).</p>
-                    </div>
-                    <div style="padding: 1.5rem; border: 1px solid var(--border-soft); border-radius: 6px;">
-                        <span class="mono" style="font-size: 0.75rem; color: var(--text-muted);">HW &mdash; ROI (26 CASES)</span>
-                        <h3 style="font-size: 1.6rem; margin: 0.5rem 0;">4.95 mm</h3>
-                        <p style="font-size: 0.85rem; margin: 0;">Mean (median 4.37). 13.6% lift over ML-only, \(p = 0.031\).</p>
-                    </div>
-                    <div style="padding: 1.5rem; border: 1px solid var(--border-soft); border-radius: 6px;">
-                        <span class="mono" style="font-size: 0.75rem; color: var(--text-muted);">DRE PALPATION THRESHOLD</span>
-                        <h3 style="font-size: 1.6rem; margin: 0.5rem 0;">~7.5 mm</h3>
-                        <p style="font-size: 0.85rem; margin: 0;">Discrimination threshold reported for prostate simulators (Kowalik 2012). 4.95 sits below.</p>
-                    </div>
-                </div>
-
-                <p>
-                    Two findings worth calling out. First, <b>barycentric sliding actively hurts on hardware</b> (7.53\,mm vs 5.73\,mm ML-only) &mdash; the triangle-boundary discontinuities that were tolerable in noiseless simulation become destabilizing under real sensor noise. The spherical formulation eliminates them. Second, <b>domain randomization is essential</b>: with nominally-trained models, sliding gives only a marginal 3.7% lift. With DR, 13.6%. Without DR, the ML places the warm-start outside the convergence basin in many cases and the physics-based refinement cannot recover. The 4.95\,mm hardware result is close to the 3.8-4.1\,mm predicted in simulation under matched marker noise, suggesting <b>sensor noise accounts for most of the residual sim-to-real gap</b>; the rest comes from material model mismatch (Young's modulus dominates, per the sensitivity sweep).
-                </p>
-
-                <h2>Extension: Distributed Contact</h2>
-                <p>
-                    The point-contact formulation extends to distributed contact by adding a <b>contact-radius DOF</b>:
-                </p>
-                <p style="text-align: center; font-size: 1.05rem; margin: 1.5rem 0;">
-                    \[ \hat{\lambda}_i = \begin{bmatrix} p_x & p_y & p_z & \delta\theta & \delta\varphi & \delta r \end{bmatrix}^T \]
-                </p>
-                <p>
-                    Force per unit area replaces total force; a <b>differentiable sigmoid mask</b> \( C(d_t, r) = 1/(1 + \exp(k(d_t - r))) \) distributes pressure over a circular patch of triangles, with sharpness \( k \) controlling the boundary transition. The radius enters through \( \partial C / \partial r = k\,C\,(1 - C) \).
-                </p>
-                <p>
-                    On 50 simulated ROI cases (ground-truth radius sampled from \([2, 8]\)\,mm), the 6-DOF area solver beats the 5-DOF point solver in <b>45 of 50 cases</b>: position MAE 3.44\,mm vs 5.31\,mm, IoU 0.748 mean / 0.822 median, median radius error 0.32\,mm. The improvement comes from a better model match &mdash; when contact is genuinely distributed, the point solver must compress all observed deformation into a single point, biasing the location estimate.
-                </p>
-                <p>
-                    Failure mode is informative: 4 of 50 cases collapse to a tiny-patch / high-pressure ambiguity (small patch pushed hard ≈ large patch pushed softly in the sensor signal). The sigmoid edge is the only feature that breaks the tie, and it gets faint when the patch is small.
-                </p>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0;">
-                    <div class="content-img" style="margin: 0;">
-                        <img loading="lazy" decoding="async" src="../images/localization_area_overlay.png" alt="Camera view of finger contact with estimated patch overlaid" style="width: 100%; border-radius: 4px;">
-                    </div>
-                    <div class="content-img" style="margin: 0;">
-                        <img loading="lazy" decoding="async" src="../images/localization_area_3d.png" alt="3D simulation of finger contact: active triangles, force vector, mesh deformation" style="width: 100%; border-radius: 4px;">
-                    </div>
-                </div>
-                <p class="mono" style="color: var(--text-muted); font-size: 0.8rem;">// Fig 4: Distributed-contact qualitative demo on hardware. A finger is pressed against the phantom; the area solver estimates contact center and radius alongside the FEM reconstruction. Quantitative validation requires ground-truth contact area, which is itself a measurement challenge on the soft surface.</p>
-
-                <hr style="margin: 4rem 0; border: 0; border-top: 1px solid var(--border);">
-
-                <h2><i class="fas fa-microchip" style="margin-right: 10px;"></i> Key Technologies</h2>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <h2 style="margin-top: 3rem;">Key Competencies</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
                     <div>
-                        <b>Optimization &amp; Modeling</b>
+                        <b>Technical Depth</b>
                         <ul style="margin-top: 1rem; font-size: 0.9rem;">
-                            <li><b>Inverse-FEM QP</b> with augmented continuous surface-location DOFs.</li>
-                            <li><b>Spherical surface parameterization</b> (curvature-driven, bijective on genus-0 meshes) for globally continuous sliding.</li>
-                            <li><b>Compliance matrix</b> from FEM, multimodal sensor scaling, QR + weighted-greedy sensor placement.</li>
-                            <li><b>Regularization stack:</b> compliance-based, Ridge, EMA momentum, Jacobian scaling.</li>
-                            <li><b>Sigmoid contact mask</b> for differentiable distributed-contact extension.</li>
+                            <li><b>Inverse FEM:</b> recovering contact from sparse, noisy measurements with physics-based simulation.</li>
+                            <li><b>Machine learning:</b> neural networks trained on simulation, with domain randomization for sim-to-real transfer.</li>
                         </ul>
                     </div>
                     <div>
-                        <b>Software &amp; Validation</b>
+                        <b>Implementation</b>
                         <ul style="margin-top: 1rem; font-size: 0.9rem;">
-                            <li><b>SOFA Framework:</b> high-performance C++ FEM components for the inverse solver — <a href="https://github.com/antennae/SoftRobots.Inverse/tree/SurfaceSliding/src/SoftRobots.Inverse/component/constraint" target="_blank" rel="noopener">SlidingForceActuator family (code)</a>.</li>
-                            <li><b>Multi-task network</b> with detached force head, trained on domain-randomized simulation only.</li>
-                            <li><b>Hardware:</b> Qualisys MoCap + MPX7007DP pressure sensors, ROS2 sync.</li>
-                            <li><b>Calibration:</b> Optuna-based per-element material parameter fitting.</li>
-                            <li><b>Statistics:</b> Wilcoxon signed-rank, fANOVA importance, sensitivity sweeps.</li>
+                            <li><b>SOFA framework:</b> C++ component development.</li>
+                            <li><b>Hardware experiments:</b> motion capture and pressure sensing, synchronized over ROS2.</li>
                         </ul>
                     </div>
                 </div>
-
-                <h2 style="margin-top: 3rem;">Open Questions</h2>
-                <ul style="margin-bottom: 2rem; font-size: 0.95rem;">
-                    <li><b>Initialization latency:</b> the ML warm-start needs deformation above the noise floor; the system cannot localize at the very onset of contact and the contact must be approximately stationary during the first few solver steps.</li>
-                    <li><b>Force magnitude on hardware:</b> jointly estimated by the solver but not yet validated &mdash; the 0.05-0.3\,N regime needs sub-10\,mN resolution beyond available instrumentation.</li>
-                    <li><b>Multi-contact:</b> additional DOFs per contact extend the formulation in principle; reliable initialization of multiple contacts from sparse sensors is the bottleneck.</li>
-                    <li><b>Geometry transfer:</b> \( S^{\mathrm{Par}} \) covers any genus-0 mesh; non-genus-0 surfaces fall back to the local barycentric scheme &mdash; which is unstable under real noise. The ML initializer is also geometry-specific and must be retrained per phantom.</li>
-                    <li><b>Solver-init confidence weighting:</b> when the ML prediction is already accurate (\(< 3\)\,mm), the solver tends to overshoot. An adaptive scheme that weights ML confidence against solver refinement is a natural next step.</li>
-                </ul>
             </div>
         </section>
     </main>
