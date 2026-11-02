@@ -875,9 +875,9 @@
                 <span class="idx">02</span>
                 <div class="meta">
                     <span class="lab">PhD · In Preparation 2026</span>
-                    <h3 class="title">Learning Deformation: Nonlinear Model Reduction</h3>
+                    <h3 class="title">Nonlinear Model Order Reduction for Soft Robots</h3>
                     <div class="tags">
-                        <span>Model Reduction</span><span>SOFA</span><span>C++</span><span>Kernel-PCA</span><span>Autoencoder</span>
+                        <span>Model Reduction</span><span>FEM</span><span>SOFA</span><span>C++</span><span>Machine Learning</span>
                     </div>
                 </div>
                 <div class="body">
@@ -892,9 +892,8 @@
                         </div>
                     </div>
                     <div class="pmr">
-                        <div><span class="k">Problem</span><p>High-fidelity FEM makes soft-robot simulation accurate but slow — the bottleneck for real-time and inverse control. Linear POD–Galerkin reduction struggles under strong material and geometric nonlinearity.</p></div>
-                        <div><span class="k">Method</span><p>A general nonlinear Galerkin framework in SOFA, instantiated with a library of reduction mappings — kernel-PCA, autoencoder, quadratic manifold, residual-kernel — with hyper-reduction and adaptive mode selection.</p></div>
-                        <div><span class="k">Result</span><p>Open-source SOFA plugin, benchmarked across a soft-robot scene roster (corotational + hyperelastic, forward + inverse control). Detailed results in preparation.</p></div>
+                        <div><span class="k">Problem</span><p>Simulating soft robots fast enough for control, when accurate FEM is too slow and linear reduction loses accuracy under large deformation.</p></div>
+                        <div><span class="k">Method</span><p>A reduced model whose basis adapts as the robot deforms, learned from simulation data and evaluated on six simulated robots.</p></div>
                     </div>
                 </div>
                 </div>
@@ -924,7 +923,7 @@
                     </div>
                     <div class="pmr">
                         <div><span class="k">Problem</span><p>Authoring a SOFA simulation scene is a high-friction craft — fragmented docs, sprawling component registry, silent failure modes.</p></div>
-                        <div><span class="k">Method</span><p>MCP server exposing 21 tools for scene authoring, validation, simulation, and runtime diagnostics over JSON-RPC.</p></div>
+                        <div><span class="k">Method</span><p>MCP server that lets an LLM agent author, validate, run, and debug SOFA scenes.</p></div>
                         <div><span class="k">Result</span><p>Open-source (MIT). End-to-end natural-language → validated, runnable SOFA scene in a single agent loop.</p></div>
                     </div>
                 </div>
