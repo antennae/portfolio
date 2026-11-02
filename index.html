@@ -333,6 +333,7 @@
             grid-template-columns: 1fr;
             gap: 8px;
             aspect-ratio: 16 / 9;
+            position: relative;
         }
         .pf-case .images.dual { grid-template-columns: 1fr 1fr; }
         .pf-case .image {
@@ -349,15 +350,15 @@
             transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
         .pf-case:hover .image img { transform: scale(1.03); }
-        .pf-case .image .overlay {
+        .pf-case .overlay {
             position: absolute; inset: 0;
             background: rgba(28, 28, 26, 0.72);
             display: flex; align-items: center; justify-content: center;
             opacity: 0;
             transition: opacity 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
-        .pf-case:hover .image .overlay { opacity: 1; }
-        .pf-case .image .overlay span {
+        .pf-case:hover .overlay { opacity: 1; }
+        .pf-case .overlay span {
             color: #fff;
             font-size: 11px; font-weight: 700;
             letter-spacing: 0.16em; text-transform: uppercase;
@@ -370,6 +371,8 @@
             gap: 22px;
             padding-top: 4px;
         }
+        .pf-case .pmr.one { grid-template-columns: 1fr; }
+        .pf-case .pmr.one p { font-size: 14px; }
         .pf-case .pmr .k {
             display: block;
             font-size: 10px; font-weight: 700;
@@ -675,12 +678,11 @@
             <a href="#" class="lockup" aria-label="Sizhe Tian — home">
                 <span class="mark" aria-hidden="true">ST</span>
                 <span class="name">Sizhe Tian</span>
-                <span class="role">Roboticist</span>
             </a>
             <nav>
                 <a href="#work">Work</a>
                 <a href="#capabilities">Capabilities</a>
-                <a href="#about">About</a>
+                <a href="#about">Contact</a>
                 <a href="mailto:sizhe.tian@inria.fr" class="cta">Get in Touch <i class="fas fa-arrow-right" aria-hidden="true" style="margin-left:6px;font-size:10px"></i></a>
             </nav>
         </div>
@@ -695,13 +697,12 @@
             <div class="pf-hero-left">
                 <div class="pf-shell">
                     <span class="prompt">~/sizhe</span> <span class="dim">$</span> whoami <span class="arrow">→</span>
-                    <span class="v">roboticist · sim-to-real · available May 2027</span><span class="blink">▌</span>
+                    <span class="v">physics simulation · applied AI · sim-to-real</span><span class="blink">▌</span>
                 </div>
 
                 <div class="pf-hero-meta">
-                    <span>PhD Candidate · Roboticist</span>
+                    <span>PhD Candidate · Robotics R&amp;D Engineer · MSc ETH Zürich</span>
                     <!-- <span>Lille · Zurich · Shanghai</span> -->
-                    <span>Available May 2027</span>
                 </div>
 
                 <h1 class="pf-headline">
@@ -710,7 +711,7 @@
                     <span class="ital">and the world.</span>
                 </h1>
 
-                <p class="pf-deck">I work across the full robotics pipeline — FEM modeling simulation, custom hardware fabrication, and real-world validation. Currently a PhD candidate at Inria &amp; University of Lille, finishing 2026.</p>
+                <p class="pf-deck">Robotics R&amp;D engineer: physics-based (FEM) simulation combined with machine learning, validated on hardware I build. PhD candidate at Inria &amp; University of Lille, defending December 2026, available May 2027.</p>
 
                 <div class="pf-ctas">
                     <a class="pf-btn primary" href="#work">View Projects <i class="fas fa-arrow-down" aria-hidden="true" style="font-size:10px"></i></a>
@@ -831,7 +832,7 @@
                 <span class="num">01</span>
                 <span class="title">Selected Work</span>
                 <span class="rule" aria-hidden="true"></span>
-                <span class="count">06 ITEMS · +6 IN ARCHIVE</span>
+                <span class="count">05 ITEMS · +7 IN ARCHIVE</span>
             </div>
         </div>
 
@@ -839,97 +840,9 @@
         <section class="pf-cases">
 
             <!-- 01 -->
-            <a href="pages/localization.html" class="pf-case">
-                <div class="container">
-                <span class="idx">01</span>
-                <div class="meta">
-                    <span class="lab">PhD · Under Review, IEEE T-RO</span>
-                    <h3 class="title">Contact Reconstruction from Sparse Sensors</h3>
-                    <div class="tags">
-                        <span>Inverse FEM</span><span>SOFA</span><span>C++</span><span>PyTorch</span><span>Sim-to-Real</span>
-                    </div>
-                </div>
-                <div class="body">
-                    <div class="images dual">
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/localization_case_overlay.png" alt="Hardware phantom with FEM silhouette overlay and estimated contact location">
-                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                        </div>
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/localization_case_3d.png" alt="3D FEM simulation with estimated force vector and mesh deformation">
-                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="pmr">
-                        <div><span class="k">Problem</span><p>Telling <i>where</i> and <i>how hard</i> a soft body is touched, from only a few sensors.</p></div>
-                        <div><span class="k">Method</span><p>A physics-based (FEM) solver combined with a learned initialization, validated on a medical-training phantom.</p></div>
-                        
-                    </div>
-                </div>
-                </div>
-            </a>
-
-            <!-- 02 -->
-            <a href="pages/mor.html" class="pf-case">
-                <div class="container">
-                <span class="idx">02</span>
-                <div class="meta">
-                    <span class="lab">PhD · In Preparation 2026</span>
-                    <h3 class="title">Nonlinear Model Order Reduction for Soft Robots</h3>
-                    <div class="tags">
-                        <span>Model Reduction</span><span>FEM</span><span>SOFA</span><span>C++</span><span>Machine Learning</span>
-                    </div>
-                </div>
-                <div class="body">
-                    <div class="images">
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/mor_reduced_mesh.png" alt="Six simulated soft robots, top row deformed, bottom row with the few elements kept by the reduced model highlighted in green">
-                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="pmr">
-                        <div><span class="k">Problem</span><p>Simulating soft robots fast enough for control, when accurate FEM is too slow and linear reduction loses accuracy under large deformation.</p></div>
-                        <div><span class="k">Method</span><p>A reduced model whose basis adapts as the robot deforms, learned from simulation data and evaluated on six simulated robots.</p></div>
-                    </div>
-                </div>
-                </div>
-            </a>
-
-            <!-- 03 -->
-            <a href="pages/sofa_mcp.html" class="pf-case">
-                <div class="container">
-                <span class="idx">03</span>
-                <div class="meta">
-                    <span class="lab">Open Source · 2026</span>
-                    <h3 class="title">SOFA MCP Server</h3>
-                    <div class="tags">
-                        <span>MCP</span><span>FastMCP</span><span>SOFA</span><span>LLM Agents</span><span>Python</span>
-                    </div>
-                </div>
-                <div class="body">
-                    <div class="images dual">
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/mcp_logo.svg" alt="Official Model Context Protocol logo — three interlocking strokes">
-                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                        </div>
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/sofa_mcp_tri_leg.png" alt="Three-leg cable robot rendered by the SOFA MCP server">
-                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="pmr">
-                        <div><span class="k">Problem</span><p>Authoring a SOFA simulation scene is a high-friction craft — fragmented docs, sprawling component registry, silent failure modes.</p></div>
-                        <div><span class="k">Method</span><p>MCP server that lets an LLM agent author, validate, run, and debug SOFA scenes.</p></div>
-                        <div><span class="k">Result</span><p>Open-source (MIT). End-to-end natural-language → validated, runnable SOFA scene in a single agent loop.</p></div>
-                    </div>
-                </div>
-                </div>
-            </a>
-
-            <!-- 04 -->
             <a href="pages/prostate_phantom.html" class="pf-case">
                 <div class="container">
-                <span class="idx">04</span>
+                <span class="idx">01</span>
                 <div class="meta">
                     <span class="lab">PhD · IROS 2025</span>
                     <h3 class="title">Active Prostate Phantom with Multiple Chambers</h3>
@@ -944,16 +857,121 @@
                             <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
                         </div>
                     </div>
-                    <div class="pmr">
-                        <div><span class="k">Problem</span><p>Existing surgical training phantoms cannot dynamically replicate BPH morphology changes for realistic training.</p></div>
-                        <div><span class="k">Method</span><p>Pneumatically actuated multi-chamber soft phantom, VAE-based shape analysis, real-time FEM co-simulation.</p></div>
-                        <div><span class="k">Result</span><p>Published at IROS 2025. 3.47% forward / 1.41% inverse volumetric error vs 3D-reconstructed ground truth.</p></div>
+                    <div class="pmr one">
+                        <p>Pneumatic multi-chamber prostate phantom with a real-time FEM model, controlling volume to within 1.41%.</p>
+                    </div>
+                </div>
+                </div>
+            </a>
+
+            <!-- 02 -->
+            <a href="pages/multi-tap.html" class="pf-case">
+                <div class="container">
+                <span class="idx">02</span>
+                <div class="meta">
+                    <span class="lab">MSc · IEEE RA-L 2024</span>
+                    <h3 class="title">Model-based Force Estimation</h3>
+                    <div class="tags">
+                        <span>FEM</span><span>Sensing</span><span>Neural networks</span><span>ROS</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="images">
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/real_and_sim.png" alt="Soft robotic finger: real bending pose alongside the matching FEM simulation">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="pmr one">
+                        <p>Shape and force sensing for soft fingers from multi-tap resistive sensors: ~3% shape and ~11% force error (0–5 N).</p>
+                    </div>
+                </div>
+                </div>
+            </a>
+
+            <!-- 03 -->
+            <a href="pages/localization.html" class="pf-case">
+                <div class="container">
+                <span class="idx">03</span>
+                <div class="meta">
+                    <span class="lab">PhD · Under Review, IEEE T-RO</span>
+                    <h3 class="title">Contact Reconstruction from Sparse Sensors</h3>
+                    <div class="tags">
+                        <span>Inverse FEM</span><span>SOFA</span><span>C++</span><span>PyTorch</span><span>Sim-to-Real</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="images dual">
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/localization_case_overlay.png" alt="Hardware phantom with FEM silhouette overlay and estimated contact location">
+                        </div>
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/localization_case_3d.png" alt="3D FEM simulation with estimated force vector and mesh deformation">
+                        </div>
+                        <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                    </div>
+                    <div class="pmr one">
+                        <p>Telling <i>where</i> and <i>how hard</i> a soft body is touched, from only a few sensors.</p>
+                    </div>
+                </div>
+                </div>
+            </a>
+
+            <!-- 04 -->
+            <a href="pages/mor.html" class="pf-case">
+                <div class="container">
+                <span class="idx">04</span>
+                <div class="meta">
+                    <span class="lab">PhD · In Preparation 2026</span>
+                    <h3 class="title">Nonlinear Model Order Reduction for Soft Robots</h3>
+                    <div class="tags">
+                        <span>Model Reduction</span><span>FEM</span><span>SOFA</span><span>C++</span><span>Machine Learning</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="images">
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/mor_reduced_mesh.png" alt="Six simulated soft robots, top row deformed, bottom row with the few elements kept by the reduced model highlighted in green">
+                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="pmr one">
+                        <p>Simulating soft robots fast enough for control under large deformation.</p>
                     </div>
                 </div>
                 </div>
             </a>
 
             <!-- 05 -->
+            <a href="pages/sofa_mcp.html" class="pf-case">
+                <div class="container">
+                <span class="idx">05</span>
+                <div class="meta">
+                    <span class="lab">Open Source · 2026</span>
+                    <h3 class="title">SOFA MCP Server</h3>
+                    <div class="tags">
+                        <span>MCP</span><span>FastMCP</span><span>SOFA</span><span>LLM Agents</span><span>Python</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="images dual">
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/sofa_mcp_trace.svg" alt="Agent trace: a one-sentence prompt, then six tool calls from component search to validation to a rendered snapshot">
+                        </div>
+                        <div class="image">
+                            <img loading="lazy" decoding="async" src="images/sofa_mcp_tri_leg.png" alt="Result of step 6: three cable-actuated legs bending, rendered after 150 steps">
+                        </div>
+                        <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
+                    </div>
+                    <div class="pmr one">
+                        <p>MCP server that lets an LLM agent author, validate, run and debug SOFA scenes. In daily use.</p>
+                    </div>
+                </div>
+                </div>
+            </a>
+
+            <!-- Haptic DRE: removed from index, kept in archive
+            
             <a href="pages/haptic_dre.html" class="pf-case">
                 <div class="container">
                 <span class="idx">05</span>
@@ -979,37 +997,11 @@
                 </div>
                 </div>
             </a>
-
-            <!-- 06 -->
-            <a href="pages/multi-tap.html" class="pf-case">
-                <div class="container">
-                <span class="idx">06</span>
-                <div class="meta">
-                    <span class="lab">MSc · Modeling &amp; Sensing</span>
-                    <h3 class="title">Model-based Force Estimation</h3>
-                    <div class="tags">
-                        <span>FEM</span><span>C++</span><span>ROS</span>
-                    </div>
-                </div>
-                <div class="body">
-                    <div class="images">
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/real_and_sim.png" alt="Soft robotic finger: real bending pose alongside the matching FEM simulation">
-                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="pmr">
-                        <div><span class="k">Problem</span><p>Soft actuators lack sensorless force feedback due to their inherent compliance and nonlinear behaviour.</p></div>
-                        <div><span class="k">Method</span><p>Curvature-based estimation using multi-tap resistive sensors, validated against FEM predictions and a 7-DOF impedance-controlled rig.</p></div>
-                        <div><span class="k">Result</span><p>Real-time shape (~3% error) and force (~11% error within 0–5 N), fully integrated via ROS. Published in IEEE RA-L.</p></div>
-                    </div>
-                </div>
-                </div>
-            </a>
+            -->
 
         </section>
 
-        <a href="archive.html" class="pf-archive-link"><span class="container"><b>⌫</b> Full Archive — 6 more projects (Bachelor's + side work) →</span></a>
+        <a href="archive.html" class="pf-archive-link"><span class="container"><b>⌫</b> Full Archive — 7 more projects →</span></a>
 
         <!-- SECTION HEADER · 02 -->
         <div class="pf-schematic" id="capabilities">
@@ -1017,7 +1009,7 @@
                 <span class="num">02</span>
                 <span class="title">Capabilities</span>
                 <span class="rule" aria-hidden="true"></span>
-                <span class="count">FULL STACK</span>
+                <span class="count">SIM · ML · HARDWARE</span>
             </div>
         </div>
 
@@ -1099,12 +1091,12 @@
                 <span class="signal"><span class="dot" aria-hidden="true"></span>Open for R&amp;D Roles — Available May 2027</span>
                 <h2>Open for R&amp;D Roles<br><span class="ital">from May 2027.</span></h2>
                 <p class="deck"><b>Looking for R&amp;D engineering roles, available May 2027</b> — robotics, simulation, applied ML, hardware.</p>
-                <p class="deck">PhD candidate at Inria &amp; U. Lille; MSc from ETH Zurich; Bachelor from HIT. Open to relocation.</p>
-                <p class="deck">A generalist who ships across the stack — from FEM models to soldered PCBs.</p>
+                <p class="deck">PhD, Inria &amp; U. Lille (2023–2026) · MSc Mechanical Engineering, ETH Zürich (2022) · BEng, Harbin Institute of Technology (2019). Based in Lille, open to relocation.</p>
             </div>
             <div class="actions">
                 <a class="pf-btn primary" href="mailto:sizhe.tian@inria.fr">Email Me <i class="fas fa-envelope" aria-hidden="true" style="font-size:10px"></i></a>
-                <a class="pf-btn" href="https://www.linkedin.com/in/sizhe-tian-b4443514a/" target="_blank" rel="noopener">LinkedIn <i class="fab fa-linkedin" aria-hidden="true" style="font-size:10px"></i></a>
+                <a class="pf-btn" href="https://www.linkedin.com/in/sizhe-tian/" target="_blank" rel="noopener">LinkedIn <i class="fab fa-linkedin" aria-hidden="true" style="font-size:10px"></i></a>
+                <a class="pf-btn" href="https://scholar.google.com/citations?user=Pian760AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <i class="fas fa-graduation-cap" aria-hidden="true" style="font-size:10px"></i></a>
                 <a class="pf-btn" href="https://github.com/antennae" target="_blank" rel="noopener">GitHub <i class="fab fa-github" aria-hidden="true" style="font-size:10px"></i></a>
             </div>
             </div>
@@ -1117,9 +1109,9 @@
         <div class="left">© 2026 SIZHE TIAN <span class="dim">// PhD candidate </span></div>
             <!-- · Lille // Zurich // Shanghai</span></div> -->
         <div class="right">
-            <span class="lang"><span class="act">EN</span>·<span>FR</span>·<span>ZH</span></span>
             <a href="https://github.com/antennae" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-            <a href="https://www.linkedin.com/in/sizhe-tian-b4443514a/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/sizhe-tian/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://scholar.google.com/citations?user=Pian760AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
             <a href="mailto:sizhe.tian@inria.fr" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
         </div>
         </div>
