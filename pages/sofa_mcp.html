@@ -45,7 +45,7 @@
     <main id="main">
         <section class="page-header">
             <div class="container">
-                <span class="mono">// CASE_08: Simulation Infrastructure & AI Tooling</span>
+                <span class="mono">// Simulation Infrastructure & AI Tooling</span>
                 <h1>SOFA MCP Server</h1>
                 <p class="mono" style="color: var(--text-muted);">Open source (MIT) // 2026 // FastMCP &middot; SOFA &middot; Python</p>
             </div>
@@ -60,7 +60,7 @@
                 </div>
 
                 <p>
-                    <a href="https://www.sofa-framework.org/" target="_blank" style="color: var(--accent);">SOFA</a> is an open framework for soft-body and surgical simulation, but building a scene and debugging it when it fails or diverges is slow, expert work. An LLM cannot help much on its own: it cannot see what a given SOFA install provides, or run its draft to find out what went wrong.
+                    <a href="https://www.sofa-framework.org/" target="_blank" style="color: var(--accent);">SOFA</a> is an open framework for soft-body and surgical simulation, but building a scene and debugging it when it fails or diverges is slow, expert work. An LLM cannot help much on its own: it cannot see what a given SOFA install provides, and many SOFA failures are silent, so a draft that runs can still be broken.
                 </p>
                 <p>
                     This open-source server gives an LLM agent that access through the Model Context Protocol (MCP). The agent can look up components, write scenes, run them, and diagnose why they fail, going from a natural-language request to a working simulation.
@@ -73,20 +73,22 @@
                 </div>
 
                 <h2 style="margin-top: 3rem;">Key Competencies</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
-                    <div>
-                        <b>Technical Depth</b>
-                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
-                            <li><b>LLM agent tooling:</b> MCP server design, tool schemas for agents.</li>
-                            <li><b>Physics simulation:</b> SOFA scene architecture, FEM solvers, constraint-based inverse control.</li>
-                        </ul>
+                <div class="pf-skills">
+                    <div class="pf-skills-row">
+                        <span class="k">Methods</span>
+                        <div class="v"><span>LLM agent development</span><span>Model Context Protocol (MCP)</span><span>Finite element methods</span><span>Physics-based simulation</span></div>
                     </div>
-                    <div>
-                        <b>Implementation</b>
-                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
-                            <li><b>Python:</b> FastMCP, subprocess isolation, pytest.</li>
-                            <li><b>Meshing and rendering:</b> gmsh, PyMeshLab, PyVista.</li>
-                        </ul>
+                    <div class="pf-skills-row">
+                        <span class="k">Software</span>
+                        <div class="v"><span>Python</span><span>SOFA Framework</span><span>FastMCP</span><span>pytest</span></div>
+                    </div>
+                    <div class="pf-skills-row">
+                        <span class="k">Meshing</span>
+                        <div class="v"><span>gmsh</span><span>PyMeshLab</span><span>PyVista</span><span>trimesh</span></div>
+                    </div>
+                    <div class="pf-skills-row">
+                        <span class="k">Practice</span>
+                        <div class="v"><span>Open-source software development</span><span>Automated testing</span></div>
                     </div>
                 </div>
             </div>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450" width="400" height="450" font-family="'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace">
+  <rect width="400" height="450" fill="#ffffff"/>
+
+  <!-- prompt -->
+  <text x="28" y="44" font-size="11" fill="#6b6b62" letter-spacing="1.5">PROMPT</text>
+  <rect x="28" y="56" width="344" height="92" fill="#eef2f7"/>
+  <rect x="28" y="56" width="3" height="92" fill="#1f4b7a"/>
+  <g font-size="13.5" fill="#1c1c1a">
+    <text x="44" y="82">"3 vertical beams as legs,</text>
+    <text x="44" y="102"> fixed at one end, each pulled</text>
+    <text x="44" y="122"> by 1 cable. Implement,</text>
+    <text x="44" y="142"> validate, and output."</text>
+  </g>
+
+  <!-- tool calls -->
+  <text x="28" y="186" font-size="11" fill="#6b6b62" letter-spacing="1.5">AGENT → SOFA MCP</text>
+  <line x1="41" y1="206" x2="41" y2="406" stroke="#e3e9ee" stroke-width="2"/>
+  <g font-size="13.5" fill="#1c1c1a">
+    <g><circle cx="41" cy="210" r="9" fill="#1c1c1a"/><text x="41" y="214.5" font-size="11" fill="#fff" text-anchor="middle">1</text>
+      <text x="60" y="215">search_sofa_components</text></g>
+    <g><circle cx="41" cy="248" r="9" fill="#1c1c1a"/><text x="41" y="252.5" font-size="11" fill="#fff" text-anchor="middle">2</text>
+      <text x="60" y="253">get_plugins_for_components</text></g>
+    <g><circle cx="41" cy="286" r="9" fill="#fff" stroke="#1c1c1a" stroke-width="1.5"/><text x="41" y="290.5" font-size="11" fill="#1c1c1a" text-anchor="middle">3</text>
+      <text x="60" y="291" fill="#6b6b62" font-style="italic">agent writes createScene()</text></g>
+    <g><circle cx="41" cy="324" r="9" fill="#1c1c1a"/><text x="41" y="328.5" font-size="11" fill="#fff" text-anchor="middle">4</text>
+      <text x="60" y="329">validate_scene</text><text x="372" y="329" text-anchor="end" fill="#15803d">✓</text></g>
+    <g><circle cx="41" cy="362" r="9" fill="#1c1c1a"/><text x="41" y="366.5" font-size="11" fill="#fff" text-anchor="middle">5</text>
+      <text x="60" y="367">write_and_test_scene</text><text x="372" y="367" text-anchor="end" fill="#15803d">✓</text></g>
+    <g><circle cx="41" cy="400" r="9" fill="#b8412a"/><text x="41" y="404.5" font-size="11" fill="#fff" text-anchor="middle">6</text>
+      <text x="60" y="405">render_scene_snapshot</text><text x="372" y="405" text-anchor="end" fill="#b8412a">→</text></g>
+  </g>
+  <text x="60" y="425" font-size="11" fill="#6b6b62">150 steps, final frame rendered</text>
+</svg>

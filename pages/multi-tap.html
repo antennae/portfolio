@@ -45,17 +45,16 @@
     <main id="main">
         <section class="page-header">
             <div class="container">
-                <span class="mono">// CASE_01: Modeling & Sensing</span>
+                <span class="mono">// Modeling & Sensing</span>
                 <h1>Multi-Tap Resistive Sensing & FEM Modeling</h1>
-                <p class="mono" style="color: var(--text-muted);">Published in IEEE RA-L, 2024</p>
-                <p class="mono" style="color: var(--text-muted);">with B. Cangan, S. E. Navarro, A. Beger, C. Duriez &amp; R. Katzschmann (ETH Zurich / Inria)</p>
+                <p class="mono" style="color: var(--text-muted);">IEEE RA-L 2024 // with B. Cangan, S. E. Navarro, A. Beger, C. Duriez &amp; R. Katzschmann (ETH Zurich / Inria)</p>
             </div>
         </section>
 
         <section class="content-body">
             <div class="container">
-                <div class="content-img">
-                    <img loading="lazy" decoding="async" src="../images/paper_finger_1.png" alt="Soft Robotic Finger">
+                <div class="content-img" style="margin-top: 0;">
+                    <img decoding="async" src="../images/paper_finger_1.png" alt="Soft Robotic Finger">
                     <span>// Soft Robotic Finger with Multi-tap Sensing</span>
                 </div>
 
@@ -110,25 +109,19 @@
                     Force-estimation accuracy was validated against a known ground truth. A <b>7-DOF rigid arm running a hybrid motion-force impedance controller</b> applied prescribed force magnitudes from arbitrary directions, providing a reference signal to compare against the multi-tap estimate. Controller architecture, equations, and null-space optimisation are documented separately: <a href="robot_arm.html">Impedance control rig &rarr;</a>.
                 </p>
 
-                <hr style="margin: 4rem 0; border: 0; border-top: 1px solid var(--border);">
-
-                <h2><i class="fas fa-check-circle" style="margin-right: 10px;"></i> Key Competencies</h2>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-                    <div>
-                        <b>Technical Depth</b>
-                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
-                            <li><b>Architecting:</b> Multi-tap hardware-software sensing pipeline.</li>
-                            <li><b>Modeling:</b> SOFA-based FEM for real-time state estimation.</li>
-                            <li><b>ML Integration:</b> Neural networks for sensor-to-shape mapping.</li>
-                        </ul>
+                <h2 style="margin-top: 3rem;">Key Competencies</h2>
+                <div class="pf-skills">
+                    <div class="pf-skills-row">
+                        <span class="k">Methods</span>
+                        <div class="v"><span>Finite element methods</span><span>State estimation</span><span>Machine learning</span><span>Impedance control</span></div>
                     </div>
-                    <div>
-                        <b>Transferable Value</b>
-                        <ul style="margin-top: 1rem; font-size: 0.9rem;">
-                            <li><b>Publication:</b> Results published in IEEE Robotics and Automation Letters.</li>
-                            <li><b>Iteration:</b> Resolving the hysteresis limit of single-tap flex sensors through a redesigned multi-tap sensing geometry.</li>
-                            <li><b>Scientific Watch:</b> Identifying and bridging gaps in soft-body proprioception.</li>
-                        </ul>
+                    <div class="pf-skills-row">
+                        <span class="k">Software</span>
+                        <div class="v"><span>SOFA Framework</span></div>
+                    </div>
+                    <div class="pf-skills-row">
+                        <span class="k">Hardware</span>
+                        <div class="v"><span>Resistive sensing</span><span>Sensor design</span></div>
                     </div>
                 </div>
             </div>
