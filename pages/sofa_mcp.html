@@ -3,21 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Open-source FastMCP server exposing the SOFA physics framework as 21 LLM tools for scene authoring, validation, simulation, and runtime diagnostics.">
+    <meta name="description" content="Open-source MCP server that lets LLM agents author, validate, run and debug SOFA physics scenes from natural-language prompts.">
     <title>Sizhe Tian | SOFA MCP Server</title>
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="apple-touch-icon" href="../images/favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sizhe Tian | SOFA MCP Server">
-    <meta property="og:description" content="Open-source FastMCP server exposing the SOFA physics framework as 21 LLM tools for scene authoring, validation, simulation, and runtime diagnostics.">
+    <meta property="og:description" content="Open-source MCP server that lets LLM agents author, validate, run and debug SOFA physics scenes from natural-language prompts.">
     <meta property="og:image" content="../images/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sizhe Tian | SOFA MCP Server">
-    <meta name="twitter:description" content="Open-source FastMCP server exposing the SOFA physics framework as 21 LLM tools for scene authoring, validation, simulation, and runtime diagnostics.">
+    <meta name="twitter:description" content="Open-source MCP server that lets LLM agents author, validate, run and debug SOFA physics scenes from natural-language prompts.">
     <meta name="twitter:image" content="../images/og-image.svg">
     <link rel="stylesheet" href="../assets/css/v17.css">
     <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -55,216 +54,41 @@
         <section class="content-body">
             <div class="container">
 
-                <p>
-                    The <b>SOFA MCP Server</b> exposes the <a href="https://www.sofa-framework.org/" target="_blank" style="color: var(--accent);">SOFA</a> physics framework as an MCP toolset, so an LLM agent can author, validate, run, and diagnose simulation scenes from natural-language prompts. <b>21 tools</b> covering scene authoring, component lookup, mesh handling, simulation stepping, headless rendering, and runtime diagnostics &mdash; spoken to over JSON-RPC 2.0 on streamable HTTP.
-                </p>
-
-                <div style="margin: 3rem 0; padding: 2rem; background: var(--bg-subtle); border-left: 4px solid var(--accent); border-radius: 4px;">
-                    <h4 class="mono" style="margin-bottom: 1rem;">Project Source</h4>
-                    <p style="font-size: 0.9rem; color: var(--text); margin-bottom: 1.5rem;">
-                        FastMCP server &middot; ~21 tools &middot; subprocess-isolated scene validation &middot; plugin cache built from <code>$SOFA_ROOT/lib</code> on first launch (~30 s, then cached).
-                    </p>
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <a href="https://github.com/antennae/SOFA_MCP" target="_blank" class="btn-cta" style="padding: 0.8rem 1.5rem; font-size: 0.8rem;">
-                            View on GitHub <i class="fab fa-github" style="margin-left: 8px;"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <h2>The Problem</h2>
-                <p>
-                    SOFA is the de-facto open framework for soft-body and surgical simulation, but authoring a scene is a high-friction craft. A working scene must declare the right <b>plugins</b>, choose compatible <b>solvers</b> (animation loop, integration scheme, linear solver, optional constraint solver), wire <b>mappings</b> between mechanical and visual nodes, and respect a sprawling <b>component registry</b> &mdash; hundreds of classes spread across dozens of optional plugins (this build: 536 components / 57 plugins). The documentation is fragmented; the failure modes are silent (a missing plugin yields a cryptic factory error; a misaligned mapping diverges silently after a few steps).
-                </p>
-                <p>
-                    Out-of-the-box, an LLM cannot help with this directly: it has no live access to which components are registered in <i>this</i> SOFA build, no way to validate that a draft scene actually initializes, and no feedback loop when it diverges or NaNs out. Scene authoring becomes a manual back-and-forth between docs, examples, and trial-and-error compilation.
-                </p>
-
-                <h2>What the Server Does</h2>
-
-                <!-- Architecture diagram -->
-                <div style="background: var(--bg-subtle); border-radius: 8px; padding: 1.5rem; margin: 2rem 0;">
-                    <div style="font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; margin-bottom: 1rem; font-weight: 700;">// SERVER ARCHITECTURE</div>
-                    <svg viewBox="0 0 760 320" style="width: 100%; height: auto; display: block;" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <marker id="mcp-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
-                        </defs>
-
-                        <!-- LLM client -->
-                        <rect x="40" y="20" width="200" height="56" fill="white" stroke="#475569" stroke-width="1.5" rx="4"/>
-                        <text x="140" y="44" font-size="13" font-family="Inter, sans-serif" fill="#0f172a" text-anchor="middle" font-weight="700">LLM client</text>
-                        <text x="140" y="62" font-size="10" font-family="var(--mono), monospace" fill="#64748b" text-anchor="middle">Claude · Gemini · Cursor · Codex</text>
-
-                        <!-- MCP transport -->
-                        <line x1="140" y1="76" x2="140" y2="106" stroke="#475569" stroke-width="1.5" marker-end="url(#mcp-arr)"/>
-                        <text x="155" y="96" font-size="10" font-family="var(--mono), monospace" fill="#9333ea" font-weight="700">MCP / JSON-RPC :8000</text>
-
-                        <!-- FastMCP server box -->
-                        <rect x="40" y="110" width="680" height="130" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5" rx="4"/>
-                        <text x="60" y="132" font-size="13" font-family="Inter, sans-serif" fill="#0f172a" font-weight="700">FastMCP server</text>
-                        <text x="60" y="148" font-size="10" font-family="var(--mono), monospace" fill="#6b21a8">sofa_mcp/server.py · 21 tools</text>
-
-                        <!-- Three modules inside server -->
-                        <rect x="70" y="160" width="200" height="64" fill="white" stroke="#9333ea" stroke-width="1" rx="4"/>
-                        <text x="170" y="182" font-size="12" font-family="Inter, sans-serif" fill="#0f172a" text-anchor="middle" font-weight="700">architect/</text>
-                        <text x="170" y="200" font-size="10" font-family="var(--mono), monospace" fill="#64748b" text-anchor="middle">scene authoring</text>
-                        <text x="170" y="214" font-size="10" font-family="var(--mono), monospace" fill="#64748b" text-anchor="middle">component lookup · mesh</text>
-
-                        <rect x="285" y="160" width="190" height="64" fill="white" stroke="#9333ea" stroke-width="1" rx="4"/>
-                        <text x="380" y="182" font-size="12" font-family="Inter, sans-serif" fill="#0f172a" text-anchor="middle" font-weight="700">observer/</text>
-                        <text x="380" y="200" font-size="10" font-family="var(--mono), monospace" fill="#64748b" text-anchor="middle">stepping · rendering</text>
-                        <text x="380" y="214" font-size="10" font-family="var(--mono), monospace" fill="#64748b" text-anchor="middle">probes · diagnostics</text>
-
-                        <rect x="490" y="160" width="200" height="64" fill="white" stroke="#9333ea" stroke-width="1" rx="4"/>
-                        <text x="590" y="182" font-size="12" font-family="Inter, sans-serif" fill="#0f172a" text-anchor="middle" font-weight="700">optimizer/</text>
-                        <text x="590" y="200" font-size="10" font-family="var(--mono), monospace" fill="#64748b" text-anchor="middle">AST scene patching</text>
-                        <text x="590" y="214" font-size="10" font-family="var(--mono), monospace" fill="#64748b" text-anchor="middle">data-field updates</text>
-
-                        <!-- Two boundaries -->
-                        <line x1="170" y1="240" x2="170" y2="266" stroke="#dc2626" stroke-width="1.5" marker-end="url(#mcp-arr)"/>
-                        <text x="180" y="258" font-size="10" font-family="var(--mono), monospace" fill="#dc2626" font-weight="700">subprocess</text>
-
-                        <line x1="380" y1="240" x2="380" y2="266" stroke="#16a34a" stroke-width="1.5" marker-end="url(#mcp-arr)"/>
-                        <text x="392" y="258" font-size="10" font-family="var(--mono), monospace" fill="#16a34a" font-weight="700">in-process</text>
-
-                        <line x1="590" y1="240" x2="590" y2="266" stroke="#475569" stroke-width="1.5" marker-end="url(#mcp-arr)"/>
-                        <text x="602" y="258" font-size="10" font-family="var(--mono), monospace" fill="#475569">AST patching</text>
-
-                        <!-- SOFA runtime -->
-                        <rect x="40" y="270" width="680" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" rx="4"/>
-                        <text x="380" y="294" font-size="13" font-family="Inter, sans-serif" fill="#0f172a" text-anchor="middle" font-weight="700">SOFA runtime · plugin cache · meshes/ · generated scene scripts</text>
-                    </svg>
-                    <p class="mono" style="color: var(--text-muted); font-size: 0.78rem; margin: 1rem 0 0; max-width: none;">// Fig 1: The server is split into three modules. <b>architect</b> writes and validates scenes (subprocess-isolated &mdash; a bad draft can't crash the server); <b>observer</b> steps and renders scenes in-process via importlib (faster, but state can leak across calls); <b>optimizer</b> patches existing scene files at the AST level. All three sit behind a thin FastMCP wrapper.</p>
+                <div class="content-img" style="margin-top: 0;">
+                    <img decoding="async" src="../images/sofa_mcp_tri_leg.png" alt="Three colored legs bending asymmetrically toward a common point under cable actuation" style="max-width: 520px; width: 100%; border-radius: 4px;">
+                    <span>// A three-leg cable robot an agent built from one prompt: found the components, wrote the scene, validated it, and rendered it after 150 steps.</span>
                 </div>
 
                 <p>
-                    The 21 tools are organized around the loop an agent runs through when building a scene:
+                    <a href="https://www.sofa-framework.org/" target="_blank" style="color: var(--accent);">SOFA</a> is an open framework for soft-body and surgical simulation, but building a scene and debugging it when it fails or diverges is slow, expert work. An LLM cannot help much on its own: it cannot see what a given SOFA install provides, or run its draft to find out what went wrong.
+                </p>
+                <p>
+                    This open-source server gives an LLM agent that access through the Model Context Protocol (MCP). The agent can look up components, write scenes, run them, and diagnose why they fail, going from a natural-language request to a working simulation.
                 </p>
 
-                <div style="margin: 2rem 0; overflow-x: auto;">
-                    <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
-                        <thead>
-                            <tr style="border-bottom: 2px solid var(--border);">
-                                <th style="text-align: left; padding: 0.75rem 1rem; font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.08em;">Category</th>
-                                <th style="text-align: left; padding: 0.75rem 1rem; font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.08em;">Tools</th>
-                                <th style="text-align: left; padding: 0.75rem 1rem; font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.08em;">Purpose</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr style="border-bottom: 1px solid var(--border-soft);">
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;"><b>Scene authoring</b></td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top; font-family: var(--mono); font-size: 0.8rem; color: var(--text-muted);">validate_scene, summarize_scene, write_scene, write_and_test_scene, load_scene, patch_scene</td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;">Generate, validate, save, and patch SOFA Python scenes.</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid var(--border-soft);">
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;"><b>Component lookup</b></td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top; font-family: var(--mono); font-size: 0.8rem; color: var(--text-muted);">query_sofa_component, search_sofa_components, get_plugins_for_components</td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;">Find components in the registry; resolve their plugins in batch.</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid var(--border-soft);">
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;"><b>Mesh</b></td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top; font-family: var(--mono); font-size: 0.8rem; color: var(--text-muted);">mesh_stats, find_indices_by_region, resolve_asset_path, generate_volume_mesh</td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;">Inspect meshes; convert STL surfaces to volumetric VTK via gmsh.</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid var(--border-soft);">
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;"><b>Simulation</b></td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top; font-family: var(--mono); font-size: 0.8rem; color: var(--text-muted);">run_and_extract, process_simulation_data, update_data_field, render_scene_snapshot</td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;">Run scenes, extract field data, render a final-frame snapshot.</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid var(--border-soft);">
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;"><b>Diagnostics</b></td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top; font-family: var(--mono); font-size: 0.8rem; color: var(--text-muted);">diagnose_scene, enable_logs_and_run, perturb_and_run</td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;">Smell-test a scene over N steps (NaN, divergence, QP infeasibility); capture component logs; perturb a Data field to test a hypothesis.</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;"><b>Misc</b></td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top; font-family: var(--mono); font-size: 0.8rem; color: var(--text-muted);">health_check</td>
-                                <td style="padding: 0.75rem 1rem; vertical-align: top;">Server liveness.</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div style="margin: 2rem 0;">
+                    <a href="https://github.com/antennae/SOFA_MCP" target="_blank" class="btn-cta" style="padding: 0.8rem 1.5rem; font-size: 0.8rem;">
+                        View on GitHub <i class="fab fa-github" style="margin-left: 8px;"></i>
+                    </a>
                 </div>
 
-                <h2>Worked Example: Three-Leg Cable Robot</h2>
-                <p>
-                    A natural-language prompt to the agent:
-                </p>
-                <blockquote style="margin: 1.5rem 0; padding: 1rem 1.5rem; border-left: 3px solid var(--accent); background: var(--bg-subtle); border-radius: 0 4px 4px 0; font-style: italic; color: var(--text);">
-                    "I want a SOFA scene with 3 vertical beams (as legs), fixed at one end, then each leg has 1 cable pulling so that it is actuated. The 3 cables share a common start point and end at the tip of the leg. Please implement, validate, and output."
-                </blockquote>
-                <p>
-                    What the agent does, end-to-end, with the MCP toolset:
-                </p>
-                <ol style="margin-bottom: 2rem; font-size: 0.95rem;">
-                    <li><code>search_sofa_components</code> &mdash; find FEM solvers and topology components: <code>EulerImplicitSolver</code>, <code>SparseLDLSolver</code>, <code>RegularGridTopology</code>, <code>TetrahedronFEMForceField</code>.</li>
-                    <li><code>get_plugins_for_components</code> &mdash; resolve all required <code>RequiredPlugin</code> declarations in one batch.</li>
-                    <li>The agent writes the <code>createScene(root)</code> body, gathering <code>RequiredPlugin</code> calls at the top of the file.</li>
-                    <li><code>validate_scene</code> &mdash; spawn a subprocess; the scene must initialize and animate one step cleanly. Errors come back to the agent for iterative refinement.</li>
-                    <li><code>write_scene</code> &mdash; persist <code>tri_leg_cables.py</code> to disk.</li>
-                    <li><code>render_scene_snapshot</code> &mdash; run for 150 steps, render the final state headless.</li>
-                </ol>
-
-                <div class="content-img" style="margin: 2rem 0;">
-                    <img loading="lazy" decoding="async" src="../images/sofa_mcp_tri_leg.png" alt="Three colored legs bending asymmetrically toward a common point under cable actuation" style="max-width: 520px; width: 100%; border-radius: 4px;">
-                    <span>// Fig 2: Final-state render after 150 sim steps. Cable contractions of 22, 12, and 5 mm were tweaked by hand after the first draft to make the asymmetric deformation visually clear; per-leg colors come from each leg's <code>OglModel</code>, auto-discovered by the renderer.</span>
-                </div>
-
-                <h2>Design Decisions Worth Calling Out</h2>
-
-                <h3 style="margin-top: 2rem;">Subprocess isolation for scene validation</h3>
-                <p>
-                    <code>scene_writer.py</code> spawns a fresh <code>~/venv/bin/python</code> process for every <code>validate_scene</code>, <code>summarize_scene</code>, and <code>write_and_test_scene</code> call. <b>Isolation is by design</b>: a bad draft from the agent crashes a one-off worker and returns a structured error, never the server itself.
-                </p>
-                <p>
-                    The faster path &mdash; <code>stepping.py</code> and <code>renderer.py</code> &mdash; loads scenes in-process via <code>importlib</code>. State <i>can</i> leak between calls; this is an explicit trade-off for lower latency on the run/render loop.
-                </p>
-
-                <h3 style="margin-top: 2rem;">Plugin cache via <code>.so</code> diff</h3>
-                <p>
-                    SOFA's component-to-plugin mapping is not exposed as data &mdash; you can ask the runtime which components <i>are</i> registered, but not which plugin would have to be loaded to register a missing one. <code>plugin_cache.py</code> resolves this on first launch by walking <code>$SOFA_ROOT/lib</code>, loading each <code>.so</code> in dependency order (SoftRobots first, then <code>Sofa.*</code> by descending name length, then everything else), and diffing the <code>ObjectFactory</code> registry before/after each load. The result is cached as JSON. <b>One ~30 s cold start; instant lookups thereafter.</b>
-                </p>
-
-                <h3 style="margin-top: 2rem;">Scene format as a contract, not a preference</h3>
-                <p>
-                    Every scene tool accepts a complete Python file defining <code>createScene(rootNode)</code>. The validation wrapper concatenates SOFA imports, the user content, and a <code>validate()</code> runner; the subprocess returns success / typed error / structured diagnostics. <b>A small set of structural rules is checked statically</b>: every component must have its plugin declared; every <code>MechanicalObject</code> needs a time-integration solver and a linear solver; a <code>FreeMotionAnimationLoop</code> requires a <code>ConstraintSolver</code>; a <code>ForceField</code> on a mapped node requires both a <code>MechanicalObject</code> and a <code>Mapping</code>; <code>VisualStyle</code> must be present at root. The agent gets a single &laquo;health&raquo; verdict per draft instead of cryptic factory errors.
-                </p>
-
-                <h3 style="margin-top: 2rem;">Diagnostic probes for the failure cases</h3>
-                <p>
-                    Most scene-authoring failures are not initialization errors &mdash; they're slow-motion divergence: a NaN that appears a few steps in, a solver iteration cap that quietly saturates, a QP that goes infeasible under a misaligned constraint. <code>diagnose_scene</code> runs the scene for N steps and reports a structured anomaly list across a fixed rule set: <i>nan_first_step</i>, excessive displacement per <code>MechanicalObject</code>, solver iteration-cap saturation, inverse-problem objective not decreasing, and <code>QP infeasible</code> matches in the captured solver log. <code>perturb_and_run</code> applies a Data-field perturbation and re-runs &mdash; cheap A/B testing for "what happens if I bump this stiffness by 2&times;?". <code>enable_logs_and_run</code> captures component-level log output that's normally swallowed. These let an agent move past "the scene runs" into "the scene runs <i>correctly</i>".
-                </p>
-
-                <hr style="margin: 4rem 0; border: 0; border-top: 1px solid var(--border);">
-
-                <h2><i class="fas fa-microchip" style="margin-right: 10px;"></i> Key Technologies</h2>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <h2 style="margin-top: 3rem;">Key Competencies</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
                     <div>
-                        <b>Server &amp; Protocol</b>
+                        <b>Technical Depth</b>
                         <ul style="margin-top: 1rem; font-size: 0.9rem;">
-                            <li><b>FastMCP:</b> Python framework for Model Context Protocol servers; streamable HTTP transport over JSON-RPC 2.0.</li>
-                            <li><b>Subprocess isolation</b> for scene validation and STL&rarr;volumetric meshing.</li>
-                            <li><b>AST-level scene patching</b> for safe parameter updates without regenerating the whole scene.</li>
-                            <li><b>Plugin discovery</b> by diffing the <code>ObjectFactory</code> registry across <code>.so</code> loads.</li>
+                            <li><b>LLM agent tooling:</b> MCP server design, tool schemas for agents.</li>
+                            <li><b>Physics simulation:</b> SOFA scene architecture, FEM solvers, constraint-based inverse control.</li>
                         </ul>
                     </div>
                     <div>
-                        <b>Simulation &amp; Tooling</b>
+                        <b>Implementation</b>
                         <ul style="margin-top: 1rem; font-size: 0.9rem;">
-                            <li><b>SOFA Framework</b> with <code>SofaPython3</code>, <code>SoftRobots</code>, <code>SoftRobots.Inverse</code>.</li>
-                            <li><b>gmsh</b> + <b>pymeshlab</b> for surface&rarr;volumetric meshing.</li>
-                            <li><b>pyvista</b> for headless OpenGL rendering of final-state snapshots.</li>
-                            <li><b>pytest</b>-based test suite gated on a live SOFA install.</li>
+                            <li><b>Python:</b> FastMCP, subprocess isolation, pytest.</li>
+                            <li><b>Meshing and rendering:</b> gmsh, PyMeshLab, PyVista.</li>
                         </ul>
                     </div>
                 </div>
-
-                <h2 style="margin-top: 3rem;">Open Questions</h2>
-                <ul style="margin-bottom: 2rem; font-size: 0.95rem;">
-                    <li><b>State leakage in the in-process path:</b> <code>stepping.py</code> and <code>renderer.py</code> trade isolation for speed &mdash; a long agent session that runs several scenes in sequence can hit subtle interference. Moving these behind a worker subprocess with explicit reset semantics is a candidate next step.</li>
-                    <li><b>Plugin cache freshness:</b> the cache is built once on first launch. A SOFA rebuild that changes registered components requires deleting the cache file manually &mdash; should be auto-invalidated by hashing the plugin directory.</li>
-                    <li><b>Hard-coded interpreter:</b> <code>scene_writer.py</code> spawns <code>~/venv/bin/python</code> directly. Configurable interpreter path is a small but real ergonomics win for users who don't share the layout.</li>
-                    <li><b>Mesh topology by extension:</b> <code>mesh_stats</code> infers topology from file extension. Reliable for <code>.vtk</code>/<code>.msh</code>, brittle for ambiguous formats &mdash; should sniff the actual cell types.</li>
-                    <li><b>Multi-scene workflows:</b> currently one scene per tool call. Cross-scene continuity (run scene A to step <i>n</i>, then hand state to scene B) is not yet a first-class operation.</li>
-                </ul>
             </div>
         </section>
     </main>
