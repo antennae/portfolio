@@ -238,6 +238,45 @@ body {
 
 .content-body i, .content-body em { font-style: italic; }
 
+/* ========= SKILL SHEET (project pages: key competencies) ========= */
+.pf-skills {
+    border: 1px solid var(--border);
+    background: #fff;
+    max-width: 72ch;
+    margin: 0 0 2rem;
+}
+.pf-skills-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 16px 20px;
+    border-top: 1px dashed var(--border);
+}
+.pf-skills-row:first-child { border-top: 0; }
+.pf-skills-row .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--blue);
+}
+.pf-skills-row .v { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-skills-row .v span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--paper-dark);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    line-height: 1.4;
+}
+@media (max-width: 480px) {
+    .pf-skills-row { grid-template-columns: 1fr; gap: 10px; padding: 14px 16px; }
+}
+
 .content-body a {
     color: var(--oxide);
     font-weight: 600;
