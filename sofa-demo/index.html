@@ -14,12 +14,61 @@
   #panel { position: fixed; left: 12px; bottom: 12px; display: grid; gap: 6px; }
   #panel label { display: grid; grid-template-columns: 9.5em minmax(90px, 200px) 2.5em; gap: 10px; align-items: center; }
   #panel a { color: #9ec1ff; }
+  #graph { position: fixed; right: 12px; top: 48px; max-height: calc(100% - 64px);
+           overflow: auto; background: #14161ad9; border: 1px solid #343944; border-radius: 6px; padding: 6px 10px;
+           scrollbar-color: #4a5060 transparent; scrollbar-width: thin; }
+  @media (max-width: 700px) { #graph { top: 92px; max-height: calc(100% - 210px); } }
+  #graph { width: min(400px, calc(100vw - 24px)); box-sizing: border-box; }
+  #graph summary { cursor: pointer; user-select: none; }
+  #graph > details > summary { color: #fff; font-weight: 600; }
+  #graphBar { display: flex; gap: 6px; margin: 6px 0; }
+  #graphBar button, #selection button { background: #2a2e38; color: inherit; border: 1px solid #444a58; border-radius: 4px;
+                    padding: 2px 8px; font: inherit; cursor: pointer; }
+  #graphBar input { flex: 1; min-width: 0; }
+  #graph input[type=text], #graphBar input { background: #101216; color: inherit; border: 1px solid #3a3f4b; border-radius: 4px;
+                    padding: 2px 5px; font: 12px ui-monospace, monospace; }
+  #graph input.bad { border-color: #e0523f; }
+  #graphTree { max-height: 42vh; overflow: auto; border: 1px solid #2c303a; border-radius: 4px; }
+  .row { display: grid; grid-template-columns: 1fr 42%; gap: 8px; padding: 1px 6px; cursor: default; white-space: nowrap; }
+  .row:nth-child(odd) { background: #ffffff08; }
+  .row > span { overflow: hidden; text-overflow: ellipsis; }
+  .row .cls { opacity: .55; }
+  .row.head { position: sticky; top: 0; background: #1d2027; font-weight: 600; z-index: 1; }
+  .row .tw { display: inline-block; width: 14px; cursor: pointer; }
+  .row .ico { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; }
+  .row .ico.nodeIco { background: #fff; border-radius: 50%; }
+  .row .ico.error { background: #e0523f !important; border-radius: 0; transform: rotate(45deg); }
+  .row .ico.warning { background: #ff8a1f !important; border-radius: 0; transform: rotate(45deg); }
+  .row.sel .nm, .row.match .nm { color: #ffe600; }
+  .row.inactive .nm { color: #ff5a4a; }
+  #selection { margin-top: 8px; max-height: 38vh; overflow: auto; }
+  #selection .path { opacity: .6; font: 12px ui-monospace, monospace; word-break: break-all; }
+  #selection details { margin-top: 4px; }
+  #selection details > summary { background: #232730; padding: 2px 6px; border-radius: 3px; }
+  #selection .field { display: grid; grid-template-columns: 38% 1fr; gap: 6px; align-items: center; padding: 2px 4px; }
+  #selection .field > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #selection .field input[type=text] { width: 100%; box-sizing: border-box; }
+  #selection .field input:disabled { opacity: .55; }
+  #selection .dim { opacity: .6; }
+  #selection .wrap { padding: 2px 4px; overflow-wrap: anywhere; }
+  #selection .msg-WARNING b { color: #ff8a1f; } #selection .msg-ERROR b, #selection .msg-FATAL b { color: #e0523f; }
+  #menu { position: fixed; z-index: 10; background: #1d2027; border: 1px solid #444a58; border-radius: 5px; padding: 6px 8px;
+          max-width: 300px; display: none; }
+  #menu .path { opacity: .6; font: 12px ui-monospace, monospace; word-break: break-all; margin-bottom: 4px; }
+  #menu a, #menu button { display: block; color: #9ec1ff; background: none; border: 0; padding: 3px 0; font: inherit; cursor: pointer; }
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
 </head>
 <body>
 <div id="hud"><b id="title">SOFA</b> &middot; simulated by SOFA inside this tab &middot; drag the body, drag the background to orbit
   <div id="status">loading…</div></div>
+<div id="graph"><details><summary>Scene graph</summary>
+  <div id="graphBar"><button id="expandAll" title="Expand all">&#9662; all</button><button id="collapseAll" title="Collapse all">&#9656; all</button>
+    <input id="graphSearch" type="search" placeholder="Search name or class"></div>
+  <div id="graphTree"></div>
+  <div id="selection"><span class="dim">Select a node or component to see its data, links, infos and messages.</span></div>
+</details></div>
+<div id="menu"></div>
 <div id="panel"><div id="sliders"></div>
   <div>scene: <a href="?scene=diamond">diamond robot</a> &middot; <a href="?scene=finger">soft finger</a> &middot; <a href="?scene=beam">beam</a></div></div>
 <script type="module">
@@ -63,6 +112,7 @@ const tris = new Uint32Array(sofa.HEAP32.subarray(trisPtr, trisPtr + 3 * nFaces)
 
 const setData = (path, data, value) =>
   sofa.ccall('sim_set_data', 'number', ['string', 'string', 'string'], [path, data, String(value)]);
+const sliderSync = [];
 for (const sl of cfg.sliders ?? []) {
   const label = document.createElement('label'), input = document.createElement('input'), out = document.createElement('span');
   Object.assign(input, { type: 'range', min: sl.min, max: sl.max, step: sl.step ?? 'any', value: sl.value });
@@ -70,7 +120,128 @@ for (const sl of cfg.sliders ?? []) {
   input.addEventListener('input', () => { out.innerText = input.value; setData(sl.path, sl.data, input.value); });
   label.append(sl.label, input, out);
   document.getElementById('sliders').append(label);
+  sliderSync.push(() => {            // follow the value when it is edited in the scene graph panel
+    const v = parseFloat(sofa.ccall('sim_get_data', 'string', ['string', 'string'], [sl.path, sl.data]));
+    if (!Number.isNaN(v) && document.activeElement !== input && Number(input.value) !== v) { input.value = v; out.innerText = v; }
+  });
 }
+
+// --- scene graph panel ------------------------------------------------------
+// Modelled on runSofa's scene graph window: a Name | Class tree with type
+// colours and message status, expand/collapse/search, a selection view with
+// the item's data (editable), links, infos and messages, and a context menu
+// to activate or deactivate a node.
+const el = (tag, props = {}, ...children) => {
+  const e = Object.assign(document.createElement(tag), props); e.append(...children); return e;
+};
+const callJson = (fn, ...args) => JSON.parse(sofa.ccall(fn, 'string', args.map(() => 'number'), args));
+const treeBox = document.getElementById('graphTree'), selectionBox = document.getElementById('selection');
+const menu = document.getElementById('menu'), searchBox = document.getElementById('graphSearch');
+const collapsed = new Set();                       // ids of folded nodes / components
+let graph, selected = -1, dataInputs = new Map();  // dataInputs: data name -> its input element
+
+let graphText = '';
+function renderTree() {
+  graphText = sofa.ccall('sim_graph', 'string', [], []);
+  graph = JSON.parse(graphText);
+  const query = searchBox.value.trim().toLowerCase();
+  const rows = [el('div', { className: 'row head' }, el('span', {}, 'Name'), el('span', {}, 'Class Name'))];
+  const addRow = (item, depth, isNode, expandable) => {
+    const twisty = el('span', { className: 'tw' }, expandable ? (collapsed.has(item.id) ? '▸' : '▾') : '');
+    twisty.onclick = (e) => { e.stopPropagation(); collapsed.has(item.id) ? collapsed.delete(item.id) : collapsed.add(item.id); renderTree(); };
+    const icon = el('span', { className: 'ico ' + (isNode ? 'nodeIco' : item.status) });
+    if (!isNode) { icon.style.background = item.color; icon.title = item.status; }
+    const name = el('span', { className: 'nm' }, twisty, icon, item.name);
+    name.style.paddingLeft = depth * 14 + 'px';
+    const cls = isNode ? 'Node' : item.class;
+    const row = el('div', { className: 'row' }, name, el('span', { className: 'cls' }, cls));
+    row.title = isNode ? item.name : `${item.class}${item.template ? '<' + item.template + '>' : ''}  ${item.name}`;
+    if (item.id === selected) row.classList.add('sel');
+    if (isNode && !item.active) row.classList.add('inactive');
+    if (query && (item.name.toLowerCase().includes(query) || (!isNode && item.class.toLowerCase().includes(query)))) row.classList.add('match');
+    row.onclick = () => { selected = selected === item.id ? -1 : item.id; renderTree(); renderSelection(); };
+    row.oncontextmenu = (e) => { e.preventDefault(); openMenu(item, isNode, e.clientX, e.clientY); };
+    rows.push(row);
+  };
+  const walk = (node, depth) => {
+    addRow(node, depth, true, true);
+    if (collapsed.has(node.id)) return;
+    for (const o of node.objects) {
+      addRow(o, depth + 1, false, o.slaves.length > 0);
+      if (!collapsed.has(o.id)) for (const s of o.slaves) addRow(s, depth + 2, false, false);
+    }
+    for (const child of node.children) walk(child, depth + 1);
+  };
+  walk(graph, 0);
+  treeBox.replaceChildren(...rows);
+}
+const allItems = () => { const out = []; const walk = (n) => { out.push(n); n.objects.forEach((o) => out.push(o)); n.children.forEach(walk); }; walk(graph); return out; };
+document.getElementById('expandAll').onclick = () => { collapsed.clear(); renderTree(); };
+document.getElementById('collapseAll').onclick = () => { allItems().forEach((i) => collapsed.add(i.id)); collapsed.delete(graph.id); renderTree(); };
+searchBox.oninput = renderTree;
+
+function openMenu(item, isNode, x, y) {
+  const info = callJson('sim_inspect', item.id);
+  menu.replaceChildren(el('div', { className: 'path' }, info.path || '/'));
+  if (isNode) menu.append(el('button', { onclick: () => { sofa._sim_set_active(item.id, item.active ? 0 : 1); closeMenu(); renderTree(); renderSelection(); } },
+    item.active ? 'Deactivate Node' : 'Activate Node'));
+  else if (info.documentation) menu.append(el('a', { href: info.documentation, target: '_blank', rel: 'noopener' }, 'Go to documentation'));
+  menu.style.display = 'block';
+  menu.style.left = Math.min(x, innerWidth - menu.offsetWidth - 8) + 'px';
+  menu.style.top = Math.min(y, innerHeight - menu.offsetHeight - 8) + 'px';
+}
+const closeMenu = () => { menu.style.display = 'none'; };
+addEventListener('pointerdown', (e) => { if (!menu.contains(e.target)) closeMenu(); });
+
+function renderSelection() {
+  dataInputs = new Map();
+  if (selected < 0) { selectionBox.replaceChildren(el('span', { className: 'dim' }, 'Select a node or component to see its data, links, infos and messages.')); return; }
+  const info = callJson('sim_inspect', selected);
+  const section = (title, open, ...content) => el('details', { open }, el('summary', {}, title), ...content);
+  const parts = [el('div', {}, el('b', {}, info.name), ' ', el('span', { className: 'dim' }, info.class)), el('div', { className: 'path' }, info.path || '/')];
+  for (const group of info.groups)
+    parts.push(section(group.name, group.name === 'Property', ...group.data.map((d) => {
+      const isBool = d.type === 'bool';
+      const input = el('input', isBool ? { type: 'checkbox', checked: d.value.trim() === '1' } : { type: 'text', value: d.value });
+      input.disabled = d.readOnly;
+      const commit = () => {
+        const rc = sofa.ccall('sim_edit', 'number', ['number', 'string', 'string'], [selected, d.name, isBool ? (input.checked ? '1' : '0') : input.value]);
+        input.classList.toggle('bad', rc !== 0); input.dataset.dirty = '';
+      };
+      if (isBool) input.onchange = commit;
+      else { input.oninput = () => { input.dataset.dirty = '1'; }; input.onchange = commit; input.onkeydown = (e) => { if (e.key === 'Enter') input.blur(); }; }
+      dataInputs.set(d.name, input);
+      const tip = `${d.help}\nType: ${d.type}` + (d.parent ? `\nLinked to: ${d.parent}` : '') + (d.summary ? `\n${d.summary}` : '');
+      return el('label', { className: 'field', title: tip }, el('span', {}, d.name, d.summary ? el('span', { className: 'dim' }, ` (${d.summary})`) : ''), input);
+    })));
+  parts.push(section('Links', false, ...info.links.map((l) =>
+    el('div', { className: 'field', title: l.help }, el('span', {}, l.name), el('span', { className: 'dim' }, l.value || '—')))));
+  const infos = [['Name', info.class], ['Template', info.template], ['Namespace', info.namespace], ['Description', info.description]]
+    .filter(([, v]) => v).map(([k, v]) => el('div', { className: 'wrap' }, el('span', { className: 'dim' }, k + ': '), v));
+  if (info.documentation) infos.push(el('div', { className: 'wrap' }, el('a', { href: info.documentation, target: '_blank', rel: 'noopener' }, 'Go to documentation')));
+  parts.push(section('Infos', false, ...infos));
+  parts.push(section(`Messages (${info.messages.length})`, false, ...info.messages.map((m) =>
+    el('div', { className: 'wrap msg-' + m.type }, el('b', {}, `[${m.type}] `), m.text))));
+  const item = allItems().find((i) => i.id === selected);
+  if (item && 'active' in item)
+    parts.push(el('button', { onclick: () => { sofa._sim_set_active(selected, item.active ? 0 : 1); renderTree(); renderSelection(); } },
+      item.active ? 'Deactivate Node' : 'Activate Node'));
+  selectionBox.replaceChildren(...parts);
+}
+// Values change while the simulation runs: refresh what is shown, except a field being typed in.
+function refreshSelection() {
+  if (!document.querySelector('#graph > details').open) return;
+  // SOFA adds components while running, and message status changes: redraw the tree when it differs
+  if (sofa.ccall('sim_graph', 'string', [], []) !== graphText) renderTree();
+  if (selected < 0) return;
+  for (const group of callJson('sim_inspect', selected).groups) for (const d of group.data) {
+    const input = dataInputs.get(d.name);
+    if (!input || input === document.activeElement || input.dataset.dirty) continue;
+    if (input.type === 'checkbox') input.checked = d.value.trim() === '1'; else input.value = d.value;
+  }
+}
+renderTree();
+document.querySelector('#graph > details').open = innerWidth >= 900;   // starts folded on small screens
 
 // --- drawn mesh -----------------------------------------------------------
 const nodes = new Float32Array(readPositions());            // simulation nodes: for grabbing
@@ -258,6 +429,7 @@ function frame() {
     grab.position.copy(target);
     rope.geometry.setFromPoints([target, nodeAt(dragged)]);
   }
+  if (frames % 30 === 15) { refreshSelection(); sliderSync.forEach((sync) => sync()); }
   if (++frames % 20 === 0)
     status.innerText = `${nPoints} simulation nodes, ${nFaces} drawn triangles, ${stepMs.toFixed(1)} ms per step`;
   controls.update();
