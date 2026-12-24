@@ -14,6 +14,11 @@
   #panel { position: fixed; left: 12px; bottom: 12px; display: grid; gap: 6px; }
   #panel label { display: grid; grid-template-columns: 9.5em minmax(90px, 200px) 2.5em; gap: 10px; align-items: center; }
   #panel a { color: #9ec1ff; }
+  #controls { display: flex; gap: 6px; align-items: center; }
+  #controls button { background: #2a2e38; color: inherit; border: 1px solid #444a58; border-radius: 4px; padding: 3px 12px;
+                     font: inherit; cursor: pointer; min-width: 4.5em; }
+  #controls button:disabled { opacity: .45; cursor: default; }
+  #clock { opacity: .75; margin-left: 6px; font-variant-numeric: tabular-nums; }
   #graph { position: fixed; right: 12px; top: 48px; max-height: calc(100% - 64px);
            overflow: auto; background: #14161ad9; border: 1px solid #343944; border-radius: 6px; padding: 6px 10px;
            scrollbar-color: #4a5060 transparent; scrollbar-width: thin; }
@@ -69,7 +74,10 @@
   <div id="selection"><span class="dim">Select a node or component to see its data, links, infos and messages.</span></div>
 </details></div>
 <div id="menu"></div>
-<div id="panel"><div id="sliders"></div>
+<div id="panel">
+  <div id="controls"><button id="play" title="Space">Pause</button><button id="step" title="One time step">Step</button><button id="reset" title="Back to the initial state">Reset</button>
+    <span id="clock"></span></div>
+  <div id="sliders"></div>
   <div>scene: <a href="?scene=diamond">diamond robot</a> &middot; <a href="?scene=finger">soft finger</a> &middot; <a href="?scene=beam">beam</a></div></div>
 <script type="module">
 import * as THREE from 'three';
@@ -414,13 +422,29 @@ const endDrag = () => {
 renderer.domElement.addEventListener('pointerup', endDrag);
 renderer.domElement.addEventListener('pointercancel', endDrag);
 
-// --- main loop: one SOFA step per frame -------------------------------------
+// --- play / pause / step / reset --------------------------------------------
+let playing = true, stepOnce = false;
+const playButton = document.getElementById('play'), stepButton = document.getElementById('step'), clock = document.getElementById('clock');
+const setPlaying = (p) => { playing = p; playButton.innerText = p ? 'Pause' : 'Play'; stepButton.disabled = p; };
+playButton.onclick = () => setPlaying(!playing);
+stepButton.onclick = () => { stepOnce = true; };
+document.getElementById('reset').onclick = () => { endDrag(); sofa._sim_reset(); };
+addEventListener('keydown', (e) => {
+  if (e.code !== 'Space' || ['INPUT', 'BUTTON', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+  e.preventDefault(); setPlaying(!playing);
+});
+setPlaying(true);
+
+// --- main loop: one SOFA step per frame while playing ------------------------
 let stepMs = 0, frames = 0;
 function frame() {
   if (dragged >= 0) sofa._sim_pull(dragged, target.x, target.y, target.z);
-  const t0 = performance.now();
-  sofa._sim_step();
-  stepMs += (performance.now() - t0 - stepMs) * 0.05;
+  if (playing || stepOnce) {
+    stepOnce = false;
+    const t0 = performance.now();
+    sofa._sim_step();
+    stepMs += (performance.now() - t0 - stepMs) * 0.05;
+  }
   nodes.set(readPositions());
   if (hasVisual) verts.set(readVerts());
   updateBodyMesh();
@@ -430,6 +454,7 @@ function frame() {
     rope.geometry.setFromPoints([target, nodeAt(dragged)]);
   }
   if (frames % 30 === 15) { refreshSelection(); sliderSync.forEach((sync) => sync()); }
+  if (frames % 6 === 0) clock.innerText = `t = ${sofa._sim_time().toFixed(2)} s`;
   if (++frames % 20 === 0)
     status.innerText = `${nPoints} simulation nodes, ${nFaces} drawn triangles, ${stepMs.toFixed(1)} ms per step`;
   controls.update();
