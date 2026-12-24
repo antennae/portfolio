@@ -8,11 +8,11 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1d22; color: #d8dbe2;
                font: 13px/1.4 system-ui, sans-serif; }
   canvas { display: block; touch-action: none; }
-  #hud { position: fixed; left: 12px; top: 10px; pointer-events: none; }
+  #hud { position: fixed; left: 12px; top: 10px; right: 12px; pointer-events: none; }
   #hud b { color: #fff; }
   #status { opacity: .75; }
   #panel { position: fixed; left: 12px; bottom: 12px; display: grid; gap: 6px; }
-  #panel label { display: grid; grid-template-columns: auto 220px 3em; gap: 10px; align-items: center; }
+  #panel label { display: grid; grid-template-columns: 9.5em minmax(90px, 200px) 2.5em; gap: 10px; align-items: center; }
   #panel a { color: #9ec1ff; }
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
@@ -21,7 +21,7 @@
 <div id="hud"><b id="title">SOFA</b> &middot; simulated by SOFA inside this tab &middot; drag the body, drag the background to orbit
   <div id="status">loading…</div></div>
 <div id="panel"><div id="sliders"></div>
-  <div>scene: <a href="?scene=finger">soft finger</a> &middot; <a href="?scene=beam">beam</a></div></div>
+  <div>scene: <a href="?scene=diamond">diamond robot</a> &middot; <a href="?scene=finger">soft finger</a> &middot; <a href="?scene=beam">beam</a></div></div>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
@@ -29,8 +29,8 @@ import createSofa from './dist/sofa.js';
 
 const status = document.getElementById('status');
 const params = new URLSearchParams(location.search);
-const sceneName = params.get('scene') ?? 'finger';
-// Optional scenes/<name>.json: title, mouse spring stiffness, sliders bound to scene data.
+const sceneName = params.get('scene') ?? 'diamond';
+// Optional scenes/<name>.json: title, up axis, mouse spring stiffness, sliders bound to scene data.
 const cfgResponse = await fetch(`./scenes/${sceneName}.json`);
 const cfg = cfgResponse.ok ? await cfgResponse.json() : {};
 const pullStiffness = Number(params.get('k') ?? cfg.pullStiffness ?? 500);
@@ -43,12 +43,23 @@ const xml = await (await fetch(`./scenes/${sceneName}.scn`)).text();
 for (const [, file] of xml.matchAll(/filename="([^"]+)"/g))
   sofa.FS.writeFile(file, new Uint8Array(await (await fetch(`./scenes/${file}`)).arrayBuffer()));
 const rc = sofa.ccall('sim_load', 'number', ['string', 'number'], [xml, pullStiffness]);
-if (rc) { status.textContent = `scene "${sceneName}" failed to load (code ${rc}); see console`; throw new Error('sim_load'); }
+if (rc) { status.innerText = `scene "${sceneName}" failed to load (code ${rc}); see console`; throw new Error('sim_load'); }
 const nPoints = sofa._sim_num_points(), nTris = sofa._sim_num_tris();
 const readPositions = () => {
   const p = sofa._sim_positions() >> 2;          // re-read each frame: wasm memory can grow
   return sofa.HEAPF32.subarray(p, p + 3 * nPoints);
 };
+// What is drawn: the scene's visual model if it has one, else the surface of the simulation mesh.
+const hasVisual = sofa._sim_visual_num_points() > 0;
+const nVerts = hasVisual ? sofa._sim_visual_num_points() : nPoints;
+const nFaces = hasVisual ? sofa._sim_visual_num_tris() : nTris;
+const readVerts = () => {
+  if (!hasVisual) return readPositions();
+  const p = sofa._sim_visual_positions() >> 2;
+  return sofa.HEAPF32.subarray(p, p + 3 * nVerts);
+};
+const trisPtr = (hasVisual ? sofa._sim_visual_tris() : sofa._sim_tris()) >> 2;
+const tris = new Uint32Array(sofa.HEAP32.subarray(trisPtr, trisPtr + 3 * nFaces));   // vertex indices, 3 per triangle
 
 const setData = (path, data, value) =>
   sofa.ccall('sim_set_data', 'number', ['string', 'string', 'string'], [path, data, String(value)]);
@@ -61,46 +72,129 @@ for (const sl of cfg.sliders ?? []) {
   document.getElementById('sliders').append(label);
 }
 
-// --- rendering ------------------------------------------------------------
+// --- drawn mesh -----------------------------------------------------------
+const nodes = new Float32Array(readPositions());            // simulation nodes: for grabbing
+const verts = hasVisual ? new Float32Array(readVerts()) : nodes;   // drawn vertices
+const geometry = new THREE.BufferGeometry();
+let updateBodyMesh;
+if (cfg.smooth) {
+  // Smooth surface: shared vertices, normals averaged over all faces around each vertex.
+  const posAttr = new THREE.BufferAttribute(verts, 3).setUsage(THREE.DynamicDrawUsage);
+  geometry.setAttribute('position', posAttr);
+  geometry.setIndex(new THREE.BufferAttribute(tris, 1));
+  updateBodyMesh = () => { posAttr.needsUpdate = true; geometry.computeVertexNormals(); };
+} else {
+  // Surface with sharp edges: one vertex per triangle corner. A corner's normal
+  // averages the faces around its vertex whose rest normals are within the
+  // crease angle of this face, so flat sides stay flat and edges stay crisp.
+  const cornerPos = new Float32Array(9 * nFaces), cornerNormal = new Float32Array(9 * nFaces);
+  const faceNormal = new Float32Array(3 * nFaces);
+  const updateFaceNormals = () => {
+    for (let f = 0; f < nFaces; f++) {
+      const a = 3 * tris[3*f], b = 3 * tris[3*f+1], c = 3 * tris[3*f+2];
+      const ux = verts[b] - verts[a], uy = verts[b+1] - verts[a+1], uz = verts[b+2] - verts[a+2];
+      const vx = verts[c] - verts[a], vy = verts[c+1] - verts[a+1], vz = verts[c+2] - verts[a+2];
+      const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
+      const l = Math.hypot(x, y, z) || 1;
+      faceNormal[3*f] = x / l; faceNormal[3*f+1] = y / l; faceNormal[3*f+2] = z / l;
+    }
+  };
+  updateFaceNormals();
+  const facesOfVert = Array.from({ length: nVerts }, () => []);
+  for (let f = 0; f < nFaces; f++) for (let k = 0; k < 3; k++) facesOfVert[tris[3*f+k]].push(f);
+  const creaseCos = Math.cos(THREE.MathUtils.degToRad(cfg.creaseAngle ?? 40));
+  const smoothWith = [];                                     // per corner: faces to average
+  for (let f = 0; f < nFaces; f++) for (let k = 0; k < 3; k++)
+    smoothWith.push(facesOfVert[tris[3*f+k]].filter((g) =>
+      faceNormal[3*f] * faceNormal[3*g] + faceNormal[3*f+1] * faceNormal[3*g+1] + faceNormal[3*f+2] * faceNormal[3*g+2] >= creaseCos));
+  const posAttr = new THREE.BufferAttribute(cornerPos, 3).setUsage(THREE.DynamicDrawUsage);
+  const normalAttr = new THREE.BufferAttribute(cornerNormal, 3).setUsage(THREE.DynamicDrawUsage);
+  geometry.setAttribute('position', posAttr);
+  geometry.setAttribute('normal', normalAttr);
+  updateBodyMesh = () => {
+    updateFaceNormals();
+    for (let c = 0; c < 3 * nFaces; c++) {
+      const n = 3 * tris[c];
+      cornerPos[3*c] = verts[n]; cornerPos[3*c+1] = verts[n+1]; cornerPos[3*c+2] = verts[n+2];
+      let x = 0, y = 0, z = 0;
+      for (const g of smoothWith[c]) { x += faceNormal[3*g]; y += faceNormal[3*g+1]; z += faceNormal[3*g+2]; }
+      const l = Math.hypot(x, y, z) || 1;
+      cornerNormal[3*c] = x / l; cornerNormal[3*c+1] = y / l; cornerNormal[3*c+2] = z / l;
+    }
+    posAttr.needsUpdate = normalAttr.needsUpdate = true;
+  };
+}
+updateBodyMesh();
+const body = new THREE.Mesh(geometry, new THREE.MeshPhysicalMaterial(
+  { color: new THREE.Color(cfg.color ?? '#e9965a'), roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.5,
+    sheen: 0.4, sheenColor: 0xffe2c4, side: THREE.DoubleSide }));
+body.castShadow = body.receiveShadow = true;
+
+// --- scene, camera, lights --------------------------------------------------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x1b1d22);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x30343c, 2.2));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2, 4, 3); scene.add(sun);
-
-const geometry = new THREE.BufferGeometry();
-const positions = new THREE.BufferAttribute(new Float32Array(readPositions()), 3);
-positions.setUsage(THREE.DynamicDrawUsage);
-geometry.setAttribute('position', positions);
-const t = sofa._sim_tris() >> 2;
-geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(sofa.HEAP32.subarray(t, t + 3 * nTris)), 1));
-const body = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial(
-  { color: 0xe8843c, roughness: 0.65, flatShading: true, side: THREE.DoubleSide }));
 scene.add(body);
-// Triangle edges, drawn from the same moving vertices.
-const edgeSet = new Set(), tri = geometry.index.array;
-for (let i = 0; i < tri.length; i += 3)
-  for (const [a, b] of [[tri[i], tri[i+1]], [tri[i+1], tri[i+2]], [tri[i+2], tri[i]]])
-    edgeSet.add(a < b ? a * nPoints + b : b * nPoints + a);
-const edgeGeometry = new THREE.BufferGeometry();
-edgeGeometry.setAttribute('position', positions);
-edgeGeometry.setIndex([...edgeSet].flatMap((e) => [Math.floor(e / nPoints), e % nPoints]));
-const wire = new THREE.LineSegments(edgeGeometry,
-  new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18 }));
-wire.frustumCulled = false;
-scene.add(wire);
 
 geometry.computeBoundingSphere();
-const { center, radius } = geometry.boundingSphere;
-const camera = new THREE.PerspectiveCamera(40, 1, radius / 100, radius * 100);
-camera.position.copy(center).add(new THREE.Vector3(0.6, 0.35, 1).normalize().multiplyScalar(radius * 3.2));
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.copy(center); controls.update();
+const center = geometry.boundingSphere.center.clone(), radius = geometry.boundingSphere.radius;
+const up = new THREE.Vector3(...({ x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] })[cfg.up ?? 'y']);
+// a horizontal direction pair for placing the camera and lights
+const side = Math.abs(up.x) > 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+const front = new THREE.Vector3().crossVectors(side, up).normalize();
+const place = (s, u, f) => center.clone().addScaledVector(side, s * radius).addScaledVector(up, u * radius).addScaledVector(front, f * radius);
 
-const grab = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.025, 16, 12),
-  new THREE.MeshBasicMaterial({ color: 0xffffff }));
+const camera = new THREE.PerspectiveCamera(38, 1, radius / 100, radius * 100);
+camera.up.copy(up);
+// cfg.camera: direction from the body to the camera, in scene coordinates
+const viewDir = cfg.camera ? new THREE.Vector3(...cfg.camera).normalize()
+                           : place(0.55, 0.45, 1).sub(center).normalize();
+camera.position.copy(center).addScaledVector(viewDir, radius * 4);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(center); controls.enableDamping = true; controls.update();
+
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a2622, 1.1));
+const key = new THREE.DirectionalLight(0xfff1e0, 2.6);
+key.position.copy(place(1.5, 3, 2)); key.target.position.copy(center);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = radius * 0.004;
+Object.assign(key.shadow.camera, { left: -2 * radius, right: 2 * radius, top: 2 * radius, bottom: -2 * radius, near: radius * 0.1, far: radius * 8 });
+const rim = new THREE.DirectionalLight(0x9db8ff, 1.2);
+rim.position.copy(place(-2, 1, -2)); rim.target.position.copy(center);
+scene.add(key, key.target, rim, rim.target);
+
+// Ground: a shadow catcher below the robot's lowest point at rest.
+let lowest = Infinity;
+for (let i = 0; i < nPoints; i++) lowest = Math.min(lowest, nodes[3*i] * up.x + nodes[3*i+1] * up.y + nodes[3*i+2] * up.z);
+const groundHeight = lowest - (cfg.groundGap ?? 0.35) * radius;
+const groundAt = center.clone().addScaledVector(up, groundHeight - center.dot(up));
+const upRotation = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), up);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(radius * 6, 64), new THREE.MeshStandardMaterial({ color: 0x24272e, roughness: 1 }));
+ground.position.copy(groundAt); ground.quaternion.copy(upRotation); ground.receiveShadow = true;
+const grid = new THREE.GridHelper(radius * 12, 48, 0x3a3f4a, 0x2c3038);   // lies in XZ by default
+grid.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+grid.position.copy(groundAt).addScaledVector(up, radius * 0.002);
+scene.add(ground, grid);
+
+// Cables: one line segment per span, re-read from SOFA every frame.
+const nCableSegments = sofa._sim_update_cables();
+const cableAttr = new THREE.BufferAttribute(new Float32Array(6 * nCableSegments), 3).setUsage(THREE.DynamicDrawUsage);
+const cables = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', cableAttr),
+  new THREE.LineBasicMaterial({ color: 0x9fd4ff }));
+cables.frustumCulled = false; cables.renderOrder = 2; cables.material.depthTest = false;   // visible through the body
+if (nCableSegments) scene.add(cables);
+function updateCables() {
+  if (!nCableSegments) return;
+  sofa._sim_update_cables();
+  const p = sofa._sim_cables() >> 2;
+  cableAttr.array.set(sofa.HEAPF32.subarray(p, p + 6 * nCableSegments)); cableAttr.needsUpdate = true;
+}
+
+const grab = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.02, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
 const rope = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
   new THREE.LineBasicMaterial({ color: 0xffffff }));
 grab.visible = rope.visible = false; rope.frustumCulled = false;
@@ -115,6 +209,7 @@ addEventListener('resize', resize); resize();
 // --- dragging -------------------------------------------------------------
 const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
 const dragPlane = new THREE.Plane(), target = new THREE.Vector3();
+const nodeAt = (i, v = new THREE.Vector3()) => v.set(nodes[3*i], nodes[3*i+1], nodes[3*i+2]);
 let dragged = -1;                                   // index of the grabbed node, or -1
 const setRay = (e) => {
   ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
@@ -125,11 +220,11 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
   geometry.computeBoundingSphere();
   const hit = raycaster.intersectObject(body)[0];
   if (!hit) return;
-  // grab the vertex of the hit triangle nearest to the hit point
+  // grab the simulation node nearest to the hit point
   const v = new THREE.Vector3(); let best = Infinity;
-  for (const i of [hit.face.a, hit.face.b, hit.face.c]) {
-    const d = v.fromBufferAttribute(positions, i).distanceToSquared(hit.point);
-    if (d < best) { best = d; dragged = i; }
+  for (let node = 0; node < nPoints; node++) {
+    const d = nodeAt(node, v).distanceToSquared(hit.point);
+    if (d < best) { best = d; dragged = node; }
   }
   dragPlane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()), hit.point);
   target.copy(hit.point);
@@ -155,17 +250,22 @@ function frame() {
   const t0 = performance.now();
   sofa._sim_step();
   stepMs += (performance.now() - t0 - stepMs) * 0.05;
-  positions.array.set(readPositions()); positions.needsUpdate = true;
+  nodes.set(readPositions());
+  if (hasVisual) verts.set(readVerts());
+  updateBodyMesh();
+  updateCables();
   if (dragged >= 0) {
     grab.position.copy(target);
-    rope.geometry.setFromPoints([target, new THREE.Vector3().fromBufferAttribute(positions, dragged)]);
+    rope.geometry.setFromPoints([target, nodeAt(dragged)]);
   }
   if (++frames % 20 === 0)
-    status.textContent = `${sceneName}: ${nPoints} nodes, ${nTris} surface triangles, ${stepMs.toFixed(1)} ms per step`;
+    status.innerText = `${nPoints} simulation nodes, ${nFaces} drawn triangles, ${stepMs.toFixed(1)} ms per step`;
+  controls.update();
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-window.sofaDemo = { sofa, positions, camera, body, get dragged() { return dragged; } };   // for debugging from the console
+// for debugging from the console
+window.sofaDemo = { sofa, nodes, nodeAt, camera, body, get dragged() { return dragged; } };
 requestAnimationFrame(frame);
 </script>
 </body>

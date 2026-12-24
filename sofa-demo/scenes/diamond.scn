@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!-- Diamond robot: the SoftRobots example examples/tutorials/DiamondRobot/DiamondRobot.py
+     written as XML. Four cables pull the arms of a silicone body towards its base. -->
+<Node name="root" dt="0.1" gravity="0 0 -9810">
+  <FreeMotionAnimationLoop/>
+  <BlockGaussSeidelConstraintSolver maxIterations="500" tolerance="1e-8"/>
+  <Node name="Robot">
+    <EulerImplicitSolver/>
+    <SparseLDLSolver template="CompressedRowSparseMatrixMat3x3d"/>
+    <MeshVTKLoader name="loader" filename="diamond.vtk"/>
+    <MeshTopology src="@loader"/>
+    <MechanicalObject name="tetras" template="Vec3" rx="90" dz="35"/>
+    <UniformMass totalMass="0.5"/>
+    <TetrahedronFEMForceField youngModulus="180" poissonRatio="0.45"/>
+    <BoxROI name="boxROI" box="-15 -15 -40 15 15 10"/>
+    <FixedProjectiveConstraint indices="@boxROI.indices"/>
+    <LinearSolverConstraintCorrection/>
+    <Node name="Actuators">
+      <MechanicalObject template="Vec3" position="0 0 125  0 97 45  -97 0 45  0 -97 45  97 0 45  0 0 115"/>
+      <CableConstraint template="Vec3" name="north" indices="1" pullPoint="0 10 30" valueType="displacement" value="0"/>
+      <CableConstraint template="Vec3" name="west" indices="2" pullPoint="-10 0 30" valueType="displacement" value="0"/>
+      <CableConstraint template="Vec3" name="south" indices="3" pullPoint="0 -10 30" valueType="displacement" value="0"/>
+      <CableConstraint template="Vec3" name="east" indices="4" pullPoint="10 0 30" valueType="displacement" value="0"/>
+      <BarycentricMapping mapForces="false" mapMasses="false"/>
+    </Node>
+    <!-- Visual model: the SoftRobots example has none; diamond_visual.stl is the tetrahedral
+         surface, Loop-subdivided by tools/make_visual.py, carried by the tetrahedra -->
+    <Node name="visu">
+      <MeshSTLLoader name="loader" filename="diamond_visual.stl"/>
+      <MeshTopology src="@loader"/>
+      <MechanicalObject template="Vec3" rx="90" dz="35"/>
+      <BarycentricMapping isMechanical="false"/>
+    </Node>
+  </Node>
+</Node>

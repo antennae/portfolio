@@ -24,5 +24,12 @@
                        pullPoint="0.0 12.5 2.5" valueType="displacement" value="0"/>
       <BarycentricMapping/>
     </Node>
+    <!-- Visual model: the example's finger.stl, carried by the tetrahedra -->
+    <Node name="visu">
+      <MeshSTLLoader name="loader" filename="finger_visual.stl"/>
+      <MeshTopology src="@loader"/>
+      <MechanicalObject template="Vec3"/>
+      <BarycentricMapping isMechanical="false"/>
+    </Node>
   </Node>
 </Node>
