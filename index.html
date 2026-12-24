@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sizhe Tian — Robotics PhD candidate working from first principles. FEM simulation, custom hardware, sensing and control. Open to R&D roles — available May 2027.">
+    <meta name="description" content="Sizhe Tian — Robotics PhD working from first principles. FEM simulation, custom hardware, sensing and control. Open to R&D roles — available May 2027.">
     <title>Sizhe Tian | Roboticist</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="apple-touch-icon" href="images/favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sizhe Tian | Roboticist">
-    <meta property="og:description" content="Sizhe Tian — Robotics PhD candidate working from first principles. FEM simulation, custom hardware, sensing and control. Open to R&D roles — available May 2027.">
+    <meta property="og:description" content="Sizhe Tian — Robotics PhD working from first principles. FEM simulation, custom hardware, sensing and control. Open to R&D roles — available May 2027.">
     <meta property="og:image" content="images/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sizhe Tian | Roboticist">
-    <meta name="twitter:description" content="Sizhe Tian — Robotics PhD candidate working from first principles. FEM simulation, custom hardware, sensing and control. Open to R&D roles — available May 2027.">
+    <meta name="twitter:description" content="Sizhe Tian — Robotics PhD working from first principles. FEM simulation, custom hardware, sensing and control. Open to R&D roles — available May 2027.">
     <meta name="twitter:image" content="images/og-image.svg">
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -138,8 +138,8 @@
         }
         .pf-hero .container {
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 64px;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
             align-items: center;
         }
         .pf-hero-left { min-width: 0; max-width: 640px; }
@@ -233,25 +233,13 @@
         .pf-btn.primary { background: var(--ink); color: var(--paper); }
         .pf-btn:hover { background: var(--oxide); border-color: var(--oxide); color: var(--paper); }
 
-        /* ===== Hero figure: animated soft-body / probe interaction (SMIL) ===== */
+        /* ===== Hero figure: two robot arms drawn on a canvas (assets/js/hero-arms.js) ===== */
         .pf-hero-figure {
             position: relative;
             width: 100%;
-            aspect-ratio: 1 / 1;
-            max-width: 520px;
             margin: 0 auto;
         }
-        .pf-hero-figure svg { width: 100%; height: 100%; display: block; overflow: visible; }
-
-        .pf-hero-figure .figcap-mini {
-            position: absolute;
-            bottom: -8px; right: 0;
-            font-size: 10px;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--dim);
-        }
-        .pf-hero-figure .figcap-mini b { color: var(--ink); font-weight: 700; }
+        .pf-hero-figure canvas { width: 100%; aspect-ratio: 234 / 148; display: block; touch-action: pan-y; }
 
         /* ========= SCHEMATIC SECTION-HEADER ========= */
         .pf-schematic {
@@ -616,8 +604,7 @@
             .container { padding: 0 32px; }
             .pf-hero { padding: 80px 0 64px; }
             .pf-hero .container { grid-template-columns: 1fr; gap: 48px; }
-            .pf-hero-figure { max-width: 420px; }
-            .pf-hero-figure svg { overflow: hidden; } /* stacked layout: keep the probe from flying over the CTA buttons */
+            .pf-hero-figure { max-width: 560px; }
             .pf-case .container { grid-template-columns: 44px 220px 1fr; gap: 24px; }
             .pf-avail .container { grid-template-columns: 1fr; gap: 32px; }
             .pf-avail .actions { flex-direction: row; flex-wrap: wrap; }
@@ -702,7 +689,7 @@
                 </div>
 
                 <div class="pf-hero-meta">
-                    <span>PhD Candidate · Robotics &amp; AI Engineer · Physics Simulation + Machine Learning · MSc ETH Zürich</span>
+                    <span>PhD · Robotics &amp; AI Engineer · Physics Simulation + Machine Learning · MSc ETH Zürich</span>
                     <!-- <span>Lille · Zurich · Shanghai</span> -->
                 </div>
 
@@ -712,7 +699,7 @@
                     <span class="ital">and the world.</span>
                 </h1>
 
-                <p class="pf-deck">Robotics &amp; AI engineer: physics-based (FEM) simulation combined with machine learning, validated on hardware I build. C++, Python, SOFA, PyTorch, ROS 2. PhD candidate at Inria &amp; University of Lille, defending December 2026, available May 2027.</p>
+                <p class="pf-deck">Robotics &amp; AI engineer: physics-based (FEM) simulation combined with machine learning, validated on hardware I build. C++, Python, SOFA, PyTorch, ROS 2. PhD from Inria &amp; University of Lille, defended December 2026, available May 2027.</p>
 
                 <div class="pf-ctas">
                     <a class="pf-btn primary" href="#work">View Projects <i class="fas fa-arrow-down" aria-hidden="true" style="font-size:10px"></i></a>
@@ -720,109 +707,9 @@
                 </div>
             </div>
 
-            <!-- HERO FIGURE: probe descends, deforms a soft body, retracts; body damps back to rest. -->
-            <div class="pf-hero-figure" aria-hidden="true">
-                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Soft-body fill — physics-driven, single compression -->
-                    <path fill="rgba(28, 28, 26, 0.045)" stroke="none" d="M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z">
-                        <animate attributeName="d"
-                            values="M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105.3 C 239.9 102.2, 269.9 116.1, 281.9 138.1 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115.1 140.1 C 140 116.1, 168 105.2, 200 105.3 Z;
-                                    M 200 142 C 232.6 129.7, 257.1 130.8, 269.1 150.9 C 308 164.8, 326.6 199.8, 324.6 231.8 C 326.6 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 75.2 268, 75.2 231.7 C 75.2 200, 92 165, 130.7 151.1 C 143.7 130.8, 168 129.9, 200 142 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 107.9 C 239.4 104.1, 269 117.1, 281 139 C 308 162.2, 322.4 198.1, 320.4 230.1 C 322.4 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 77.8 268, 77.8 228.3 C 77.8 200, 92 165, 116.2 140.9 C 140.3 117.1, 168 106.9, 200 107.9 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z"
-                            keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000"
-                            calcMode="linear"
-                            dur="6.0s" repeatCount="indefinite"/>
-                    </path>
-
-                    <!-- Soft-body outline -->
-                    <path fill="none" stroke="#1c1c1a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" d="M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z">
-                        <animate attributeName="d"
-                            values="M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105.3 C 239.9 102.2, 269.9 116.1, 281.9 138.1 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115.1 140.1 C 140 116.1, 168 105.2, 200 105.3 Z;
-                                    M 200 142 C 232.6 129.7, 257.1 130.8, 269.1 150.9 C 308 164.8, 326.6 199.8, 324.6 231.8 C 326.6 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 75.2 268, 75.2 231.7 C 75.2 200, 92 165, 130.7 151.1 C 143.7 130.8, 168 129.9, 200 142 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 107.9 C 239.4 104.1, 269 117.1, 281 139 C 308 162.2, 322.4 198.1, 320.4 230.1 C 322.4 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 77.8 268, 77.8 228.3 C 77.8 200, 92 165, 116.2 140.9 C 140.3 117.1, 168 106.9, 200 107.9 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z;
-                                    M 200 105 C 240 102, 270 116, 282 138 C 308 162, 322 198, 320 230 C 322 268, 308 296, 290 318 C 260 340, 230 350, 200 350 C 170 350, 140 340, 110 320 C 92 296, 78 268, 78 228 C 78 200, 92 165, 115 140 C 140 116, 168 105, 200 105 Z"
-                            keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000"
-                            calcMode="linear"
-                            dur="6.0s" repeatCount="indefinite"/>
-                    </path>
-
-                    <!-- Probe — outer group translates, inner group rotates around probe centre -->
-                    <g transform="translate(200, -130)" opacity="1">
-                        <animateTransform attributeName="transform" type="translate"
-                            values="200,-130; 200,-130; 200,105; 200,151; 200,105; 219,91; 237,80; 256,72; 274,65; 293,61; 312,59; 330,59; 349,62; 367,67; 386,74; 405,83; 423,95; 442,109; 460,125; 460,125; 460,125"
-                            keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000"
-                            calcMode="linear"
-                            dur="6.0s" repeatCount="indefinite"/>
-                        <animate attributeName="opacity"
-                            values="1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 0; 0; 0"
-                            keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000"
-                            calcMode="discrete"
-                            dur="6.0s" repeatCount="indefinite"/>
-                        <g transform="rotate(0 15 -25)">
-                            <!-- Lucide axe icon: scaled 5x, rotated 180 so blade points down, blade tip at local (0,0). -->
-                            <g transform="translate(-10 -75) scale(5) rotate(180 12 12)">
-                                <path d="m14 12-8.381 8.38a1 1 0 0 1-3.001-3L11 9"
-                                      fill="none" stroke="#1c1c1a" stroke-width="2"
-                                      vector-effect="non-scaling-stroke"
-                                      stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M15 15.5a.5.5 0 0 0 .5.5A6.5 6.5 0 0 0 22 9.5a.5.5 0 0 0-.5-.5h-1.672a2 2 0 0 1-1.414-.586l-5.062-5.062a1.205 1.205 0 0 0-1.704 0L9.352 5.648a1.205 1.205 0 0 0 0 1.704l5.062 5.062A2 2 0 0 1 15 13.828z"
-                                      fill="none" stroke="#1c1c1a" stroke-width="2"
-                                      vector-effect="non-scaling-stroke"
-                                      stroke-linecap="round" stroke-linejoin="round"/>
-                            </g>
-                            <animateTransform attributeName="transform" type="rotate"
-                                values="0 15 -25; 0 15 -25; 0 15 -25; 0 15 -25; 0 15 -25; 7 15 -25; 13 15 -25; 20 15 -25; 26 15 -25; 33 15 -25; 39 15 -25; 46 15 -25; 52 15 -25; 59 15 -25; 65 15 -25; 72 15 -25; 78 15 -25; 85 15 -25; 91 15 -25; 91 15 -25; 91 15 -25"
-                                keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000"
-                                calcMode="linear"
-                                dur="6.0s" repeatCount="indefinite"/>
-                        </g>
-                    </g>
-
-                    <!-- F (force) — pulses only during the single compression -->
-                    <text x="218" y="142" font-family="Newsreader, serif" font-style="italic" font-size="18" fill="#b8412a" opacity="0">F<animate attributeName="opacity" values="0.00; 0.00; 0.01; 1.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.00; 0.13; 0.00; 0.00; 0.00" keyTimes="0.0000; 0.0500; 0.1703; 0.1930; 0.2243; 0.2328; 0.2412; 0.2495; 0.2578; 0.2663; 0.2747; 0.2830; 0.2913; 0.2997; 0.3082; 0.3165; 0.3248; 0.3332; 0.3415; 0.3482; 1.0000" calcMode="linear" dur="6.0s" repeatCount="indefinite"/></text>
-
-                    <!-- Reference frame (lower-right, oxide red) -->
-                    <line x1="345" y1="385" x2="385" y2="385" stroke="#b8412a" stroke-width="1.2"/>
-                    <line x1="345" y1="385" x2="345" y2="345" stroke="#b8412a" stroke-width="1.2"/>
-                    <text x="388" y="389" font-family="JetBrains Mono, monospace" font-size="9" fill="#b8412a" letter-spacing="1">x</text>
-                    <text x="340" y="338" font-family="JetBrains Mono, monospace" font-size="9" fill="#b8412a" letter-spacing="1">y</text>
-                </svg>
-                <div class="figcap-mini">FIG. 00 · <b>SOFT-BODY CONTACT DYNAMICS</b></div>
+            <!-- HERO FIGURE: a rigid arm and a soft arm drawing one pattern together (assets/js/hero-arms.js). -->
+            <div class="pf-hero-figure">
+                <canvas id="arm" width="936" height="592" role="img" aria-label="Two robot arms, one rigid and one soft, keeping their tips on one moving point and drawing a five-petal pattern together"></canvas>
             </div>
             </div>
         </section>
@@ -1107,7 +994,7 @@
 
     <footer class="pf-footer">
         <div class="container">
-        <div class="left">© 2026 SIZHE TIAN <span class="dim">// PhD candidate </span></div>
+        <div class="left">© 2026 SIZHE TIAN <span class="dim">// PhD</span></div>
             <!-- · Lille // Zurich // Shanghai</span></div> -->
         <div class="right">
             <a href="https://github.com/antennae" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
@@ -1118,13 +1005,7 @@
         </div>
     </footer>
 
-    <script>
-        // Strip SMIL animations if user prefers reduced motion (CSS reduced-motion rules don't reach SMIL).
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.querySelectorAll('.pf-hero-figure svg animate, .pf-hero-figure svg animateTransform')
-                .forEach(el => el.remove());
-        }
-    </script>
+    <script src="assets/js/hero-arms.js"></script>
 
 </body>
 </html>
