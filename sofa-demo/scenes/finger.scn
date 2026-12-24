@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- Cable-driven soft finger: the SoftRobots example
+     examples/component/constraint/CableConstraint/Finger.py written as XML,
+     without the OpenGL visual model and the Python key controller. -->
+<Node name="root" dt="0.01" gravity="0 -9810 0">
+  <FreeMotionAnimationLoop/>
+  <BlockGaussSeidelConstraintSolver tolerance="1e-5" maxIterations="100"/>
+  <Node name="finger">
+    <EulerImplicitSolver name="odesolver" rayleighMass="0.1" rayleighStiffness="0.1"/>
+    <SparseLDLSolver template="CompressedRowSparseMatrixMat3x3d"/>
+    <MeshVTKLoader name="loader" filename="finger.vtk"/>
+    <MeshTopology src="@loader" name="container"/>
+    <MechanicalObject name="tetras" template="Vec3"/>
+    <UniformMass totalMass="0.075"/>
+    <TetrahedronFEMForceField template="Vec3" name="FEM" method="large" poissonRatio="0.45" youngModulus="600"/>
+    <BoxROI name="roi" box="-15 0 0 5 10 15"/>
+    <RestShapeSpringsForceField name="fixed" points="@roi.indices" stiffness="1e12"/>
+    <GenericConstraintCorrection/>
+    <Node name="cable">
+      <MechanicalObject position="-17.5 12.5 2.5  -32.5 12.5 2.5  -47.5 12.5 2.5  -62.5 12.5 2.5  -77.5 12.5 2.5
+                                  -85.5 12.5 6.5  -85.5 12.5 8.5  -83.5 12.5 4.5  -83.5 12.5 10.5
+                                  -77.5 12.5 12.5  -62.5 12.5 12.5  -47.5 12.5 12.5  -32.5 12.5 12.5  -17.5 12.5 12.5"/>
+      <CableConstraint name="aCableActuator" indices="0 1 2 3 4 5 6 7 8 9 10 11 12 13" minForce="0"
+                       pullPoint="0.0 12.5 2.5" valueType="displacement" value="0"/>
+      <BarycentricMapping/>
+    </Node>
+  </Node>
+</Node>

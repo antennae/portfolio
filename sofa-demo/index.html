@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOFA in the browser</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1d22; color: #d8dbe2;
+               font: 13px/1.4 system-ui, sans-serif; }
+  canvas { display: block; touch-action: none; }
+  #hud { position: fixed; left: 12px; top: 10px; pointer-events: none; }
+  #hud b { color: #fff; }
+  #status { opacity: .75; }
+  #panel { position: fixed; left: 12px; bottom: 12px; display: grid; gap: 6px; }
+  #panel label { display: grid; grid-template-columns: auto 220px 3em; gap: 10px; align-items: center; }
+  #panel a { color: #9ec1ff; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<div id="hud"><b id="title">SOFA</b> &middot; simulated by SOFA inside this tab &middot; drag the body, drag the background to orbit
+  <div id="status">loading…</div></div>
+<div id="panel"><div id="sliders"></div>
+  <div>scene: <a href="?scene=finger">soft finger</a> &middot; <a href="?scene=beam">beam</a></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import createSofa from './dist/sofa.js';
+
+const status = document.getElementById('status');
+const params = new URLSearchParams(location.search);
+const sceneName = params.get('scene') ?? 'finger';
+// Optional scenes/<name>.json: title, mouse spring stiffness, sliders bound to scene data.
+const cfgResponse = await fetch(`./scenes/${sceneName}.json`);
+const cfg = cfgResponse.ok ? await cfgResponse.json() : {};
+const pullStiffness = Number(params.get('k') ?? cfg.pullStiffness ?? 500);
+document.getElementById('title').innerText = cfg.title ?? sceneName;
+
+// --- simulation -----------------------------------------------------------
+const sofa = await createSofa({ print: (s) => console.log(s), printErr: (s) => console.warn(s) });
+const xml = await (await fetch(`./scenes/${sceneName}.scn`)).text();
+// Files the scene names (meshes) go into the module's in-memory file system.
+for (const [, file] of xml.matchAll(/filename="([^"]+)"/g))
+  sofa.FS.writeFile(file, new Uint8Array(await (await fetch(`./scenes/${file}`)).arrayBuffer()));
+const rc = sofa.ccall('sim_load', 'number', ['string', 'number'], [xml, pullStiffness]);
+if (rc) { status.textContent = `scene "${sceneName}" failed to load (code ${rc}); see console`; throw new Error('sim_load'); }
+const nPoints = sofa._sim_num_points(), nTris = sofa._sim_num_tris();
+const readPositions = () => {
+  const p = sofa._sim_positions() >> 2;          // re-read each frame: wasm memory can grow
+  return sofa.HEAPF32.subarray(p, p + 3 * nPoints);
+};
+
+const setData = (path, data, value) =>
+  sofa.ccall('sim_set_data', 'number', ['string', 'string', 'string'], [path, data, String(value)]);
+for (const sl of cfg.sliders ?? []) {
+  const label = document.createElement('label'), input = document.createElement('input'), out = document.createElement('span');
+  Object.assign(input, { type: 'range', min: sl.min, max: sl.max, step: sl.step ?? 'any', value: sl.value });
+  out.innerText = sl.value;
+  input.addEventListener('input', () => { out.innerText = input.value; setData(sl.path, sl.data, input.value); });
+  label.append(sl.label, input, out);
+  document.getElementById('sliders').append(label);
+}
+
+// --- rendering ------------------------------------------------------------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b1d22);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x30343c, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2, 4, 3); scene.add(sun);
+
+const geometry = new THREE.BufferGeometry();
+const positions = new THREE.BufferAttribute(new Float32Array(readPositions()), 3);
+positions.setUsage(THREE.DynamicDrawUsage);
+geometry.setAttribute('position', positions);
+const t = sofa._sim_tris() >> 2;
+geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(sofa.HEAP32.subarray(t, t + 3 * nTris)), 1));
+const body = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial(
+  { color: 0xe8843c, roughness: 0.65, flatShading: true, side: THREE.DoubleSide }));
+scene.add(body);
+// Triangle edges, drawn from the same moving vertices.
+const edgeSet = new Set(), tri = geometry.index.array;
+for (let i = 0; i < tri.length; i += 3)
+  for (const [a, b] of [[tri[i], tri[i+1]], [tri[i+1], tri[i+2]], [tri[i+2], tri[i]]])
+    edgeSet.add(a < b ? a * nPoints + b : b * nPoints + a);
+const edgeGeometry = new THREE.BufferGeometry();
+edgeGeometry.setAttribute('position', positions);
+edgeGeometry.setIndex([...edgeSet].flatMap((e) => [Math.floor(e / nPoints), e % nPoints]));
+const wire = new THREE.LineSegments(edgeGeometry,
+  new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18 }));
+wire.frustumCulled = false;
+scene.add(wire);
+
+geometry.computeBoundingSphere();
+const { center, radius } = geometry.boundingSphere;
+const camera = new THREE.PerspectiveCamera(40, 1, radius / 100, radius * 100);
+camera.position.copy(center).add(new THREE.Vector3(0.6, 0.35, 1).normalize().multiplyScalar(radius * 3.2));
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(center); controls.update();
+
+const grab = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.025, 16, 12),
+  new THREE.MeshBasicMaterial({ color: 0xffffff }));
+const rope = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+  new THREE.LineBasicMaterial({ color: 0xffffff }));
+grab.visible = rope.visible = false; rope.frustumCulled = false;
+scene.add(grab, rope);
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+// --- dragging -------------------------------------------------------------
+const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const dragPlane = new THREE.Plane(), target = new THREE.Vector3();
+let dragged = -1;                                   // index of the grabbed node, or -1
+const setRay = (e) => {
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+};
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  setRay(e);
+  geometry.computeBoundingSphere();
+  const hit = raycaster.intersectObject(body)[0];
+  if (!hit) return;
+  // grab the vertex of the hit triangle nearest to the hit point
+  const v = new THREE.Vector3(); let best = Infinity;
+  for (const i of [hit.face.a, hit.face.b, hit.face.c]) {
+    const d = v.fromBufferAttribute(positions, i).distanceToSquared(hit.point);
+    if (d < best) { best = d; dragged = i; }
+  }
+  dragPlane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()), hit.point);
+  target.copy(hit.point);
+  controls.enabled = false; grab.visible = rope.visible = true;
+  renderer.domElement.setPointerCapture(e.pointerId);
+});
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (dragged < 0) return;
+  setRay(e); raycaster.ray.intersectPlane(dragPlane, target);
+});
+const endDrag = () => {
+  if (dragged < 0) return;
+  dragged = -1; sofa._sim_release();
+  controls.enabled = true; grab.visible = rope.visible = false;
+};
+renderer.domElement.addEventListener('pointerup', endDrag);
+renderer.domElement.addEventListener('pointercancel', endDrag);
+
+// --- main loop: one SOFA step per frame -------------------------------------
+let stepMs = 0, frames = 0;
+function frame() {
+  if (dragged >= 0) sofa._sim_pull(dragged, target.x, target.y, target.z);
+  const t0 = performance.now();
+  sofa._sim_step();
+  stepMs += (performance.now() - t0 - stepMs) * 0.05;
+  positions.array.set(readPositions()); positions.needsUpdate = true;
+  if (dragged >= 0) {
+    grab.position.copy(target);
+    rope.geometry.setFromPoints([target, new THREE.Vector3().fromBufferAttribute(positions, dragged)]);
+  }
+  if (++frames % 20 === 0)
+    status.textContent = `${sceneName}: ${nPoints} nodes, ${nTris} surface triangles, ${stepMs.toFixed(1)} ms per step`;
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+window.sofaDemo = { sofa, positions, camera, body, get dragged() { return dragged; } };   // for debugging from the console
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
