@@ -33,6 +33,10 @@
   #panel .flagGroup > span { width: 5.5em; opacity: .6; }
   #panel .flagGroup label { display: inline-flex; gap: 4px; align-items: center; grid-template-columns: none; }
   #controls { display: flex; gap: 6px; align-items: center; }
+  #legend:empty, #cases:empty { display: none; }
+  #legend div { display: flex; gap: 6px; align-items: center; }
+  #legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+  #cases a.current { color: inherit; font-weight: bold; text-decoration: none; }
   #controls button { background: #2a2e38; color: inherit; border: 1px solid #444a58; border-radius: 4px; padding: 3px 12px;
                      font: inherit; cursor: pointer; min-width: 4.5em; }
   #controls button:disabled { opacity: .45; cursor: default; }
@@ -83,7 +87,7 @@
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
 </head>
 <body>
-<div id="hud"><a id="back" href="../index.html#work">&larr; Back</a><b id="title">SOFA</b> &middot; simulated by SOFA inside this tab &middot; drag a body, drag the background to orbit
+<div id="hud"><a id="back" href="../index.html#work">&larr; Back</a><b id="title">SOFA</b> &middot; simulated by SOFA inside this tab &middot; <span id="hint">drag a body, drag the background to orbit</span>
   <div id="status">loading…</div></div>
 <div id="graph"><details><summary>Scene graph</summary>
   <div id="graphBar"><button id="expandAll" title="Expand all">&#9662; all</button><button id="collapseAll" title="Collapse all">&#9656; all</button>
@@ -94,10 +98,12 @@
 <div id="menu"></div>
 <div id="panel">
   <details id="flags"><summary>Display flags</summary><div id="flagList"></div></details>
+  <div id="cases"></div>
+  <div id="legend"></div>
   <div id="controls"><button id="play" title="Space">Pause</button><button id="step" title="One time step">Step</button><button id="reset" title="Back to the initial state">Reset</button>
     <span id="clock"></span></div>
   <div id="sliders"></div>
-  <div>scene: <a href="?scene=phantom">prostate phantom</a> &middot; <a href="?scene=diamond">diamond robot</a> &middot; <a href="?scene=pneunet">pneunet finger</a> &middot; <a href="?scene=finger">cable finger</a> &middot; <a href="?scene=beam">beam</a>
+  <div>scene: <a href="?scene=phantom">prostate phantom</a> &middot; <a href="?scene=sliding">sliding force</a> &middot; <a href="?scene=diamond">diamond robot</a> &middot; <a href="?scene=pneunet">pneunet finger</a> &middot; <a href="?scene=finger">cable finger</a> &middot; <a href="?scene=beam">beam</a>
     &middot; <button id="open" title="A SOFA .scn (XML) file and the mesh files it loads. You can also drop them on the page.">Open scene…</button>
     <input id="picker" type="file" multiple hidden></div></div>
 <details id="log"><summary id="logSummary">Messages</summary><div id="logList"></div></details>
@@ -207,7 +213,12 @@ if (sceneName === '@local') {
   const cfgResponse = await fetch(`./scenes/${sceneName}.json`);
   if (cfgResponse.ok) cfg = await cfgResponse.json();
 }
+// Recorded cases ("cases" in the scene's .json): the scene has @@tokens@@ that one case fills in; ?case=N picks it.
+const caseIndex = cfg.cases ? Math.min(cfg.cases.length - 1, Math.max(0, Number(params.get('case')) || 0)) : -1;
+const theCase = cfg.cases?.[caseIndex];
+if (theCase) sceneText = sceneText.replace(/@@(\w+)@@/g, (_, key) => theCase.values[key] ?? '');
 const pullStiffness = Number(params.get('k') ?? cfg.pullStiffness ?? 500);
+if (cfg.drag === false) document.getElementById('hint').innerText = 'drag the background to orbit';
 document.getElementById('title').innerText = cfg.title ?? title;
 
 // --- adapting a desktop scene to this build ------------------------------------
@@ -325,8 +336,8 @@ if (!cfg.up) {
 // Files the scene names (meshes) go into the module's in-memory file system, at the path the scene uses.
 const sofaShare = 'https://raw.githubusercontent.com/sofa-framework/sofa/master/share/';
 const missing = [];
-for (const e of doc.querySelectorAll('[filename]')) {
-  const path = e.getAttribute('filename');
+for (const e of doc.querySelectorAll('[filename], [sparFile]')) {
+  const path = e.getAttribute('filename') ?? e.getAttribute('sparFile');
   let bytes = provided.get(baseName(path));
   if (!bytes && sceneName !== '@local') {
     const response = await fetch(`./scenes/${path}`);
@@ -349,6 +360,10 @@ if (missing.length) fail(`The scene loads ${missing.length === 1 ? 'a file that 
 // --- simulation -----------------------------------------------------------
 const rc = sofa.ccall('sim_load', 'number', ['string', 'number'], [xml, pullStiffness]);
 if (rc) fail(rc === 1 ? 'SOFA could not build the scene from this file.' : `sim_load failed with code ${rc}.`);
+// Step rules ("stepRules" in the scene's .json) stand in for small Python controllers: before each step, to = scale * from + add.
+for (const r of cfg.stepRules ?? [])
+  if (sofa.ccall('sim_add_step_rule', 'number', ['string', 'string', 'string', 'string', 'number', 'number'], [...r.to, ...r.from, r.scale ?? 1, r.add ?? 0]))
+    addMessage('error', `A step rule of this scene could not be set up (${r.to.join('.')} from ${r.from.join('.')}); the scene will not behave as intended.`);
 const heapFloats = (ptr, n) => sofa.HEAPF32.subarray(ptr >> 2, (ptr >> 2) + n);   // re-read each frame: wasm memory can grow
 // Bodies: the deformable volumes the mouse can grab, each with a copy of its node positions.
 const bodies = Array.from({ length: sofa._sim_num_bodies() }, (_, b) => {
@@ -555,7 +570,8 @@ function buildMesh({ n: nVerts, faces, verts, tris, color }) {
   const material = new THREE.MeshPhysicalMaterial({ roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.5,
     sheen: 0.4, sheenColor: 0xffe2c4, side: THREE.DoubleSide,
     color: color ? new THREE.Color().setRGB(color[0], color[1], color[2], THREE.SRGBColorSpace) : new THREE.Color(cfg.color ?? '#e9965a') });
-  if (color && color[3] < 1) { material.transparent = true; material.opacity = color[3]; }
+  const opacity = color && color[3] < 1 ? color[3] : cfg.opacity ?? 1;
+  if (opacity < 1) { material.transparent = true; material.opacity = opacity; material.depthWrite = false; }
   const mesh = new THREE.Mesh(geometry, material);
   mesh.castShadow = mesh.receiveShadow = true;
   return { mesh, update };
@@ -672,7 +688,8 @@ const place = (s, u, f) => center.clone().addScaledVector(side, s * radius).addS
 const camera = new THREE.PerspectiveCamera(38, 1, radius / 100, radius * 100);
 camera.up.copy(up);
 // cfg.camera: direction from the body to the camera, in scene coordinates
-const viewDir = cfg.camera ? new THREE.Vector3(...cfg.camera).normalize()
+const cameraFrom = theCase?.camera ?? cfg.camera;                   // a case may bring its own view
+const viewDir = cameraFrom ? new THREE.Vector3(...cameraFrom).normalize()
                            : place(0.55, 0.45, 1).sub(center).normalize();
 camera.position.copy(center).addScaledVector(viewDir, radius * 4);
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -717,6 +734,52 @@ function updateCables() {
   cableAttr.array.set(sofa.HEAPF32.subarray(p, p + 6 * nCableSegments)); cableAttr.needsUpdate = true;
 }
 
+// Markers ("markers" in the scene's .json): points shown on top of the scene. Each is a data field
+// read every frame (all its x y z triples), or a fixed point of the current case; "arrowData" names a
+// force field drawn as an arrow ending at the point.
+const readTriples = (path, data) => {
+  const v = sofa.ccall('sim_get_data', 'string', ['string', 'string'], [path, data]).trim().split(/\s+/).map(Number), out = [];
+  for (let i = 0; i + 2 < v.length; i += 3) if ([v[i], v[i+1], v[i+2]].every(Number.isFinite)) out.push(new THREE.Vector3(v[i], v[i+1], v[i+2]));
+  return out;
+};
+const markers = (cfg.markers ?? []).map((m) => {
+  const material = new THREE.MeshBasicMaterial({ color: m.color, depthTest: false, transparent: true });
+  const geometry = new THREE.SphereGeometry(radius * (m.size ?? 0.03), 16, 12);
+  const group = new THREE.Group(); scene.add(group);
+  const length = radius * 0.4;
+  const arrow = m.arrowData ? new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(), length, m.color, length * 0.3, length * 0.16) : null;
+  if (arrow) { for (const part of [arrow.line, arrow.cone]) { part.material.depthTest = false; part.material.transparent = true; part.renderOrder = 4; } scene.add(arrow); }
+  const fixed = m.case ? [new THREE.Vector3(...theCase[m.case])] : null;
+  const marker = { points: [], arrow, update() {
+    const now = fixed ?? readTriples(m.path, m.data);
+    while (group.children.length < now.length) { const dot = new THREE.Mesh(geometry, material); dot.renderOrder = 4; group.add(dot); }
+    group.children.forEach((dot, i) => { dot.visible = i < now.length; if (dot.visible) dot.position.copy(now[i]); });
+    marker.points = now;
+    if (arrow) {
+      const force = readTriples(m.path, m.arrowData)[0];
+      arrow.visible = now.length > 0 && !!force && force.lengthSq() > 0;
+      if (arrow.visible) { force.normalize(); arrow.setDirection(force); arrow.position.copy(now[0]).addScaledVector(force, -length); }
+    }
+  } };
+  document.getElementById('legend').append(el('div', {}, el('i', { style: `background:${m.color}` }), m.label));
+  return marker;
+});
+const distanceLine = cfg.distance ? document.getElementById('legend').appendChild(el('div', {})) : null;
+function updateMarkers() {
+  for (const marker of markers) marker.update();
+  if (!distanceLine) return;
+  const a = markers[cfg.distance.from].points[0], b = markers[cfg.distance.to].points[0];
+  distanceLine.innerText = `${cfg.distance.label}: ${a && b ? a.distanceTo(b).toFixed(2) + ' mm' : 'not available'}`;
+}
+if (cfg.cases) {
+  const row = document.getElementById('cases');
+  row.append('case: ');
+  cfg.cases.forEach((c, i) => {
+    if (i) row.append(' \u00b7 ');
+    row.append(el('a', { href: `?scene=${sceneName}&case=${i}`, className: i === caseIndex ? 'current' : '' }, c.label));
+  });
+}
+
 const grab = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.02, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
 const rope = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
   new THREE.LineBasicMaterial({ color: 0xffffff }));
@@ -742,7 +805,7 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
   setRay(e);
   for (const mesh of meshes) mesh.geometry.computeBoundingSphere();
   const hit = raycaster.intersectObjects(meshes)[0];
-  if (!hit || !bodies.length) return;
+  if (!hit || !bodies.length || cfg.drag === false) return;
   // grab the simulation node nearest to the hit point, in whichever body it is
   const v = new THREE.Vector3(); let best = Infinity;
   bodies.forEach(({ n }, b) => {
@@ -795,7 +858,8 @@ const playButton = document.getElementById('play'), stepButton = document.getEle
 const setPlaying = (p) => { playing = p; playButton.innerText = p ? 'Pause' : 'Play'; stepButton.disabled = p; };
 playButton.onclick = () => setPlaying(!playing);
 stepButton.onclick = () => { stepOnce = true; };
-document.getElementById('reset').onclick = () => { endDrag(); sofa._sim_reset(); };
+// A case scene is reloaded instead: its sliding-force component keeps its place on the surface through SOFA's reset.
+document.getElementById('reset').onclick = () => { if (theCase) location.reload(); else { endDrag(); sofa._sim_reset(); } };
 addEventListener('keydown', (e) => {
   if (e.code !== 'Space' || ['INPUT', 'BUTTON', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
   e.preventDefault(); setPlaying(!playing);
@@ -803,7 +867,7 @@ addEventListener('keydown', (e) => {
 setPlaying(true);
 
 // --- main loop: one SOFA step per frame while playing ------------------------
-let stepMs = 0, frames = 0;
+let stepMs = 0, frames = 0, stepsDone = 0;
 let crashed = false;
 function frame() {
   if (dragged >= 0) sofa._sim_pull(draggedBody, dragged, target.x, target.y, target.z);
@@ -817,11 +881,13 @@ function frame() {
       logBox.open = true;
     }
     stepMs += (performance.now() - t0 - stepMs) * 0.05;
+    if (++stepsDone === theCase?.steps) setPlaying(false);   // the length of the recorded run; Play continues
   }
   bodies.forEach((body, b) => body.nodes.set(heapFloats(sofa._sim_body_positions(b), 3 * body.n)));
   drawables.forEach((d, i) => { d.verts.set(heapFloats(sofa._sim_drawable_positions(i), 3 * d.n)); drawn[i].update(); });
   updateDebug();
   updateCables();
+  updateMarkers();
   if (dragged >= 0) {
     grab.position.copy(target);
     rope.geometry.setFromPoints([target, nodeAt(dragged)]);
@@ -829,13 +895,14 @@ function frame() {
   if (frames % 30 === 15) { refreshSelection(); sliderSync.forEach((sync) => sync()); }
   if (frames % 6 === 0) clock.innerText = `t = ${sofa._sim_time().toFixed(2)} s`;
   if (++frames % 20 === 0)
-    status.innerText = `${nPoints} simulation nodes, ${nFaces} drawn triangles, ${stepMs.toFixed(1)} ms per step`;
+    status.innerText = `${nPoints} simulation nodes, ${nFaces} drawn triangles, ${stepMs.toFixed(1)} ms per step`
+      + (theCase?.steps ? `, step ${stepsDone}${stepsDone <= theCase.steps ? ' of ' + theCase.steps : ''}` : '');
   controls.update();
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
 // for debugging from the console
-window.sofaDemo = { sofa, xml, bodies, drawables, meshes, nodes: bodies[0]?.nodes, nodeAt: (i, v, b = 0) => nodeAt(i, v, b), camera, body,
+window.sofaDemo = { sofa, xml, bodies, drawables, meshes, markers, scene, nodes: bodies[0]?.nodes, nodeAt: (i, v, b = 0) => nodeAt(i, v, b), camera, body,
   get dragged() { return dragged; }, get draggedBody() { return draggedBody; } };
 requestAnimationFrame(frame);
 </script>
