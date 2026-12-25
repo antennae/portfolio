@@ -25,6 +25,11 @@
   #dropHint { position: fixed; inset: 0; display: none; place-items: center; background: #1b1d22cc; z-index: 20; pointer-events: none; }
   #dropHint div { border: 2px dashed #9ec1ff; border-radius: 10px; padding: 28px 36px; font-size: 16px; color: #fff; }
   @media (max-width: 700px) { #log { top: 96px; } }
+  #flags { background: #14161ad9; border: 1px solid #343944; border-radius: 6px; padding: 4px 10px; justify-self: start; }
+  #flags summary { cursor: pointer; user-select: none; }
+  #panel .flagGroup { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; padding: 3px 0; }
+  #panel .flagGroup > span { width: 5.5em; opacity: .6; }
+  #panel .flagGroup label { display: inline-flex; gap: 4px; align-items: center; grid-template-columns: none; }
   #controls { display: flex; gap: 6px; align-items: center; }
   #controls button { background: #2a2e38; color: inherit; border: 1px solid #444a58; border-radius: 4px; padding: 3px 12px;
                      font: inherit; cursor: pointer; min-width: 4.5em; }
@@ -86,6 +91,7 @@
 </details></div>
 <div id="menu"></div>
 <div id="panel">
+  <details id="flags"><summary>Display flags</summary><div id="flagList"></div></details>
   <div id="controls"><button id="play" title="Space">Pause</button><button id="step" title="One time step">Step</button><button id="reset" title="Back to the initial state">Reset</button>
     <span id="clock"></span></div>
   <div id="sliders"></div>
@@ -616,10 +622,14 @@ function updateDebug(withBounds = false) {
   }
   return total + nSpheres;
 }
+// Display flags, in the order of the module's table (drawtool.cpp) and grouped as in runSofa's window.
+const flagNames = ['Visual Models', 'Behavior Models', 'Force Fields', 'Interactions', 'Collision Models', 'Bounding Trees',
+                   'Detection Outputs', 'Visual Mappings', 'Mechanical Mappings', 'Wire Frame', 'Normals'];
+const flagGroups = { Visual: [0], Behavior: [1, 2, 3], Collision: [4, 5, 6], Mapping: [7, 8], Options: [9, 10] };
 // A scene with no visual model and display flags that show nothing would be a
 // blank page (as it is a blank window in runSofa): then show the models themselves.
 if (updateDebug(true) === 0 && !drawables.length) {
-  sofa.ccall('sim_set_display_flags', null, ['string'], ['showBehaviorModels showForceFields showCollisionModels showMappings']);
+  for (const flag of ['Behavior Models', 'Force Fields', 'Collision Models', 'Visual Mappings']) sofa._sim_set_display_flag(flagNames.indexOf(flag), 1);
   if (updateDebug(true) === 0) fail('SOFA built this scene, but nothing in it draws anything: there is no visual model, no body, and no component that shows itself.');
   addMessage('warning', 'The scene has no visual model and its display flags show nothing, so behaviour models, force fields, collision models and mappings were switched on.');
 }
@@ -746,6 +756,27 @@ const endDrag = () => {
 };
 renderer.domElement.addEventListener('pointerup', endDrag);
 renderer.domElement.addEventListener('pointercancel', endDrag);
+
+// --- display flags panel ------------------------------------------------------
+// What SOFA draws: the flags of the scene's root VisualStyle, as in runSofa's Display Flags window.
+const flagBoxes = [];
+for (const [group, indices] of Object.entries(flagGroups)) {
+  const row = el('div', { className: 'flagGroup' }, el('span', { className: 'dim' }, group));
+  for (const i of indices) {
+    const box = el('input', { type: 'checkbox' });
+    box.onchange = () => { sofa._sim_set_display_flag(i, box.checked ? 1 : 0); applyFlags(); };
+    flagBoxes[i] = box;
+    row.append(el('label', {}, box, ' ' + flagNames[i]));
+  }
+  document.getElementById('flagList').append(row);
+}
+// The page's own surfaces are the scene's visual models: they follow "Visual Models" and "Wire Frame".
+function applyFlags() {
+  const mask = sofa._sim_display_flags();
+  flagBoxes.forEach((box, i) => { box.checked = !!(mask & (1 << i)); });
+  for (const mesh of meshes) { mesh.visible = !!(mask & 1); mesh.material.wireframe = !!(mask & (1 << 9)); }
+}
+applyFlags();
 
 // --- play / pause / step / reset --------------------------------------------
 let playing = true, stepOnce = false;
