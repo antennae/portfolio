@@ -264,130 +264,37 @@
         .pf-schematic .count { color: var(--dim); font-weight: 700; }
 
         /* ========= CASES ========= */
-        .pf-cases { border-bottom: 1px solid var(--border); }
-        .pf-case {
-            display: block;
-            padding: 38px 0;
-            border-bottom: 1px solid var(--border);
-            text-decoration: none;
-            color: var(--ink);
-            transition: background 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+        .pf-cases { border-bottom: 1px solid var(--border); padding: 32px 0 36px; }
+        .pf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 28px; }
+        .pf-card { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); min-width: 0; }
+        .pf-card .images {
+            display: grid; grid-template-columns: 1fr; gap: 6px;
+            aspect-ratio: 2 / 1; margin-bottom: 14px;
         }
-        .pf-case:last-child { border-bottom: none; }
-        .pf-case:hover { background: #fff; }
-        .pf-case .container {
-            display: grid;
-            grid-template-columns: 52px 260px 1fr;
-            gap: 32px;
-            align-items: stretch;
-        }
-
-        .pf-case .idx {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            font-weight: 500;
-            color: var(--dim);
-            letter-spacing: 0.04em;
-            padding-top: 4px;
-        }
-        .pf-case .meta { min-width: 0; }
-        .pf-case .lab {
-            display: block;
-            font-size: 10px; font-weight: 700;
+        .pf-card .images.dual { grid-template-columns: 1fr 1fr; }
+        .pf-card .image { position: relative; background: #fff; border: 1px solid var(--border); overflow: hidden; min-width: 0; min-height: 0; transition: border-color 0.2s; }
+        .pf-card .image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .pf-card .images.cover img { object-fit: cover; }
+        .pf-card:hover .image { border-color: var(--ink); }
+        .pf-card:hover .image img { transform: scale(1.03); }
+        .pf-card .lab {
+            display: block; font-size: 10px; font-weight: 700;
             letter-spacing: 0.16em; text-transform: uppercase;
-            color: var(--oxide);
-            margin-bottom: 12px;
+            color: var(--oxide); margin-bottom: 8px;
         }
-        .pf-case .title {
-            font-size: 19px; font-weight: 700;
-            letter-spacing: -0.4px; line-height: 1.35;
-            color: var(--ink);
-            margin: 0 0 14px;
-            font-family: 'Newsreader', serif;
+        .pf-card .title {
+            font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700;
+            letter-spacing: -0.4px; line-height: 1.3; color: var(--ink); margin: 0 0 8px;
         }
-        .pf-case .tags { display: flex; flex-wrap: wrap; gap: 5px; }
-        .pf-case .tags span {
-            font-size: 10px; font-weight: 600;
-            letter-spacing: 0.06em; text-transform: uppercase;
-            color: var(--ink);
-            background: var(--paper-dark);
-            border: 1px solid var(--border);
-            padding: 3px 8px;
+        .pf-card:hover .title { color: var(--oxide); }
+        .pf-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+        .pf-more {
+            display: block; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+            text-align: right; text-decoration: none; color: var(--ink);
+            font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
         }
-
-        .pf-case .body { display: flex; flex-direction: column; gap: 22px; min-width: 0; justify-content: space-between; }
-        .pf-case .images {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 8px;
-            aspect-ratio: 16 / 9;
-            position: relative;
-        }
-        .pf-case .images.dual { grid-template-columns: 1fr 1fr; }
-        .pf-case .image {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            background: #fff;
-            border: 1px solid var(--border);
-            overflow: hidden;
-        }
-        .pf-case .image img {
-            width: 100%; height: 100%;
-            object-fit: contain;
-            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-        .pf-case:hover .image img { transform: scale(1.03); }
-        .pf-case .overlay {
-            position: absolute; inset: 0;
-            background: rgba(28, 28, 26, 0.72);
-            display: flex; align-items: center; justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-        .pf-case:hover .overlay { opacity: 1; }
-        .pf-case .overlay span {
-            color: #fff;
-            font-size: 11px; font-weight: 700;
-            letter-spacing: 0.16em; text-transform: uppercase;
-            display: inline-flex; align-items: center; gap: 8px;
-            border: 1px solid #fff;
-            padding: 8px 14px;
-        }
-        .pf-case .pmr {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-            padding-top: 4px;
-        }
-        .pf-case .pmr.one { grid-template-columns: 1fr; }
-        .pf-case .pmr.one p { font-size: 14px; }
-        .pf-case .pmr .k {
-            display: block;
-            font-size: 10px; font-weight: 700;
-            letter-spacing: 0.14em; text-transform: uppercase;
-            color: var(--blue);
-            margin-bottom: 8px;
-        }
-        .pf-case .pmr p {
-            margin: 0; font-size: 12.5px;
-            color: var(--dim); line-height: 1.65;
-        }
-
-        .pf-archive-link {
-            padding: 32px 0;
-            text-align: center;
-            border-bottom: 1px solid var(--border);
-            font-size: 12px;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--ink);
-            background: var(--paper);
-            display: block;
-            text-decoration: none;
-            transition: background 0.2s, color 0.2s;
-        }
-        .pf-archive-link:hover { background: var(--paper-dark); color: var(--oxide); }
-        .pf-archive-link b { color: var(--oxide); margin-right: 6px; font-family: 'JetBrains Mono', monospace; }
+        .pf-more:hover { color: var(--oxide); }
+        .pf-more i { font-size: 10px; margin-left: 6px; color: var(--oxide); }
 
         /* ========= CAPABILITIES ========= */
         .pf-capabilities {
@@ -605,7 +512,7 @@
             .pf-hero { padding: 80px 0 64px; }
             .pf-hero .container { grid-template-columns: 1fr; gap: 48px; }
             .pf-hero-figure { max-width: 560px; }
-            .pf-case .container { grid-template-columns: 44px 220px 1fr; gap: 24px; }
+            .pf-grid { grid-template-columns: repeat(2, 1fr); }
             .pf-avail .container { grid-template-columns: 1fr; gap: 32px; }
             .pf-avail .actions { flex-direction: row; flex-wrap: wrap; }
         }
@@ -626,13 +533,8 @@
             .pf-schematic .container { gap: 14px; }
             .pf-schematic .num { font-size: 22px; }
 
-            .pf-case { padding: 28px 0; }
-            .pf-case .container { grid-template-columns: 1fr; gap: 16px; }
-            .pf-case .idx { display: none; }
-            .pf-case .images.dual { grid-template-columns: 1fr; }
-            .pf-case .pmr { grid-template-columns: 1fr; gap: 16px; }
-
-            .pf-archive-link { padding: 24px 0; font-size: 11px; }
+            .pf-cases { padding: 28px 0 32px; }
+            .pf-grid { grid-template-columns: 1fr; gap: 32px; }
 
             .pf-capabilities { padding: 32px 0; }
             .pf-capabilities .container { grid-template-columns: 1fr; gap: 20px; }
@@ -653,7 +555,6 @@
             .pf-hero { padding: 56px 0 40px; }
             h1.pf-headline { font-size: 40px; }
             .pf-shell { font-size: 11px; }
-            .pf-case { padding: 24px 0; }
         }
     </style>
 </head>
@@ -720,176 +621,78 @@
                 <span class="num">01</span>
                 <span class="title">Selected Work</span>
                 <span class="rule" aria-hidden="true"></span>
-                <span class="count">05 ITEMS · +7 IN ARCHIVE</span>
+                <span class="count">06 ITEMS · +7 IN ARCHIVE</span>
             </div>
         </div>
 
         <!-- CASES -->
         <section class="pf-cases">
+            <div class="container pf-grid">
 
-            <!-- 01 -->
-            <a href="pages/prostate_phantom.html" class="pf-case">
-                <div class="container">
-                <span class="idx">01</span>
-                <div class="meta">
+                <!-- 01 -->
+                <a href="pages/prostate_phantom.html" class="pf-card">
+                    <div class="images">
+                        <div class="image"><img loading="lazy" decoding="async" src="images/prostate_phantom_compare.svg" alt="Pneumatic multi-chamber prostate phantom: simulated vs physical vs 3D-reconstructed shape"></div>
+                    </div>
                     <span class="lab">PhD · IROS 2025</span>
                     <h3 class="title">Active Prostate Phantom with Multiple Chambers</h3>
-                    <div class="tags">
-                        <span>IROS</span><span>SOFA</span><span>FEM</span><span>Sensing</span><span>VAE</span>
-                    </div>
-                </div>
-                <div class="body">
-                    <div class="images">
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/prostate_phantom_compare.svg" alt="Pneumatic multi-chamber prostate phantom: simulated vs physical vs 3D-reconstructed shape">
-                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="pmr one">
-                        <p>Pneumatic multi-chamber prostate phantom with a real-time FEM model, controlling volume to within 1.41%.</p>
-                    </div>
-                </div>
-                </div>
-            </a>
+                    <p>Pneumatic multi-chamber prostate phantom with a real-time FEM model, controlling volume to within 1.41%.</p>
+                </a>
 
-            <!-- 02 -->
-            <a href="pages/multi-tap.html" class="pf-case">
-                <div class="container">
-                <span class="idx">02</span>
-                <div class="meta">
-                    <span class="lab">MSc · IEEE RA-L 2024</span>
-                    <h3 class="title">Model-based Force Estimation</h3>
-                    <div class="tags">
-                        <span>FEM</span><span>Sensing</span><span>Neural networks</span><span>ROS</span>
+                <!-- 02 -->
+                <a href="pages/localization.html" class="pf-card">
+                    <div class="images dual">
+                        <div class="image"><img loading="lazy" decoding="async" src="images/localization_case_overlay.png" alt="Hardware phantom with FEM silhouette overlay and estimated contact location"></div>
+                        <div class="image"><img loading="lazy" decoding="async" src="images/localization_case_3d.png" alt="3D FEM simulation with estimated force vector and mesh deformation"></div>
                     </div>
-                </div>
-                <div class="body">
-                    <div class="images">
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/real_and_sim.png" alt="Soft robotic finger: real bending pose alongside the matching FEM simulation">
-                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="pmr one">
-                        <p>Soft-finger sensing from multi-tap resistive sensors: neural-network shape estimation (~3% error) and model-based force estimation (~11%, 0–5 N).</p>
-                    </div>
-                </div>
-                </div>
-            </a>
-
-            <!-- 03 -->
-            <a href="pages/localization.html" class="pf-case">
-                <div class="container">
-                <span class="idx">03</span>
-                <div class="meta">
                     <span class="lab">PhD · Under Review, IEEE T-RO</span>
                     <h3 class="title">Contact Reconstruction from Sparse Sensors</h3>
-                    <div class="tags">
-                        <span>Inverse FEM</span><span>SOFA</span><span>C++</span><span>PyTorch</span><span>Sim-to-Real</span>
-                    </div>
-                </div>
-                <div class="body">
-                    <div class="images dual">
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/localization_case_overlay.png" alt="Hardware phantom with FEM silhouette overlay and estimated contact location">
-                        </div>
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/localization_case_3d.png" alt="3D FEM simulation with estimated force vector and mesh deformation">
-                        </div>
-                        <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                    </div>
-                    <div class="pmr one">
-                        <p>Telling <i>where</i> and <i>how hard</i> a soft body is touched, from only a few sensors, combining an FEM solver with a learned initialization.</p>
-                    </div>
-                </div>
-                </div>
-            </a>
+                    <p>Telling <i>where</i> and <i>how hard</i> a soft body is touched, from only a few sensors, combining an FEM solver with a learned initialization.</p>
+                </a>
 
-            <!-- 04 -->
-            <a href="pages/mor.html" class="pf-case">
-                <div class="container">
-                <span class="idx">04</span>
-                <div class="meta">
+                <!-- 03 -->
+                <a href="pages/mor.html" class="pf-card">
+                    <div class="images">
+                        <div class="image"><img loading="lazy" decoding="async" src="images/mor_reduced_mesh.png" alt="Six simulated soft robots, top row deformed, bottom row with the few elements kept by the reduced model highlighted in green"></div>
+                    </div>
                     <span class="lab">PhD · Under Review, T-SRO</span>
                     <h3 class="title">Nonlinear Model Order Reduction for Soft Robots</h3>
-                    <div class="tags">
-                        <span>Model Reduction</span><span>FEM</span><span>SOFA</span><span>C++</span><span>Machine Learning</span>
-                    </div>
-                </div>
-                <div class="body">
-                    <div class="images">
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/mor_reduced_mesh.png" alt="Six simulated soft robots, top row deformed, bottom row with the few elements kept by the reduced model highlighted in green">
-                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="pmr one">
-                        <p>Simulating soft robots fast enough for control under large deformation, with a data-driven reduced model.</p>
-                    </div>
-                </div>
-                </div>
-            </a>
+                    <p>Simulating soft robots fast enough for control under large deformation, with a data-driven reduced model.</p>
+                </a>
 
-            <!-- 05 -->
-            <a href="pages/sofa_mcp.html" class="pf-case">
-                <div class="container">
-                <span class="idx">05</span>
-                <div class="meta">
+                <!-- 04 -->
+                <a href="pages/multi-tap.html" class="pf-card">
+                    <div class="images">
+                        <div class="image"><img loading="lazy" decoding="async" src="images/real_and_sim.png" alt="Soft robotic finger: real bending pose alongside the matching FEM simulation"></div>
+                    </div>
+                    <span class="lab">MSc · IEEE RA-L 2024</span>
+                    <h3 class="title">Model-based Force Estimation</h3>
+                    <p>Soft-finger sensing from multi-tap resistive sensors: neural-network shape estimation (~3% error) and model-based force estimation (~11%, 0–5 N).</p>
+                </a>
+
+                <!-- 05 -->
+                <a href="pages/sofa_mcp.html" class="pf-card">
+                    <div class="images">
+                        <div class="image"><img loading="lazy" decoding="async" src="images/sofa_mcp_card.png" alt="One-sentence prompt, the validate and render tool calls, and the resulting three cable-actuated legs bending"></div>
+                    </div>
                     <span class="lab">Open Source · 2026</span>
                     <h3 class="title">SOFA MCP Server</h3>
-                    <div class="tags">
-                        <span>MCP</span><span>FastMCP</span><span>SOFA</span><span>LLM Agents</span><span>Python</span>
-                    </div>
-                </div>
-                <div class="body">
-                    <div class="images dual">
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/sofa_mcp_trace.svg" alt="Agent trace: a one-sentence prompt, then six tool calls from component search to validation to a rendered snapshot">
-                        </div>
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/sofa_mcp_tri_leg.png" alt="Result of step 6: three cable-actuated legs bending, rendered after 150 steps">
-                        </div>
-                        <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                    </div>
-                    <div class="pmr one">
-                        <p>MCP server that lets an LLM agent author, validate, run and debug SOFA scenes. In daily use in my own simulation work.</p>
-                    </div>
-                </div>
-                </div>
-            </a>
+                    <p>MCP server that lets an LLM agent author, validate, run and debug SOFA scenes. In daily use in my own simulation work.</p>
+                </a>
 
-            <!-- Haptic DRE: removed from index, kept in archive
-            
-            <a href="pages/haptic_dre.html" class="pf-case">
-                <div class="container">
-                <span class="idx">05</span>
-                <div class="meta">
-                    <span class="lab">PhD · EuroHaptics 2024</span>
-                    <h3 class="title">Haptic Feedback for DRE Training</h3>
-                    <div class="tags">
-                        <span>Haptics</span><span>SOFA</span><span>FEM</span><span>AR</span>
+                <!-- 06 -->
+                <a href="sofa-demo/index.html" class="pf-card">
+                    <div class="images cover">
+                        <div class="image"><img loading="lazy" decoding="async" src="images/sofa_demo_card.png" alt="A soft diamond robot simulated by SOFA inside a browser tab, with cable sliders and the scene graph"></div>
                     </div>
-                </div>
-                <div class="body">
-                    <div class="images">
-                        <div class="image">
-                            <img loading="lazy" decoding="async" src="images/haptic_dre_in_touch.png" alt="High-fidelity rendering of the digital rectal examination simulation environment">
-                            <span class="overlay"><span>View Project <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:9px"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="pmr">
-                        <div><span class="k">Problem</span><p>Clinicians need realistic haptic feedback to train for digital rectal examination — without patients.</p></div>
-                        <div><span class="k">Method</span><p>FEM-based tissue simulation in SOFA, coupled to a wearable haptic glove via real-time force rendering pipeline.</p></div>
-                        <div><span class="k">Result</span><p>Validated simulation pipeline with measurable haptic fidelity. Foundational work for the physical phantom.</p></div>
-                    </div>
-                </div>
-                </div>
-            </a>
-            -->
+                    <span class="lab">Open Source · 2026</span>
+                    <h3 class="title">SOFA in the Browser</h3>
+                    <p>A soft robot simulated live in your browser tab. Pull its cables or drag the body.</p>
+                </a>
 
+            </div>
+            <div class="container"><a href="archive.html" class="pf-more">Full Archive — 7 more projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
         </section>
-
-        <a href="archive.html" class="pf-archive-link"><span class="container"><b>⌫</b> Full Archive — 7 more projects →</span></a>
 
         <!-- SECTION HEADER · 02 -->
         <div class="pf-schematic" id="capabilities">
