@@ -776,18 +776,26 @@ function updateCables() {
 }
 
 // Text pinned to points of the 3D view, moved after every render.
-const pinned = [];                             // { element, point }
-const pin = (text, point) => { const p = { element: el('div', { className: 'pinned' }, text), point }; document.body.append(p.element); pinned.push(p); return p; };
+const pinned = [];                             // { element, point, clear }: clear = stay below the top bar and the closed "Simulation details"
+const pin = (text, point, clear = false) => { const p = { element: el('div', { className: 'pinned' }, text), point, clear }; document.body.append(p.element); pinned.push(p); return p; };
 const projected = new THREE.Vector3();
 function updatePinned() {
-  for (const { element, point } of pinned) {
+  for (const { element, point, clear } of pinned) {
     projected.copy(point).project(camera);
-    element.style.transform = `translate(${(projected.x + 1) / 2 * innerWidth}px, ${(1 - projected.y) / 2 * innerHeight}px) translate(-50%, -50%)`;
+    const x = (projected.x + 1) / 2 * innerWidth;
+    let y = (1 - projected.y) / 2 * innerHeight;
+    if (clear) {
+      const graph = document.getElementById('graph'), box = graph.getBoundingClientRect();
+      const under = !graph.querySelector('details').open && x + element.offsetWidth / 2 > box.left - 8;
+      const limit = under ? box.bottom : document.getElementById('top').offsetHeight;
+      y = Math.max(y, limit + 8 + element.offsetHeight / 2);
+    }
+    element.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
   }
 }
 // Shown above the object until it is pulled for the first time.
 let pullHint = bodies.length && cfg.drag !== false
-  ? pin(`Pull the ${cfg.noun ?? 'object'} with your mouse`, center.clone().addScaledVector(up, bounds.getSize(new THREE.Vector3()).dot(up) / 2 + radius * 0.2)) : null;
+  ? pin(`Pull the ${cfg.noun ?? 'object'} with your mouse`, center.clone().addScaledVector(up, bounds.getSize(new THREE.Vector3()).dot(up) / 2 + radius * 0.2), true) : null;
 
 // Markers ("markers" in the scene's .json): points shown on top of the scene. Each is a data field
 // read every frame (all its x y z triples), or a fixed point of the current case; "arrowData" names a
