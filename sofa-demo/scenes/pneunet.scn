@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!-- PneuNet finger: the SoftRobots tutorial scene
+     examples/tutorials/PneunetGripper/details/step6-pneumaticActuatorAndPythonScriptController.py
+     written as XML. Air pressure in the chambers bends the finger away from its stiff bottom layer.
+     The Python key controller is replaced by a slider on the cavity pressure. -->
+<Node name="root" dt="0.01" gravity="-9810 0 0">
+  <FreeMotionAnimationLoop/>
+  <BlockGaussSeidelConstraintSolver tolerance="1e-7" maxIterations="1000"/>
+  <Node name="Finger">
+    <EulerImplicitSolver rayleighStiffness="0.1" rayleighMass="0.1"/>
+    <SparseLDLSolver template="CompressedRowSparseMatrixd"/>
+    <MeshVTKLoader name="loader" filename="pneunet.vtk"/>
+    <MeshTopology src="@loader" name="container"/>
+    <MechanicalObject name="tetras" template="Vec3"/>
+    <TetrahedronFEMForceField template="Vec3" name="FEM" method="large" poissonRatio="0.3" youngModulus="500"/>
+    <UniformMass totalMass="0.04"/>
+    <BoxROI name="boxROISubTopo" box="-100 22.5 -8 -19 28 8" strict="false"/>
+    <BoxROI name="boxROI" box="-10 0 -20 0 30 20"/>
+    <RestShapeSpringsForceField name="fixed" points="@boxROI.indices" stiffness="1e12" angularStiffness="1e12"/>
+    <GenericConstraintCorrection/>
+    <!-- the stiffer, inextensible layer that makes the finger bend -->
+    <Node name="SubTopology">
+      <MeshTopology name="container" position="@../loader.position" tetrahedra="@../boxROISubTopo.tetrahedraInROI"/>
+      <TetrahedronFEMForceField template="Vec3" name="FEM" method="large" poissonRatio="0.3" youngModulus="1500"/>
+    </Node>
+    <Node name="Cavity">
+      <MeshSTLLoader name="cavityLoader" filename="pneunet_cavity.stl"/>
+      <MeshTopology src="@cavityLoader" name="cavityMesh"/>
+      <MechanicalObject name="cavity"/>
+      <SurfacePressureConstraint name="SurfacePressureConstraint" template="Vec3" value="0" triangles="@cavityMesh.triangles" valueType="pressure"/>
+      <BarycentricMapping name="mapping" mapForces="false" mapMasses="false"/>
+    </Node>
+    <!-- Visual model: pneunetCut.stl, as in step 7 of the tutorial -->
+    <Node name="visu">
+      <MeshSTLLoader name="loader" filename="pneunet_visual.stl"/>
+      <MeshTopology src="@loader"/>
+      <MechanicalObject template="Vec3" tags="webVisual"/>
+      <BarycentricMapping isMechanical="false"/>
+    </Node>
+  </Node>
+</Node>
