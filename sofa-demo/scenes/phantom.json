@@ -1,0 +1,13 @@
+{
+  "title": "Active prostate phantom, three air chambers",
+  "up": "z",
+  "camera": [-0.5, 1.5, 0.5],
+  "smooth": true,
+  "color": "#d9a08c",
+  "pullStiffness": 5000000000,
+  "sliders": [
+    { "label": "Chamber 1 pressure", "path": "solver_node/volume_node/chamber_0/pressure", "data": "value", "min": 0, "max": 2000000, "step": 20000, "value": 0 },
+    { "label": "Chamber 2 pressure", "path": "solver_node/volume_node/chamber_1/pressure", "data": "value", "min": 0, "max": 2000000, "step": 20000, "value": 0 },
+    { "label": "Chamber 3 pressure", "path": "solver_node/volume_node/chamber_2/pressure", "data": "value", "min": 0, "max": 2000000, "step": 20000, "value": 0 }
+  ]
+}

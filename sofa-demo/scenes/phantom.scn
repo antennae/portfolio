@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!-- Active prostate phantom with three air chambers.
+     The forward "base" scene of the prostate-biobot project (scene/scene.py, built by
+     set_up_scene + add_prostate_model + add_chambers with inverse=False), written as XML.
+     The ROS and controller parts are replaced by one slider per chamber pressure. -->
+<Node name="root" dt="0.01" gravity="0 -9.81 0">
+  <VisualStyle displayFlags="showVisualModels hideBehaviorModels hideForceFields hideCollisionModels"/>
+  <FreeMotionAnimationLoop name="AnimationLoop" parallelCollisionDetectionAndFreeMotion="false" parallelODESolving="false"/>
+  <NNCGConstraintSolver name="ConstraintSolver" tolerance="1e-3" maxIterations="2000" multithreading="false"/>
+  <Node name="solver_node">
+    <EulerImplicitSolver firstOrder="false" rayleighStiffness="0.1" rayleighMass="0.1" vdamping="0.1"/>
+    <MatrixLinearSystem template="CompressedRowSparseMatrixMat3x3d"/>
+    <SparseLDLSolver name="Solver" template="CompressedRowSparseMatrixMat3x3d"/>
+    <GenericConstraintCorrection name="ConstraintCorrection"/>
+    <Node name="volume_node">
+      <MeshVTKLoader name="VolumeMeshLoader" filename="phantom.vtk"/>
+      <MeshTopology name="topology" src="@VolumeMeshLoader"/>
+      <MechanicalObject name="states"/>
+      <UniformMass totalMass="34.0"/>
+      <TetrahedronFEMForceField name="volume" youngModulus="1654743000" poissonRatio="0.48"/>
+      <BoxROI name="Box0" orientedBox="10 10 -15  -15 10 -15  -15 -15 -15  10"/>
+      <FixedProjectiveConstraint name="FixBox0" indices="@Box0.indices"/>
+      <BoxROI name="Box1" orientedBox="15 15 47.5  -15 15 47.5  -15 0 47.5  5"/>
+      <FixedProjectiveConstraint name="FixBox1" indices="@Box1.indices"/>
+      <Node name="visu_node">
+        <MeshSTLLoader name="visualMeshLoader" filename="phantom_visual.stl"/>
+        <MeshTopology src="@visualMeshLoader"/>
+        <MechanicalObject template="Vec3" tags="webVisual"/>
+        <BarycentricMapping isMechanical="false"/>
+      </Node>
+      <Node name="chamber_0">
+        <MeshSTLLoader name="MeshLoader" filename="phantom_chamber_0.stl"/>
+        <MeshTopology name="container" src="@MeshLoader"/>
+        <MechanicalObject name="states"/>
+        <SurfacePressureConstraint name="pressure" value="0" valueType="pressure"/>
+        <BarycentricMapping/>
+      </Node>
+      <Node name="chamber_1">
+        <MeshSTLLoader name="MeshLoader" filename="phantom_chamber_1.stl"/>
+        <MeshTopology name="container" src="@MeshLoader"/>
+        <MechanicalObject name="states"/>
+        <SurfacePressureConstraint name="pressure" value="0" valueType="pressure"/>
+        <BarycentricMapping/>
+      </Node>
+      <Node name="chamber_2">
+        <MeshSTLLoader name="MeshLoader" filename="phantom_chamber_2.stl"/>
+        <MeshTopology name="container" src="@MeshLoader"/>
+        <MechanicalObject name="states"/>
+        <SurfacePressureConstraint name="pressure" value="0" valueType="pressure"/>
+        <BarycentricMapping/>
+      </Node>
+    </Node>
+  </Node>
+</Node>
