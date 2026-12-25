@@ -107,6 +107,15 @@ import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import createSofa from './dist/sofa.js';
 
+// Back returns to the portfolio page the visitor came from (kept across scene switches); the home page otherwise.
+try {
+  const from = new URL(document.referrer), home = new URL('../', location.href).pathname;
+  const isHome = from.pathname === home || from.pathname === home + 'index.html';
+  if (from.origin === location.origin && !from.pathname.includes('/sofa-demo/') && !isHome) sessionStorage.setItem('sofaDemoFrom', from.href);
+} catch {}
+const cameFrom = sessionStorage.getItem('sofaDemoFrom');
+if (cameFrom) document.getElementById('back').href = cameFrom;
+
 const status = document.getElementById('status');
 const params = new URLSearchParams(location.search);
 const sceneName = params.get('scene') ?? 'diamond';
