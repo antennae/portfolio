@@ -147,7 +147,8 @@
         .pf-shell {
             font-size: 12px;
             color: var(--ink);
-            margin-bottom: 36px;
+            grid-column: 1 / -1;
+            margin-bottom: 8px;
             font-weight: 500;
             word-break: break-word;
         }
@@ -157,14 +158,6 @@
         .pf-shell .dim { color: var(--dim); }
         .pf-shell .blink { animation: blink 1s step-end infinite; }
         @keyframes blink { 50% { opacity: 0; } }
-
-        .pf-hero-meta {
-            font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
-            color: var(--blue); font-weight: 700;
-            margin-bottom: 32px;
-            display: flex; gap: 28px; flex-wrap: wrap;
-        }
-        .pf-hero-meta span::before { content: "▸ "; color: var(--oxide); }
 
         h1.pf-headline {
             font-family: 'Newsreader', 'Fraunces', serif;
@@ -187,6 +180,9 @@
             display: inline-block;
             line-height: 1;
         }
+        h1.pf-headline .ital.name { font-style: normal; font-weight: 400; }
+        @media (min-width: 1025px) { h1.pf-headline { font-size: 98px; letter-spacing: -2.9px; margin-bottom: 30px; } .pf-shell { margin-bottom: -8px; } }
+        h1.pf-headline .ital.name i { font-style: italic; font-weight: 500; }
         h1.pf-headline .sim {
             display: inline-block;
             font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
@@ -527,7 +523,6 @@
             .pf-hero .container { gap: 36px; }
             h1.pf-headline { font-size: 52px; letter-spacing: -1.5px; }
             .pf-deck { font-size: 14px; }
-            .pf-hero-meta { gap: 16px; }
 
             .pf-schematic { padding: 18px 0; }
             .pf-schematic .container { gap: 14px; }
@@ -583,21 +578,13 @@
         <!-- HERO -->
         <section class="pf-hero">
             <div class="container">
+            <div class="pf-shell">
+                <span class="prompt">~/sizhe</span> <span class="dim">$</span> whoami <span class="arrow">→</span>
+                <span class="v">Robotics &amp; AI Engineer · Physics Simulation + Machine Learning · PhD Inria &amp; U. Lille · MSc ETH Zürich</span><span class="blink">▌</span>
+            </div>
             <div class="pf-hero-left">
-                <div class="pf-shell">
-                    <span class="prompt">~/sizhe</span> <span class="dim">$</span> whoami <span class="arrow">→</span>
-                    <span class="v">physics simulation · applied AI · sim-to-real</span><span class="blink">▌</span>
-                </div>
-
-                <div class="pf-hero-meta">
-                    <span>PhD · Robotics &amp; AI Engineer · Physics Simulation + Machine Learning · MSc ETH Zürich</span>
-                    <!-- <span>Lille · Zurich · Shanghai</span> -->
-                </div>
-
                 <h1 class="pf-headline">
-                    A roboticist<br>
-                    between <span class="sim">simulation</span><br>
-                    <span class="ital">and the world.</span>
+                    <span class="ital name">Sizhe <i>Tian.</i></span>
                 </h1>
 
                 <p class="pf-deck">Robotics &amp; AI engineer: physics-based (FEM) simulation combined with machine learning, validated on hardware I build. C++, Python, SOFA, PyTorch, ROS 2. PhD from Inria &amp; University of Lille, defended December 2026, available May 2027.</p>
