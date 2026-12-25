@@ -28,7 +28,7 @@
     <Node name="visu">
       <MeshSTLLoader name="loader" filename="finger_visual.stl"/>
       <MeshTopology src="@loader"/>
-      <MechanicalObject template="Vec3"/>
+      <MechanicalObject template="Vec3" tags="webVisual"/>
       <BarycentricMapping isMechanical="false"/>
     </Node>
   </Node>

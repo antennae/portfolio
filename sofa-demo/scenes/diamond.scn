@@ -28,7 +28,7 @@
     <Node name="visu">
       <MeshSTLLoader name="loader" filename="diamond_visual.stl"/>
       <MeshTopology src="@loader"/>
-      <MechanicalObject template="Vec3" rx="90" dz="35"/>
+      <MechanicalObject template="Vec3" rx="90" dz="35" tags="webVisual"/>
       <BarycentricMapping isMechanical="false"/>
     </Node>
   </Node>
