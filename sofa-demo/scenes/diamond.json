@@ -1,13 +1,14 @@
 {
-  "title": "Diamond robot (SoftRobots plugin)",
+  "noun": "robot",
   "up": "z",
   "smooth": true,
   "camera": [1.0, -1.5, 0.9],
   "pullStiffness": 300,
+  "slidersTitle": "Pull the cables (mm)",
   "sliders": [
-    { "label": "North cable (mm)", "path": "Robot/Actuators/north", "data": "value", "min": 0, "max": 30, "step": 0.5, "value": 0 },
-    { "label": "West cable (mm)",  "path": "Robot/Actuators/west",  "data": "value", "min": 0, "max": 30, "step": 0.5, "value": 0 },
-    { "label": "South cable (mm)", "path": "Robot/Actuators/south", "data": "value", "min": 0, "max": 30, "step": 0.5, "value": 0 },
-    { "label": "East cable (mm)",  "path": "Robot/Actuators/east",  "data": "value", "min": 0, "max": 30, "step": 0.5, "value": 0 }
+    { "label": "North", "path": "Robot/Actuators/north", "data": "value", "min": 0, "max": 30, "step": 0.5, "value": 0 },
+    { "label": "West",  "path": "Robot/Actuators/west",  "data": "value", "min": 0, "max": 30, "step": 0.5, "value": 0 },
+    { "label": "South", "path": "Robot/Actuators/south", "data": "value", "min": 0, "max": 30, "step": 0.5, "value": 0 },
+    { "label": "East",  "path": "Robot/Actuators/east",  "data": "value", "min": 0, "max": 30, "step": 0.5, "value": 0 }
   ]
 }

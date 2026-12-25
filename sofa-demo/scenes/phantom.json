@@ -1,5 +1,5 @@
 {
-  "title": "Active prostate phantom, three air chambers",
+  "noun": "phantom",
   "up": "z",
   "camera": [-0.5, 1.5, 0.5],
   "smooth": true,

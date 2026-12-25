@@ -173,7 +173,7 @@
      ]
     }
    },
-   "label": "press 1",
+   "label": "case 1",
    "camera": [
     1.038,
     0.352,
@@ -269,7 +269,7 @@
      ]
     }
    },
-   "label": "press 2",
+   "label": "case 2",
    "camera": [
     -0.593,
     0.875,
@@ -365,7 +365,7 @@
      ]
     }
    },
-   "label": "press 3",
+   "label": "case 3",
    "camera": [
     -0.633,
     -0.858,
@@ -461,7 +461,7 @@
      ]
     }
    },
-   "label": "press 4",
+   "label": "case 4",
    "camera": [
     0.198,
     -1.058,
@@ -557,7 +557,7 @@
      ]
     }
    },
-   "label": "press 5",
+   "label": "case 5",
    "camera": [
     0.547,
     -0.281,
