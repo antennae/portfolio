@@ -5,9 +5,10 @@
   "smooth": true,
   "color": "#d9a08c",
   "pullStiffness": 5000000000,
+  "slidersTitle": "Chamber pressures (kPa)",
   "sliders": [
-    { "label": "Chamber 1 pressure", "path": "solver_node/volume_node/chamber_0/pressure", "data": "value", "min": 0, "max": 2000000, "step": 20000, "value": 0 },
-    { "label": "Chamber 2 pressure", "path": "solver_node/volume_node/chamber_1/pressure", "data": "value", "min": 0, "max": 2000000, "step": 20000, "value": 0 },
-    { "label": "Chamber 3 pressure", "path": "solver_node/volume_node/chamber_2/pressure", "data": "value", "min": 0, "max": 2000000, "step": 20000, "value": 0 }
+    { "label": "Chamber 1", "path": "solver_node/volume_node/chamber_0/pressure", "data": "value", "scale": 1000000, "digits": 2, "min": 0, "max": 2, "step": 0.02, "value": 0 },
+    { "label": "Chamber 2", "path": "solver_node/volume_node/chamber_1/pressure", "data": "value", "scale": 1000000, "digits": 2, "min": 0, "max": 2, "step": 0.02, "value": 0 },
+    { "label": "Chamber 3", "path": "solver_node/volume_node/chamber_2/pressure", "data": "value", "scale": 1000000, "digits": 2, "min": 0, "max": 2, "step": 0.02, "value": 0 }
   ]
 }

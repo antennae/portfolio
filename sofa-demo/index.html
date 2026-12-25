@@ -29,6 +29,7 @@
   #sliders:empty { display: none; }
   #sliders b { grid-column: 1 / -1; color: #fff; }
   #sliders label { display: contents; }
+  #sliders .readout { grid-column: 1 / -1; display: flex; justify-content: space-between; }
   #sliders input { width: 100%; height: 22px; margin: 0; cursor: pointer; }
   #sliders output { min-width: 4.5em; font-variant-numeric: tabular-nums; }
   /* text pinned to points of the 3D view */
@@ -105,7 +106,7 @@
 </head>
 <body>
 <header id="top"><a id="back" href="../index.html#work">&larr; Back</a><b>SOFA in the browser</b>
-  <nav id="tabs"><a href="?scene=phantom">Prostate phantom</a><a href="?scene=sliding">Sliding force</a><a href="?scene=diamond">Diamond robot</a><a href="?scene=pneunet">PneuNet finger</a><a href="?scene=finger">Cable finger</a><a href="?scene=beam">Beam</a></nav>
+  <nav id="tabs"><a href="?scene=phantom">Prostate phantom</a><a href="?scene=phantom_inverse">Prostate phantom (inverse)</a><a href="?scene=sliding">Sliding force</a><a href="?scene=diamond">Diamond robot</a><a href="?scene=pneunet">PneuNet finger</a><a href="?scene=finger">Cable finger</a><a href="?scene=beam">Beam</a></nav>
   <button id="open" title="A SOFA .scn (XML) file and the mesh files it loads. You can also drop them on the page.">Open scene…</button>
   <input id="picker" type="file" multiple hidden></header>
 <div id="status">Loading…</div>
@@ -415,15 +416,28 @@ if (cfg.slidersTitle) document.getElementById('sliders').append(Object.assign(do
 for (const sl of cfg.sliders ?? []) {
   const label = document.createElement('label'), input = document.createElement('input'), out = document.createElement('output');
   Object.assign(input, { type: 'range', min: sl.min, max: sl.max, step: sl.step ?? 'any', value: sl.value });
-  out.innerText = sl.value;
-  input.addEventListener('input', () => { out.innerText = input.value; setData(sl.path, sl.data, input.value); });
+  const scale = sl.scale ?? 1, show = (v) => { out.innerText = sl.digits === undefined ? v : Number(v).toFixed(sl.digits); };   // data = shown value * scale
+  show(sl.value);
+  input.addEventListener('input', () => { show(input.value); setData(sl.path, sl.data, input.value * scale); });
   label.append(sl.label, input, out);
   document.getElementById('sliders').append(label);
   sliderSync.push(() => {            // follow the value when it is edited in the scene graph panel
-    const v = parseFloat(sofa.ccall('sim_get_data', 'string', ['string', 'string'], [sl.path, sl.data]));
-    if (!Number.isNaN(v) && document.activeElement !== input && Number(input.value) !== v) { input.value = v; out.innerText = v; }
+    const v = parseFloat(sofa.ccall('sim_get_data', 'string', ['string', 'string'], [sl.path, sl.data])) / scale;
+    if (!Number.isNaN(v) && document.activeElement !== input && Number(input.value) !== v) { input.value = v; show(v); }
   });
 }
+// Read-outs ("readouts" in the scene's .json): values SOFA computes, shown under the sliders as data / scale.
+if (cfg.readoutsTitle) document.getElementById('sliders').append(Object.assign(document.createElement('b'), { innerText: cfg.readoutsTitle }));
+const readouts = (cfg.readouts ?? []).map((r) => {
+  const row = document.createElement('div'), out = document.createElement('output');
+  row.className = 'readout';
+  row.append(r.label, out);
+  document.getElementById('sliders').append(row);
+  return () => {
+    const v = parseFloat(sofa.ccall('sim_get_data', 'string', ['string', 'string'], [r.path, r.data])) / (r.scale ?? 1);
+    out.innerText = Number.isNaN(v) ? 'not available' : v.toFixed(r.digits ?? 2).replace(/^-(0\.?0*)$/, '$1');   // no "-0.00"
+  };
+});
 
 // --- scene graph panel ------------------------------------------------------
 // Modelled on runSofa's scene graph window: a Name | Class tree with type
@@ -936,6 +950,7 @@ function frame() {
     rope.geometry.setFromPoints([target, nodeAt(dragged)]);
   }
   if (frames % 30 === 15) { refreshSelection(); sliderSync.forEach((sync) => sync()); }
+  if (frames % 6 === 0) readouts.forEach((update) => update());
   if (frames % 6 === 0) clock.innerText = `t = ${sofa._sim_time().toFixed(2)} s`;
   if (++frames % 20 === 0)
     stats.innerText = `${nPoints} simulation nodes, ${nFaces} drawn triangles, ${stepMs.toFixed(1)} ms per step`;

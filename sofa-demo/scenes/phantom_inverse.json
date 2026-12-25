@@ -1,0 +1,17 @@
+{
+  "noun": "phantom",
+  "up": "z",
+  "camera": [-0.5, 1.5, 0.5],
+  "smooth": true,
+  "color": "#d9a08c",
+  "pullStiffness": 5000000000,
+  "sliders": [
+    { "label": "Target volume (ml)", "path": "solver_node/volume_node/target/volume_target", "data": "desiredVolume", "scale": 1000, "digits": 1, "min": 26.327, "max": 45, "value": 26.327 }
+  ],
+  "readoutsTitle": "Pressures found by SOFA (kPa)",
+  "readouts": [
+    { "label": "Chamber 1", "path": "solver_node/volume_node/chamber_0/pressure", "data": "pressure", "scale": 1000000, "digits": 2 },
+    { "label": "Chamber 2", "path": "solver_node/volume_node/chamber_1/pressure", "data": "pressure", "scale": 1000000, "digits": 2 },
+    { "label": "Chamber 3", "path": "solver_node/volume_node/chamber_2/pressure", "data": "pressure", "scale": 1000000, "digits": 2 }
+  ]
+}
