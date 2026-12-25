@@ -42,10 +42,10 @@
   #controls button:disabled { opacity: .45; cursor: default; }
   #clock { opacity: .75; margin-left: 6px; font-variant-numeric: tabular-nums; }
   #graph { position: fixed; right: 12px; top: 48px; max-height: calc(100% - 64px);
+           width: min(400px, calc(100vw - 24px)); box-sizing: border-box;
            overflow: auto; background: #14161ad9; border: 1px solid #343944; border-radius: 6px; padding: 6px 10px;
            scrollbar-color: #4a5060 transparent; scrollbar-width: thin; }
   @media (max-width: 700px) { #graph { top: 92px; max-height: calc(100% - 210px); } }
-  #graph { width: min(400px, calc(100vw - 24px)); box-sizing: border-box; }
   #graph summary { cursor: pointer; user-select: none; }
   #graph > details > summary { color: #fff; font-weight: 600; }
   #graphBar { display: flex; gap: 6px; margin: 6px 0; }
@@ -285,6 +285,10 @@ for (const e of [...doc.querySelectorAll('*')]) {
     const mesh = source ? { src: source } : (copy('position') && (copy('triangles') || copy('quads')))
       ? { position: copy('position'), triangles: copy('triangles'), quads: copy('quads') } : null;
     const ownPoints = [...e.parentNode.children].find((c) => classOf(c) === 'MechanicalObject');
+    // the mapping that carried the OglModel now only has to move points for display
+    const displayOnlyMappings = () => {
+      for (const m of e.parentNode.children) if (/Mapping$/.test(classOf(m) ?? '') && !m.hasAttribute('isMechanical')) m.setAttribute('isMechanical', 'false');
+    };
     if (ownPoints) {
       // The OglModel sits beside the points it shows (a static obstacle, typically): those points are the visual model.
       ownPoints.setAttribute('tags', [ownPoints.getAttribute('tags'), 'webVisual'].filter(Boolean).join(' '));
@@ -299,12 +303,11 @@ for (const e of [...doc.querySelectorAll('*')]) {
                make('MechanicalObject', { name, template: 'Vec3', tags: 'webVisual', showColor: copy('color'),
                                           translation: copy('translation'), rotation: copy('rotation'),
                                           scale: copy('scale'), scale3d: copy('scale3d') }));
-      // the mapping that carried the OglModel now only has to move points for display
-      for (const m of e.parentNode.children) if (/Mapping$/.test(classOf(m) ?? '') && !m.hasAttribute('isMechanical')) m.setAttribute('isMechanical', 'false');
+      displayOnlyMappings();
     } else {
       // no mesh of its own: it shows the mesh of the node it lives in, carried by its mapping
       e.before(make('MechanicalObject', { name, template: 'Vec3', tags: 'webVisual', showColor: copy('color') }));
-      for (const m of e.parentNode.children) if (/Mapping$/.test(classOf(m) ?? '') && !m.hasAttribute('isMechanical')) m.setAttribute('isMechanical', 'false');
+      displayOnlyMappings();
     }
     e.remove(); continue;
   }
@@ -334,7 +337,6 @@ if (!cfg.up) {
 }
 
 // Files the scene names (meshes) go into the module's in-memory file system, at the path the scene uses.
-const sofaShare = 'https://raw.githubusercontent.com/sofa-framework/sofa/master/share/';
 const missing = [];
 for (const e of doc.querySelectorAll('[filename], [sparFile]')) {
   const path = e.getAttribute('filename') ?? e.getAttribute('sparFile');
@@ -346,7 +348,7 @@ for (const e of doc.querySelectorAll('[filename], [sparFile]')) {
   if (!bytes && !path.startsWith('/') && !path.includes('..')) {
     // Desktop SOFA finds stock meshes ("mesh/liver.msh") in its share folder; here they come from SOFA's repository.
     status.innerText = `fetching ${path} from the SOFA repository…`;
-    const response = await fetch(`${sofaShare}${path}`).catch(() => null);
+    const response = await fetch(`${sofaRepo}share/${path}`).catch(() => null);
     if (response?.ok) bytes = new Uint8Array(await response.arrayBuffer());
   }
   if (!bytes) { missing.push(path); continue; }
@@ -708,7 +710,7 @@ scene.add(key, key.target, rim, rim.target);
 let lowest = Infinity;
 for (const { n, verts } of drawables)
   for (let i = 0; i < n; i++) lowest = Math.min(lowest, verts[3*i] * up.x + verts[3*i+1] * up.y + verts[3*i+2] * up.z);
-if (!debugBounds.isEmpty()) lowest = Math.min(lowest, ...[debugBounds.min, debugBounds.max].map((p) => p.dot(up)),
+if (!debugBounds.isEmpty()) lowest = Math.min(lowest,
   ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => new THREE.Vector3(i & 1 ? debugBounds.max.x : debugBounds.min.x, i & 2 ? debugBounds.max.y : debugBounds.min.y, i & 4 ? debugBounds.max.z : debugBounds.min.z).dot(up)));
 const groundHeight = lowest - (cfg.groundGap ?? 0.35) * radius;
 const groundAt = center.clone().addScaledVector(up, groundHeight - center.dot(up));
@@ -730,8 +732,7 @@ if (nCableSegments) scene.add(cables);
 function updateCables() {
   if (!nCableSegments) return;
   sofa._sim_update_cables();
-  const p = sofa._sim_cables() >> 2;
-  cableAttr.array.set(sofa.HEAPF32.subarray(p, p + 6 * nCableSegments)); cableAttr.needsUpdate = true;
+  cableAttr.array.set(heapFloats(sofa._sim_cables(), 6 * nCableSegments)); cableAttr.needsUpdate = true;
 }
 
 // Markers ("markers" in the scene's .json): points shown on top of the scene. Each is a data field
